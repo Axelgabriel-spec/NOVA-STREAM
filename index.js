@@ -1817,19 +1817,74 @@ async function reproducirTituloRapido(item) {
   }
 }
 
+// =========================================================================
+// BUSCADOR INSTANTÁNEO EN TIEMPO REAL (CATÁLOGO LOCAL + API TMDB)
+// =========================================================================
+let searchDebounceTimer = null;
 
+function inicializarBuscador() {
+  const searchInput = document.getElementById('searchInput');
+  if (!searchInput) return;
 
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.trim();
 
+    // 1. Filtra inmediatamente lo que ya está cargado en pantalla
+    if (typeof renderCatalog === 'function') {
+      renderCatalog();
+    }
 
+    // 2. Si el usuario escribe 3 o más letras, busca también en toda la base de TMDB
+    clearTimeout(searchDebounceTimer);
+    if (query.length < 3 || !TMDB_API_KEY || TMDB_API_KEY === 'TU_API_KEY_AQUI') return;
 
+    searchDebounceTimer = setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&language=es-MX&query=${encodeURIComponent(query)}`
+        );
+        const data = await res.json();
+        const idsExistentes = new Set(catalog.map(c => c.id));
+        let huboNuevos = false;
 
+        (data.results || []).forEach(item => {
+          if (item.media_type !== 'movie' && item.media_type !== 'tv') return;
+          const isSerie = item.media_type === 'tv';
+          const uniqueId = isSerie ? item.id + 100000 : item.id;
 
+          if (idsExistentes.has(uniqueId) || !item.backdrop_path) return;
+          idsExistentes.add(uniqueId);
+          huboNuevos = true;
 
+          catalog.push({
+            id: uniqueId,
+            tmdbId: item.id,
+            title: isSerie ? item.name : item.title,
+            type: isSerie ? 'serie' : 'pelicula',
+            section: 'Resultados de Búsqueda',
+            year: ((isSerie ? item.first_air_date : item.release_date) || '2026').slice(0, 4),
+            match: `${Math.round((item.vote_average || 8) * 10)}%`,
+            duration: isSerie ? '1 Temp.' : '2h 05m',
+            genre: isSerie ? 'Serie • Búsqueda' : 'Película • Búsqueda',
+            img: `${TMDB_IMG_BASE}${item.backdrop_path}`,
+            desc: item.overview || 'Sin descripción disponible.',
+            videoUrl: `https://www.themoviedb.org/${item.media_type}/${item.id}`,
+            downloadUrl: `https://www.themoviedb.org/${item.media_type}/${item.id}`
+          });
+        });
 
+        if (huboNuevos && typeof renderCatalog === 'function') {
+          renderCatalog();
+        }
+      } catch (err) {
+        console.error('Error buscando en TMDB:', err);
+      }
+    }, 350);
+  });
+}
 
-
-
-
+// Activa el buscador al cargar la página
+document.addEventListener('DOMContentLoaded', inicializarBuscador);
 
 // Al iniciar la app o entrar con una cuenta:
 initAuth();
