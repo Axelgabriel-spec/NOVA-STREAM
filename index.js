@@ -1683,6 +1683,154 @@ function actualizarHeroConEstreno(item) {
   }
 }
 
+function renderCatalog() {
+  const container = document.getElementById('catalogContainer') || document.getElementById('moviesGrid') || document.querySelector('main');
+  if (!container) {
+    console.error('No se encontró el contenedor del catálogo en el HTML.');
+    return;
+  }
+
+  // Filtra según el botón activo ('all', 'pelicula', 'serie', 'documental', 'mylist') y el buscador
+  const searchInput = document.getElementById('searchInput');
+  const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+  const filtrados = catalog.filter(item => {
+    const matchesSearch = !query || item.title.toLowerCase().includes(query) || (item.genre && item.genre.toLowerCase().includes(query));
+    if (!matchesSearch) return false;
+    if (currentFilter === 'all') return true;
+    if (currentFilter === 'mylist') return myList.includes(item.id);
+    return item.type === currentFilter;
+  });
+
+  if (filtrados.length === 0) {
+    container.innerHTML = `<p class="text-gray-400 text-center py-12">No se encontraron títulos para mostrar.</p>`;
+    return;
+  }
+
+  // Agrupa automáticamente por sección ("Tendencias ahora", "Series Aclamadas", "Películas Destacadas", etc.)
+  const secciones = {};
+  filtrados.forEach(item => {
+    const sec = item.section || 'Catálogo';
+    if (!secciones[sec]) secciones[sec] = [];
+    secciones[sec].push(item);
+  });
+
+  // Dibuja todas las secciones y sus tarjetas en el HTML
+  container.innerHTML = Object.entries(secciones).map(([nombreSeccion, items]) => `
+    <section class="mb-10">
+      <h2 class="text-xl sm:text-2xl font-bold mb-4 px-1">${nombreSeccion}</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
+        ${items.map(item => `
+          <div onclick="openModal(${item.id})" class="group relative rounded-xl overflow-hidden bg-[#141824] border border-white/10 cursor-pointer hover:scale-[1.03] hover:border-rose-500/60 transition-all duration-200 shadow-lg">
+            <div class="aspect-video w-full overflow-hidden bg-slate-900">
+              <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div class="p-3">
+              <div class="flex items-center justify-between text-xs text-emerald-400 font-bold mb-1">
+                <span>${item.match || '95%'} para ti</span>
+                <span class="text-gray-400">${item.year || '2026'}</span>
+              </div>
+              <h3 class="font-bold text-sm sm:text-base truncate">${item.title}</h3>
+              <p class="text-xs text-gray-400 truncate mt-0.5">${item.genre || ''}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  `).join('');
+}
+
+// =========================================================================
+// REPRODUCCIÓN RÁPIDA DE VIDEO Y TRÁILERS OFICIALES DESDE TMDB
+// =========================================================================
+async function reproducirTituloRapido(item) {
+  const videoEl = document.getElementById('modalVideoPlayer') || document.querySelector('#playerModal video');
+  const iframeContainer = document.getElementById('modalTrailerContainer');
+  const fileUrl = item.videoUrl || '';
+
+  // 1. Si es un archivo de video directo (.mp4, .webm, .m3u8)
+  if (fileUrl && /\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(fileUrl)) {
+    if (iframeContainer) iframeContainer.classList.add('hidden');
+    if (videoEl) {
+      videoEl.classList.remove('hidden');
+      videoEl.preload = 'auto';
+      videoEl.src = fileUrl;
+      videoEl.load();
+      videoEl.play().catch(() => {
+        showToast('Toca el botón de reproducir en el video');
+      });
+    }
+    return;
+  }
+
+  // 2. Si apunta a TMDB o no tiene .mp4, extrae el ID y carga el tráiler rápido
+  const matchId = fileUrl.match(/\/(movie|tv)\/(\d+)/);
+  const mediaType = matchId ? matchId[1] : (item.type === 'serie' ? 'tv' : 'movie');
+  const tmdbId = matchId ? matchId[2] : (item.tmdbId || (item.id > 100000 ? item.id - 100000 : item.id));
+
+  showToast('Cargando transmisión rápida...');
+
+  try {
+    // Busca primero en español (es-MX) y si no hay, en inglés (en-US)
+    let res = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tmdbId}/videos?api_key=${TMDB_API_KEY}&language=es-MX`);
+    let data = await res.json();
+
+    if (!data.results || data.results.length === 0) {
+      res = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tmdbId}/videos?api_key=${TMDB_API_KEY}&language=en-US`);
+      data = await res.json();
+    }
+
+    const trailer = (data.results || []).find(v => v.site === 'YouTube' && (v.type === 'Trailer' || v.type === 'Teaser')) || (data.results || [])[0];
+
+    if (trailer && trailer.key) {
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.classList.add('hidden');
+      }
+
+      // Crea o reutiliza el contenedor del reproductor rápido
+      let playerBox = iframeContainer;
+      if (!playerBox && videoEl && videoEl.parentElement) {
+        playerBox = document.createElement('div');
+        playerBox.id = 'modalTrailerContainer';
+        playerBox.className = 'w-full aspect-video rounded-xl overflow-hidden bg-black';
+        videoEl.parentElement.insertBefore(playerBox, videoEl);
+      }
+
+      if (playerBox) {
+        playerBox.classList.remove('hidden');
+        playerBox.innerHTML = `
+          <iframe
+            class="w-full h-full border-0"
+            src="https://www.youtube.com/embed/${trailer.key}?autoplay=1&rel=0&modestbranding=1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>`;
+      }
+    } else {
+      showToast('Tráiler no disponible; abriendo ficha en TMDB...');
+      if (fileUrl) window.open(fileUrl, '_blank');
+    }
+  } catch (err) {
+    console.error('Error al cargar video:', err);
+    showToast('Error de conexión al cargar el video');
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Al iniciar la app o entrar con una cuenta:
 initAuth();
 cargarCatalogoDesdeTMDB();
