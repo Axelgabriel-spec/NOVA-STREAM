@@ -1597,4 +1597,6 @@ const catalog = [
       });
     });
 
-    initAuth();
+   // Al iniciar la app o entrar con una cuenta:
+initAuth();
+cargarCatalogoDesdeTMDB();
