@@ -1597,6 +1597,86 @@ const catalog = [
       });
     });
 
-   // Al iniciar la app o entrar con una cuenta:
+async function cargarCatalogoDesdeTMDB() {
+  if (!TMDB_API_KEY || TMDB_API_KEY === 'TU_API_KEY_AQUI') return;
+
+  const endpoints = [
+    { url: `https://api.themoviedb.org/3/movie/now_playing?api_key=${TMDB_API_KEY}&language=es-MX&page=1`, type: 'pelicula', section: 'Estrenos en Cartelera' },
+    { url: `https://api.themoviedb.org/3/trending/movie/week?api_key=${TMDB_API_KEY}&language=es-MX`, type: 'pelicula', section: 'Tendencias ahora' },
+    { url: `https://api.themoviedb.org/3/movie/popular?api_key=${TMDB_API_KEY}&language=es-MX&page=1`, type: 'pelicula', section: 'Películas Populares' },
+    { url: `https://api.themoviedb.org/3/tv/on_the_air?api_key=${TMDB_API_KEY}&language=es-MX&page=1`, type: 'serie', section: 'Series en Emisión Actual' },
+    { url: `https://api.themoviedb.org/3/trending/tv/week?api_key=${TMDB_API_KEY}&language=es-MX`, type: 'serie', section: 'Series Aclamadas' },
+    { url: `https://api.themoviedb.org/3/tv/top_rated?api_key=${TMDB_API_KEY}&language=es-MX&page=1`, type: 'serie', section: 'Lo Mejor Valorado' }
+  ];
+
+  try {
+    const respuestas = await Promise.all(endpoints.map(ep => fetch(ep.url).then(r => r.json())));
+    const idsExistentes = new Set(catalog.map(c => c.id));
+    let primerEstrenoHero = null;
+
+    respuestas.forEach((data, idx) => {
+      const { type, section } = endpoints[idx];
+
+      (data.results || []).forEach(item => {
+        // Evita IDs repetidos entre películas y series
+        const uniqueId = type === 'serie' ? item.id + 100000 : item.id;
+        if (idsExistentes.has(uniqueId) || !item.backdrop_path) return;
+
+        idsExistentes.add(uniqueId);
+
+        const tituloFormateado = {
+          id: uniqueId,
+          tmdbId: item.id,
+          title: type === 'pelicula' ? item.title : item.name,
+          type,
+          section,
+          year: ((type === 'pelicula' ? item.release_date : item.first_air_date) || '2026').slice(0, 4),
+          match: `${Math.round((item.vote_average || 8) * 10)}%`,
+          duration: type === 'pelicula' ? '2h 10m' : '1 Temp.',
+          genre: type === 'pelicula' ? 'Cine • Actual' : 'Serie • Actual',
+          img: `${TMDB_IMG_BASE}${item.backdrop_path}`,
+          desc: item.overview || 'Sin descripción disponible.',
+          videoUrl: '',
+          downloadUrl: ''
+        };
+
+        if (!primerEstrenoHero && type === 'pelicula' && item.overview) {
+          primerEstrenoHero = tituloFormateado;
+        }
+
+        catalog.push(tituloFormateado);
+      });
+    });
+
+    // Actualiza la portada gigante (Hero) del inicio con el estreno actual #1
+    if (primerEstrenoHero) {
+      actualizarHeroConEstreno(primerEstrenoHero);
+    }
+
+    if (typeof renderCatalog === 'function') {
+      renderCatalog();
+    }
+  } catch (error) {
+    console.error('Error al cargar estrenos actuales de TMDB:', error);
+  }
+}
+
+function actualizarHeroConEstreno(item) {
+  const heroBg = document.getElementById('heroBg');
+  const heroTitle = document.getElementById('heroTitle');
+  const heroDesc = document.getElementById('heroDesc');
+  const heroPlayBtn = document.getElementById('heroPlayBtn');
+
+  if (heroBg) heroBg.style.backgroundImage = `url('${item.img}')`;
+  if (heroTitle) heroTitle.textContent = item.title;
+  if (heroDesc) heroDesc.textContent = item.desc;
+  if (heroPlayBtn && typeof openModal === 'function') {
+    heroPlayBtn.onclick = () => openModal(item.id);
+  }
+}
+
+// Al iniciar la app o entrar con una cuenta:
 initAuth();
 cargarCatalogoDesdeTMDB();
+cargarCatalogoDesdeTMDB();
+
