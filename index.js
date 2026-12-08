@@ -1,3 +1,71 @@
+const TMDB_API_KEY = 'e330b13225335610f90c4e3b7a317cf2';
+const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/w780';
+
+async function cargarCatalogoDesdeTMDB() {
+  if (!TMDB_API_KEY || TMDB_API_KEY === 'TU_API_KEY_AQUI') {
+    console.warn('TMDB_API_KEY no configurada. Se mostrará solo el catálogo local.');
+    return;
+  }
+
+  try {
+    const [resPeliculas, resSeries] = await Promise.all([
+      fetch(`https://api.themoviedb.org/3/trending/movie/week?api_key=${TMDB_API_KEY}&language=es-MX`),
+      fetch(`https://api.themoviedb.org/3/trending/tv/week?api_key=${TMDB_API_KEY}&language=es-MX`)
+    ]);
+
+    const dataPeliculas = await resPeliculas.json();
+    const dataSeries = await resSeries.json();
+
+    const peliculasFormateadas = (dataPeliculas.results || []).map(item => ({
+      id: item.id,
+      title: item.title,
+      type: 'pelicula',
+      section: 'Tendencias ahora',
+      year: (item.release_date || '2026').slice(0, 4),
+      match: `${Math.round((item.vote_average || 8) * 10)}%`,
+      duration: '2h 10m',
+      genre: 'Cine • Tendencia',
+      img: item.backdrop_path
+        ? `${TMDB_IMG_BASE}${item.backdrop_path}`
+        : 'https://placehold.co/800x450/141824/e11d48?text=NovaStream',
+      desc: item.overview || 'Sin descripción disponible.',
+      videoUrl: '',
+      downloadUrl: ''
+    }));
+
+    const seriesFormateadas = (dataSeries.results || []).map(item => ({
+      id: item.id + 100000, // Evita colisión de IDs con películas
+      title: item.name,
+      type: 'serie',
+      section: 'Series Aclamadas',
+      year: (item.first_air_date || '2026').slice(0, 4),
+      match: `${Math.round((item.vote_average || 8) * 10)}%`,
+      duration: '1 Temp.',
+      genre: 'Serie • Tendencia',
+      img: item.backdrop_path
+        ? `${TMDB_IMG_BASE}${item.backdrop_path}`
+        : 'https://placehold.co/800x450/141824/e11d48?text=NovaStream',
+      desc: item.overview || 'Sin descripción disponible.',
+      videoUrl: '',
+      downloadUrl: ''
+    }));
+
+    // Evita duplicados si la función se llama más de una vez
+    const idsExistentes = new Set(catalog.map(c => c.id));
+    const nuevosTitulos = [...peliculasFormateadas, ...seriesFormateadas].filter(
+      item => !idsExistentes.has(item.id)
+    );
+
+    catalog.push(...nuevosTitulos);
+    if (typeof renderCatalog === 'function') {
+      renderCatalog();
+    }
+  } catch (error) {
+    console.error('Error al cargar el catálogo desde TMDB:', error);
+  }
+}
+
+
 
 function downloadCurrentTrack() {
       if (currentTrackIndex < 0 || !soundtrackTracks[currentTrackIndex]) {
