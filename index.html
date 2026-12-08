@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaStream — Series, Películas y Más</title>
+  <link rel="icon" type="image/png" href="NOVA_STREAM.jpg">
+  <!-- Carga de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="antialiased pb-20">
+
+  <!-- ===================================================================== -->
+  <!-- PANTALLA DE AUTENTICACIÓN: SELECTOR NETFLIX Y REGISTRO MULTICUENTA    -->
+  <!-- ===================================================================== -->
+  <section id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto bg-[#07090e]">
+    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1920&q=80"
+         onerror="this.style.display='none'"
+         alt="Fondo NovaStream" class="fixed inset-0 w-full h-full object-cover opacity-25 pointer-events-none" />
+    <div class="fixed inset-0 bg-gradient-to-br from-black/95 via-[#0b0d13]/90 to-black/95 pointer-events-none"></div>
+
+    <!-- VISTA A: SELECTOR DE CUENTAS ESTILO NETFLIX -->
+    <div id="accountSelectorView" class="hidden relative z-10 w-full max-w-4xl text-center space-y-7 animate-modal my-auto py-6">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-1 text-xl font-extrabold tracking-tight mb-1">
+          <span class="text-accent">NOVA</span><span class="text-white">STREAM</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+          ¿Quién está viendo ahora?
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-400">
+          Cada cuenta tiene su propia Mi Lista, historial, canciones favoritas y tema independiente
+        </p>
+      </div>
+
+      <div id="netflixProfilesGrid" class="flex flex-wrap items-start justify-center gap-5 sm:gap-7 px-2"></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="toggleManageAccountsBtn" type="button" onclick="toggleManageAccountsMode()"
+          class="px-5 py-2.5 rounded-xl border border-white/25 hover:border-white text-gray-300 hover:text-white text-xs sm:text-sm font-semibold tracking-wide transition cursor-pointer">
+          Administrar cuentas
+        </button>
+        <button id="cancelSwitchAccountBtn" type="button" onclick="cancelAccountSwitch()"
+          class="hidden px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+          Volver a la app
+        </button>
+      </div>
+    </div>
+
+    <!-- VISTA B: FORMULARIO DE REGISTRO -->
+    <div id="registerAccountView" class="relative z-10 w-full max-w-md bg-[#121622]/95 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl animate-modal my-auto">
+      <button id="backToSelectorBtn" type="button" onclick="showAccountSelectorView()"
+        class="hidden mb-3 inline-flex items-center gap-1.5 text-xs text-gray-400 hover:text-white transition cursor-pointer">
+        <span>←</span><span>Volver a cuentas guardadas</span>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-accent-soft border border-accent/40 text-accent mb-3 shadow-lg">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          <span class="text-accent">NOVA</span><span class="text-white">STREAM</span>
+        </h1>
+        <p id="registerSubtitleText" class="text-xs sm:text-sm text-gray-400 mt-1">
+          Crea tu cuenta personal con almacenamiento 100% privado
+        </p>
+      </div>
+
+      <div id="authError" class="hidden mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-300 text-xs flex items-center gap-2">
+        <svg class="w-4 h-4 shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span id="authErrorText">Por favor completa los datos.</span>
+      </div>
+
+      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4">
+        <div class="flex flex-col items-center">
+          <div class="relative group">
+            <div id="regAvatarPreview" class="w-20 h-20 rounded-2xl bg-accent text-white flex items-center justify-center font-extrabold text-2xl ring-4 ring-white/15 shadow-xl overflow-hidden transition">
+              <span id="regInitialsPreview">US</span>
+              <img id="regPhotoPreview" src="" alt="Vista previa" class="hidden w-full h-full object-cover" />
+            </div>
+            <label for="regPhotoInput" title="Subir foto de perfil" class="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-full bg-white text-black hover:bg-gray-200 flex items-center justify-center shadow-lg cursor-pointer transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </label>
+            <input id="regPhotoInput" type="file" accept="image/*" onchange="handleRegPhotoChange(event)" class="hidden" />
+          </div>
+          <div class="flex items-center gap-2 mt-2">
+            <label for="regPhotoInput" class="text-[11px] text-accent font-semibold hover:underline cursor-pointer">
+              Subir foto (opcional)
+            </label>
+            <button type="button" id="regRemovePhotoBtn" onclick="clearRegPhoto()" class="hidden text-[11px] text-gray-400 hover:text-red-400 cursor-pointer">
+              • Quitar
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="regName" class="block text-xs font-semibold text-gray-300 mb-1">Nombre del perfil</label>
+          <input id="regName" type="text" required oninput="updateRegInitialsPreview()" placeholder="Ej. Sofía Hernández"
+            class="w-full bg-black/40 border border-white/15 focus:border-accent rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none transition" />
+        </div>
+
+        <div>
+          <label for="regEmail" class="block text-xs font-semibold text-gray-300 mb-1">Correo electrónico</label>
+          <input id="regEmail" type="email" required placeholder="correo@ejemplo.com"
+            class="w-full bg-black/40 border border-white/15 focus:border-accent rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none transition" />
+        </div>
+
+        <div>
+          <label for="regPassword" class="block text-xs font-semibold text-gray-300 mb-1">Contraseña</label>
+          <div class="relative">
+            <input id="regPassword" type="password" required minlength="4" placeholder="Mínimo 4 caracteres"
+              class="w-full bg-black/40 border border-white/15 focus:border-accent rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none transition pr-11" />
+            <button type="button" onclick="togglePasswordVisibility('regPassword')" class="absolute right-3 top-2.5 text-gray-400 hover:text-white text-xs p-0.5">
+              👁
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-accent hover:bg-accent-hover text-white font-bold py-3 rounded-xl text-sm transition shadow-lg cursor-pointer mt-2">
+          Crear cuenta y entrar
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- APLICACIÓN PRINCIPAL CON MENÚ VERTICAL ADAPTATIVO                     -->
+  <!-- ===================================================================== -->
+  <div id="appShell" class="hidden min-h-screen">
+
+    <!-- BACKDROP MÓVIL PARA MENÚ HAMBURGUESA -->
+    <div id="mobileDrawerBackdrop" onclick="closeMobileDrawer()" class="fixed inset-0 z-40 bg-black/70 backdrop-blur-xs hidden md:hidden"></div>
+
+    <!-- MENÚ VERTICAL LATERAL -->
+    <aside id="verticalSidebar" class="vertical-menu-panel fixed top-0 left-0 bottom-0 z-50 w-64 border-r border-subtle flex flex-col justify-between p-4 -translate-x-full md:translate-x-0 shadow-2xl">
+      <div class="space-y-5 overflow-y-auto no-scrollbar">
+        <!-- Marca + Botón cerrar en móvil -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <a href="#" onclick="switchMainView('video'); filterByCategory('all'); closeMobileDrawer(); return false;" class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-0.5 rounded-lg">
+            <span class="text-accent">NOVA</span><span id="logoTextSecond" class="text-white">STREAM</span>
+          </a>
+          <button type="button" onclick="closeMobileDrawer()" aria-label="Cerrar menú" class="md:hidden w-8 h-8 rounded-full bg-white/10 hover:bg-accent text-white flex items-center justify-center text-xs cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <!-- Navegación Vertical -->
+        <nav class="space-y-1.5 text-sm font-medium text-gray-300">
+          <button onclick="switchMainView('video'); filterByCategory('all'); closeMobileDrawer();" data-nav="all"
+            class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-white font-semibold hover:bg-white/10 transition text-left cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Inicio</span>
+          </button>
+
+          <button onclick="switchMainView('video'); filterByCategory('serie'); closeMobileDrawer();" data-nav="serie"
+            class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition text-left cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>Series</span>
+          </button>
+
+          <button onclick="switchMainView('video'); filterByCategory('pelicula'); closeMobileDrawer();" data-nav="pelicula"
+            class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition text-left cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/></svg>
+            <span>Películas</span>
+          </button>
+
+          <button onclick="switchMainView('video'); filterByCategory('documental'); closeMobileDrawer();" data-nav="documental"
+            class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition text-left cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Documentales</span>
+          </button>
+
+          <button onclick="switchMainView('music'); closeMobileDrawer();" data-nav="music"
+            class="nav-link w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition text-left cursor-pointer">
+            <svg class="w-5 h-5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+            <span>Música & OST</span>
+          </button>
+
+          <button onclick="switchMainView('video'); filterByCategory('mi-lista'); closeMobileDrawer();" data-nav="mi-lista"
+            class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition text-left cursor-pointer">
+            <span class="flex items-center gap-3">
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              <span>Mi Lista</span>
+            </span>
+            <span id="navListBadge" class="bg-accent text-white text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </nav>
+
+        <!-- Acciones de cuenta y personalización -->
+        <div class="pt-3 border-t border-subtle space-y-1.5 text-sm font-medium text-gray-300">
+          <button onclick="closeMobileDrawer(); openCustomizeModal();"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition text-left cursor-pointer">
+            <svg class="w-5 h-5 shrink-0 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
+            <span>Personalizar</span>
+          </button>
+
+          <button onclick="closeMobileDrawer(); openAccountSwitcher();"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition text-left cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Cambiar cuenta</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Perfil del usuario activo en el pie del menú vertical -->
+      <div class="pt-3 border-t border-subtle">
+        <button onclick="closeMobileDrawer(); openProfileModal();"
+          class="w-full flex items-center gap-3 p-2.5 rounded-2xl bg-white/5 hover:bg-white/15 border border-subtle transition text-left cursor-pointer">
+          <div id="sidebarUserAvatar" class="w-9 h-9 rounded-full bg-accent text-white flex items-center justify-center font-bold text-xs shadow overflow-hidden shrink-0">
+            US
+          </div>
+          <div class="min-w-0 flex-1">
+            <span id="sidebarUserName" class="block text-xs font-bold text-white truncate">Usuario</span>
+            <span class="block text-[10px] text-emerald-400">Ver perfil y ajustes</span>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DESPLAZADA A LA DERECHA DEL MENÚ VERTICAL EN PC/TV -->
+    <div id="mainViewport" class="md:pl-64 transition-all duration-300">
+
+      <!-- BARRA SUPERIOR COMPACTA (HAMBURGUESA MÓVIL + BUSCADOR + PERFIL) -->
+      <header id="navbar" class="sticky top-0 w-full z-30 transition-all duration-300 bg-gradient-to-b from-black/90 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <!-- Botón Hamburguesa (Solo en Dispositivos Móviles) -->
+            <button type="button" onclick="toggleMobileDrawer()" aria-label="Abrir menú"
+              class="md:hidden w-10 h-10 rounded-xl bg-white/10 hover:bg-accent border border-white/15 flex flex-col items-center justify-center gap-1.5 text-white transition cursor-pointer">
+              <span class="w-5 h-0.5 bg-current rounded-full"></span>
+              <span class="w-5 h-0.5 bg-current rounded-full"></span>
+              <span class="w-3.5 h-0.5 bg-current rounded-full self-start ml-2.5"></span>
+            </button>
+
+            <!-- Logo visible en móvil -->
+            <a href="#" onclick="switchMainView('video'); filterByCategory('all'); return false;" class="md:hidden text-lg font-extrabold tracking-tight flex items-center gap-0.5">
+              <span class="text-accent">NOVA</span><span class="text-white">STREAM</span>
+            </a>
+          </div>
+
+          <!-- Buscador y Avatar -->
+          <div class="flex items-center gap-2 sm:gap-3 flex-1 justify-end">
+            <div id="searchWrapper" class="relative flex items-center w-full max-w-[190px] sm:max-w-xs md:max-w-sm">
+              <input id="searchInput" type="text" placeholder="Buscar títulos, géneros..."
+                class="w-full bg-white/10 border border-white/15 text-xs sm:text-sm rounded-full pl-9 pr-3 py-1.5 focus:outline-none focus:border-accent focus:bg-black/75 transition-all placeholder-gray-400 text-white" />
+              <svg class="w-4 h-4 text-gray-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+
+            <button onclick="openCustomizeModal()" title="Personalizar apariencia" aria-label="Personalizar"
+              class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center text-gray-200 hover:text-white transition cursor-pointer shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+              </svg>
+            </button>
+
+            <button onclick="openProfileModal()" title="Perfil de Usuario" aria-label="Perfil de Usuario"
+              class="flex items-center gap-2 pl-1 pr-1 sm:pr-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition cursor-pointer shrink-0">
+              <div id="navUserAvatar" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-accent text-white flex items-center justify-center font-bold text-xs shadow overflow-hidden">
+                US
+              </div>
+              <span id="navUserName" class="hidden lg:inline text-xs font-semibold text-white max-w-[100px] truncate">Usuario</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECCIÓN HERO DESTACADA -->
+      <section id="heroSection" class="relative h-[70vh] sm:h-[76vh] min-h-[450px] w-full flex items-end pb-12 sm:pb-16 -mt-16">
+        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1920&q=80"
+             onerror="this.src='https://placehold.co/1920x1080/0b0d13/e11d48?text=Horizonte+Silencioso'"
+             alt="Horizonte Silencioso" class="absolute inset-0 w-full h-full object-cover object-center -z-10" />
+        <div class="hero-gradient absolute inset-0 -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          <div class="max-w-xl space-y-3 sm:space-y-4">
+            <span class="inline-block px-3 py-1 text-[11px] sm:text-xs font-semibold uppercase tracking-wider bg-accent text-white rounded-md shadow">
+              Original • Tendencia #1
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+              Horizonte Silencioso
+            </h1>
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-gray-300 font-medium">
+              <span class="text-emerald-400 font-bold">98% Coincidencia</span>
+              <span>2026</span>
+              <span class="border border-gray-500 px-1.5 py-0.5 rounded text-xs">16+</span>
+              <span>2 Temporadas</span>
+              <span id="heroQualityBadge" class="bg-white/15 px-2 py-0.5 rounded text-xs font-semibold">4K HDR</span>
+            </div>
+            <p class="text-gray-300 text-xs sm:text-base line-clamp-3 leading-relaxed">
+              Cuando una señal inexplicable emerge desde las profundidades del océano Ártico, una tripulación científica deberá descifrar un mensaje que cambiará la historia de la humanidad.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1 sm:pt-2">
+              <button onclick="openModalById(1, true)" class="flex items-center gap-2 bg-white text-black hover:bg-gray-200 font-semibold px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-sm transition shadow-lg cursor-pointer">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                Reproducir
+              </button>
+              <button onclick="openModalById(1, false)" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-sm transition cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Más información
+              </button>
+              <button onclick="openSoundtrackForMedia('Horizonte Silencioso')" class="flex items-center gap-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-sm transition cursor-pointer">
+                🎵 Escuchar OST
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 1: CATÁLOGO DE VIDEO (SERIES, PELÍCULAS Y DOCUMENTALES) -->
+      <main id="videoSectionView" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-8 pb-16 -mt-4 relative z-10">
+
+        <!-- Píldoras de filtro de categoría -->
+        <div id="filterPills" class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-2">
+          <button onclick="filterByCategory('all')" data-cat="all" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-accent text-white whitespace-nowrap transition cursor-pointer">
+            Todo
+          </button>
+          <button onclick="filterByCategory('serie')" data-cat="serie" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
+            Series
+          </button>
+          <button onclick="filterByCategory('pelicula')" data-cat="pelicula" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
+            Películas
+          </button>
+          <button onclick="filterByCategory('documental')" data-cat="documental" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
+            Documentales
+          </button>
+          <button onclick="switchMainView('music')" class="px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-300 whitespace-nowrap transition cursor-pointer">
+            🎵 Música & OST
+          </button>
+          <button onclick="filterByCategory('mi-lista')" data-cat="mi-lista" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
+            ★ Mi Lista (<span id="listCount">0</span>)
+          </button>
+        </div>
+
+        <!-- Contenedor dinámico de secciones y tarjetas -->
+        <div id="catalogContainer" class="space-y-9 sm:space-y-10"></div>
+
+        <!-- BOTÓN EXCLUSIVO PARA COMPUTADORAS Y LAPTOPS: DESLIZAR / VER MÁS CONTENIDO -->
+        <div id="desktopSlideMoreBar" class="hidden md:flex items-center justify-end gap-3 pt-2">
+          <button type="button"
+            onclick="document.querySelectorAll('#catalogContainer .overflow-x-auto').forEach(el => el.scrollBy({ left: -650, behavior: 'smooth' }));"
+            title="Deslizar hacia atrás"
+            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-gray-200 hover:text-white text-xs font-semibold transition cursor-pointer">
+            ← Anterior
+          </button>
+          <button type="button"
+            onclick="document.querySelectorAll('#catalogContainer .overflow-x-auto').forEach(el => el.scrollBy({ left: 650, behavior: 'smooth' }));"
+            title="Pasar para ver más contenido"
+            class="px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-bold flex items-center gap-2 transition shadow-lg cursor-pointer">
+            <span>Ver más contenido</span>
+            <span>→</span>
+          </button>
+        </div>
+
+      </main>
+
+      <!-- VISTA 2: SECCIÓN DE MÚSICA / SOUNDTRACKS ESTILO SPOTIFY -->
+      <section id="musicSectionView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 space-y-8">
+        <!-- Cabecera de Playlist estilo Spotify -->
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-900/50 via-[#141824] to-[#0b0d13] border border-subtle p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-end gap-6 shadow-2xl">
+          <img id="musicBannerCover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80"
+               onerror="this.src='https://placehold.co/300x300/141824/10b981?text=OST'"
+               alt="NovaStream Soundtracks" class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl object-cover shadow-2xl shrink-0 ring-1 ring-white/15" />
+          <div class="space-y-3 text-center sm:text-left flex-1">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
+              Playlist Oficial • Audio Hi-Fi
+            </span>
+            <h1 id="musicBannerTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              NovaStream Soundtracks
+            </h1>
+            <p id="musicBannerDesc" class="text-xs sm:text-sm text-gray-300 max-w-2xl leading-relaxed">
+              Bandas sonoras originales, temas principales y composiciones atmosféricas de tus series, películas y documentales favoritos.
+            </p>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-1">
+              <button onclick="playAllMusicFiltered()" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold px-6 py-2.5 rounded-full text-xs sm:text-sm transition shadow-lg cursor-pointer">
+                <span>▶</span><span>Reproducir todo</span>
+              </button>
+              <button onclick="playShuffleMusic()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm transition cursor-pointer">
+                <span>🔀</span><span>Aleatorio</span>
+              </button>
+              <span id="musicTotalTracksLabel" class="text-xs text-gray-400 font-medium">10 canciones</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carrusel de Álbumes OST -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base sm:text-xl font-bold">Álbumes por Serie y Película</h2>
+            <span id="activeAlbumChip" class="hidden inline-flex items-center gap-2 text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">
+              <span id="activeAlbumChipText">Álbum</span>
+              <button onclick="setMusicFilter('all')" class="hover:text-white font-bold cursor-pointer">✕</button>
+            </span>
+          </div>
+          <div id="albumsGrid" class="flex gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar pb-2"></div>
+        </div>
+
+        <!-- Filtros de canciones -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button onclick="setMusicFilter('all')" data-mfilter="all" class="music-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500 text-black whitespace-nowrap transition cursor-pointer">
+            Todas las pistas
+          </button>
+          <button onclick="setMusicFilter('liked')" data-mfilter="liked" class="music-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
+            ♥ Tus Me Gusta (<span id="likedMusicCount">0</span>)
+          </button>
+        </div>
+
+        <!-- Tabla / Lista de pistas estilo Spotify -->
+        <div class="bg-surface border border-subtle rounded-2xl overflow-hidden shadow-xl">
+          <div class="grid grid-cols-12 gap-3 sm:gap-4 px-3.5 sm:px-5 py-3 border-b border-subtle text-[11px] font-bold uppercase tracking-wider text-gray-400">
+            <div class="col-span-1 text-center">#</div>
+            <div class="col-span-8 sm:col-span-5">Título</div>
+            <div class="hidden sm:block sm:col-span-4">Álbum OST</div>
+            <div class="col-span-3 sm:col-span-2 text-right">Duración</div>
+          </div>
+          <div id="tracksListContainer" class="divide-y divide-white/5"></div>
+        </div>
+      </section>
+
+      <!-- PIE DE PÁGINA -->
+      <footer class="border-t border-subtle py-8 text-center text-xs text-gray-500">
+        <p>© 2026 NovaStream • Experiencia Personalizada Multiplataforma.</p>
+      </footer>
+
+    </div><!-- Fin mainViewport -->
+
+    <!-- BARRA DE REPRODUCCIÓN DE AUDIO PERSISTENTE (ESTILO SPOTIFY) -->
+    <div id="audioPlayerBar" class="hidden fixed bottom-0 right-0 left-0 md:left-64 z-40 bg-[#10141f]/95 backdrop-blur-xl border-t border-white/15 px-3 sm:px-6 py-2.5 shadow-2xl">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial sm:w-1/3">
+          <img id="playerTrackCover" src="" alt="Portada" class="w-11 h-11 rounded-lg object-cover shrink-0 shadow" />
+          <div class="min-w-0">
+            <h4 id="playerTrackTitle" class="text-xs sm:text-sm font-bold text-white truncate">Sin pista</h4>
+            <p id="playerTrackSubtitle" class="text-[11px] text-gray-400 truncate">Selecciona una canción</p>
+          </div>
+          <button id="playerLikeBtn" onclick="toggleCurrentTrackLike()" title="Me Gusta" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-gray-400 transition cursor-pointer shrink-0">
+            ♥
+          </button>
+          <button id="playerDownloadBtn" onclick="downloadCurrentTrack()" title="Descargar pista actual" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-gray-300 hover:text-emerald-400 transition cursor-pointer shrink-0">
+            ⬇
+          </button>
+        </div>
+
+        <div class="flex flex-col items-center gap-1.5 sm:w-1/3">
+          <div class="flex items-center gap-4">
+            <button id="btnShuffle" onclick="toggleShuffle()" title="Aleatorio" class="hidden sm:inline text-gray-400 hover:text-white text-xs transition cursor-pointer">🔀</button>
+            <button onclick="playPrevTrack()" title="Anterior" class="text-gray-300 hover:text-white text-sm transition cursor-pointer">⏮</button>
+            <button onclick="toggleAudioPlayPause()" title="Reproducir / Pausar" class="w-9 h-9 rounded-full bg-white text-black hover:scale-105 flex items-center justify-center font-bold text-xs shadow transition cursor-pointer">
+              <span id="desktopPlayIcon">▶</span>
+            </button>
+            <button onclick="playNextTrack()" title="Siguiente" class="text-gray-300 hover:text-white text-sm transition cursor-pointer">⏭</button>
+            <button id="btnRepeat" onclick="toggleRepeat()" title="Repetir" class="hidden sm:inline text-gray-400 hover:text-white text-xs transition cursor-pointer">🔁</button>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 w-full max-w-md text-[10px] text-gray-400">
+            <span id="audioCurrentTime" class="tabular-nums">0:00</span>
+            <div id="audioProgressContainer" onclick="seekAudio(event)" class="flex-1 h-1.5 bg-white/15 rounded-full overflow-hidden cursor-pointer">
+              <div id="audioProgressFill" class="h-full bg-emerald-400 rounded-full" style="width: 0%"></div>
+            </div>
+            <span id="audioTotalTime" class="tabular-nums">0:00</span>
+          </div>
+        </div>
+
+        <div class="hidden sm:flex items-center justify-end gap-2 sm:w-1/3">
+          <button id="btnMute" onclick="toggleMuteAudio()" class="text-gray-300 hover:text-white text-sm cursor-pointer">🔊</button>
+          <input type="range" min="0" max="1" step="0.05" value="0.7" oninput="setAudioVolume(this.value)" class="w-24 accent-emerald-400 cursor-pointer" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 0: DETALLES Y REPRODUCTOR DE VIDEO                              -->
+  <!-- ===================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-surface border border-subtle rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl animate-modal my-auto">
+      <div class="relative aspect-video bg-black">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover opacity-75" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#141824] via-transparent to-black/40"></div>
+        <button onclick="closeModal()" aria-label="Cerrar" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 rounded-full bg-black/70 hover:bg-accent flex items-center justify-center text-white transition cursor-pointer">
+          ✕
+        </button>
+
+        <div id="playerOverlay" class="hidden absolute inset-0 bg-black/95 flex flex-col items-center justify-center p-6 text-center">
+          <div class="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin mb-4"></div>
+          <p class="text-sm sm:text-base font-semibold text-white" id="playingText">Cargando transmisión...</p>
+          <p class="text-xs text-gray-400 mt-1" id="playingQualityText">Calidad 4K HDR • Audio Dolby Atmos</p>
+          <div class="w-full max-w-md bg-white/15 h-1.5 rounded-full overflow-hidden mt-4">
+            <div id="videoProgressBar" class="bg-accent h-full w-1/3 transition-all duration-500"></div>
+          </div>
+          <button onclick="stopVideo()" class="mt-5 text-xs bg-white/15 hover:bg-white/25 px-4 py-2 rounded-lg text-white transition cursor-pointer">
+            Salir del reproductor
+          </button>
+        </div>
+
+        <div class="absolute bottom-3 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span id="modalBadge" class="text-[11px] font-bold uppercase tracking-wider text-accent"></span>
+            <h2 id="modalTitle" class="text-xl sm:text-3xl font-extrabold text-white leading-tight"></h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="playVideo()" class="bg-accent hover:bg-accent-hover text-white font-semibold px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition shadow cursor-pointer">
+              ▶ Ver ahora
+            </button>
+            <button id="modalSoundtrackBtn" onclick="openSoundtrackFromModal()" class="bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/40 text-emerald-200 font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              🎵 OST
+            </button>
+            <button id="modalListBtn" onclick="toggleCurrentInList()" class="bg-white/15 hover:bg-white/25 text-white font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              + Mi Lista
+            </button>
+            <button id="modalDownloadBtn" onclick="downloadCurrentVideo()" class="bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/40 text-sky-200 font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              ⬇ Descargar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-gray-400">
+          <span id="modalMatch" class="text-emerald-400 font-bold"></span>
+          <span id="modalYear"></span>
+          <span id="modalDuration" class="border border-gray-600 px-1.5 py-0.5 rounded"></span>
+          <span id="modalGenre" class="text-gray-300"></span>
+        </div>
+        <p id="modalDesc" class="text-gray-300 text-xs sm:text-sm leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PERFIL DE USUARIO                                            -->
+  <!-- ===================================================================== -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-surface border border-subtle rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-modal my-auto">
+      <div class="relative h-28 bg-gradient-to-r from-rose-900/70 via-slate-900 to-black p-6 flex justify-end items-start">
+        <button onclick="closeProfileModal()" aria-label="Cerrar" class="w-8 h-8 rounded-full bg-black/50 hover:bg-accent text-white flex items-center justify-center text-xs transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="px-6 pb-6 -mt-12 relative">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex items-end gap-4">
+            <div class="relative">
+              <div id="profileBigAvatar" class="w-20 h-20 rounded-2xl bg-accent text-white flex items-center justify-center text-2xl font-extrabold ring-4 ring-[#141824] shadow-xl overflow-hidden">
+                US
+              </div>
+              <label for="profilePhotoInput" title="Cambiar foto de perfil" class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white text-black hover:bg-gray-200 flex items-center justify-center shadow cursor-pointer transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </label>
+              <input id="profilePhotoInput" type="file" accept="image/*" onchange="handleProfilePhotoUpdate(event)" class="hidden" />
+            </div>
+            <div>
+              <span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded">
+                Perfil Privado • Sesión Activa
+              </span>
+              <h2 id="profileDisplayName" class="text-xl font-extrabold mt-1">Usuario</h2>
+              <p id="profileDisplayEmail" class="text-xs text-gray-400">correo@novastream.com</p>
+            </div>
+          </div>
+          <button id="profileRemovePhotoBtn" type="button" onclick="removeProfilePhoto()" class="hidden text-xs text-gray-400 hover:text-red-400 underline self-start sm:self-end cursor-pointer">
+            Quitar foto (usar iniciales)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 my-5">
+          <div class="bg-black/25 border border-subtle rounded-2xl p-3 text-center">
+            <span id="statListCount" class="block text-lg sm:text-xl font-extrabold text-accent">0</span>
+            <span class="text-[11px] text-gray-400">En Mi Lista</span>
+          </div>
+          <div class="bg-black/25 border border-subtle rounded-2xl p-3 text-center">
+            <span id="statWatchedCount" class="block text-lg sm:text-xl font-extrabold text-emerald-400">0</span>
+            <span class="text-[11px] text-gray-400">Vistos</span>
+          </div>
+          <div class="bg-black/25 border border-subtle rounded-2xl p-3 text-center">
+            <span id="statMemberSince" class="block text-xs sm:text-sm font-bold mt-1">2026</span>
+            <span class="text-[11px] text-gray-400">Miembro desde</span>
+          </div>
+        </div>
+
+        <form onsubmit="saveProfileChanges(event)" class="space-y-3 border-t border-subtle pt-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400">Información de la cuenta</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Nombre completo</label>
+              <input id="editProfileName" type="text" required class="w-full bg-black/30 border border-subtle focus:border-accent rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-gray-400 mb-1">Correo electrónico</label>
+              <input id="editProfileEmail" type="email" required class="w-full bg-black/30 border border-subtle focus:border-accent rounded-xl px-3 py-2 text-xs sm:text-sm focus:outline-none" />
+            </div>
+          </div>
+          <button type="submit" class="w-full bg-white/10 hover:bg-white/20 text-white font-semibold py-2 rounded-xl text-xs transition cursor-pointer">
+            Guardar cambios de perfil
+          </button>
+        </form>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5 pt-4 border-t border-subtle">
+          <button onclick="closeProfileModal(); openCustomizeModal();" class="flex items-center justify-center gap-1.5 bg-accent hover:bg-accent-hover text-white font-semibold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer">
+            🎨 Personalizar
+          </button>
+          <button onclick="closeProfileModal(); openAccountSwitcher();" class="flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-semibold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer">
+            👥 Cambiar cuenta
+          </button>
+          <button onclick="handleLogout()" class="flex items-center justify-center gap-1.5 bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 font-semibold py-2.5 px-3 rounded-xl text-xs transition cursor-pointer">
+            🚪 Cerrar sesión
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PERSONALIZACIÓN DE LA APLICACIÓN                           -->
+  <!-- ===================================================================== -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-surface border border-subtle rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl animate-modal my-auto">
+      <div class="px-6 py-4 border-b border-subtle flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold">Personalizar NovaStream</h2>
+          <p class="text-xs text-gray-400">Ajusta colores, menú vertical, tema y diseño de pantalla</p>
+        </div>
+        <button onclick="closeCustomizeModal()" aria-label="Cerrar" class="w-8 h-8 rounded-full bg-white/10 hover:bg-accent text-white flex items-center justify-center text-xs transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Color del Menú Vertical -->
+        <div class="bg-black/25 border border-subtle rounded-2xl p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold">Color del menú vertical</span>
+            <input id="sidebarColorInput" type="color" value="#0d1018" oninput="setSidebarColor(this.value)" class="w-8 h-8 rounded-lg bg-transparent border border-white/25 cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- 1. Color de acento -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Color de acento</label>
+          <div class="grid grid-cols-5 gap-2.5">
+            <button type="button" onclick="setAccentColor('rose')" data-accent-opt="rose" class="accent-btn flex flex-col items-center gap-1.5 p-2 rounded-xl border border-subtle hover:bg-white/5 transition cursor-pointer">
+              <span class="w-7 h-7 rounded-full bg-[#e11d48] shadow"></span>
+              <span class="text-[11px]">Carmesí</span>
+            </button>
+            <button type="button" onclick="setAccentColor('blue')" data-accent-opt="blue" class="accent-btn flex flex-col items-center gap-1.5 p-2 rounded-xl border border-subtle hover:bg-white/5 transition cursor-pointer">
+              <span class="w-7 h-7 rounded-full bg-[#2563eb] shadow"></span>
+              <span class="text-[11px]">Eléctrico</span>
+            </button>
+            <button type="button" onclick="setAccentColor('purple')" data-accent-opt="purple" class="accent-btn flex flex-col items-center gap-1.5 p-2 rounded-xl border border-subtle hover:bg-white/5 transition cursor-pointer">
+              <span class="w-7 h-7 rounded-full bg-[#9333ea] shadow"></span>
+              <span class="text-[11px]">Neón</span>
+            </button>
+            <button type="button" onclick="setAccentColor('emerald')" data-accent-opt="emerald" class="accent-btn flex flex-col items-center gap-1.5 p-2 rounded-xl border border-subtle hover:bg-white/5 transition cursor-pointer">
+              <span class="w-7 h-7 rounded-full bg-[#059669] shadow"></span>
+              <span class="text-[11px]">Esmeralda</span>
+            </button>
+            <button type="button" onclick="setAccentColor('amber')" data-accent-opt="amber" class="accent-btn flex flex-col items-center gap-1.5 p-2 rounded-xl border border-subtle hover:bg-white/5 transition cursor-pointer">
+              <span class="w-7 h-7 rounded-full bg-[#d97706] shadow"></span>
+              <span class="text-[11px]">Ámbar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Tema de fondo -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Tema de interfaz</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button type="button" onclick="setBackgroundTheme('deep')" data-theme-opt="deep" class="theme-btn p-2.5 rounded-xl border border-subtle bg-[#0b0d13] text-white text-xs font-semibold text-center transition cursor-pointer">
+              Oscuro Profundo
+            </button>
+            <button type="button" onclick="setBackgroundTheme('oled')" data-theme-opt="oled" class="theme-btn p-2.5 rounded-xl border border-subtle bg-black text-white text-xs font-semibold text-center transition cursor-pointer">
+              Negro OLED
+            </button>
+            <button type="button" onclick="setBackgroundTheme('midnight')" data-theme-opt="midnight" class="theme-btn p-2.5 rounded-xl border border-subtle bg-[#0f172a] text-white text-xs font-semibold text-center transition cursor-pointer">
+              Azul Medianoche
+            </button>
+            <button type="button" onclick="setBackgroundTheme('light')" data-theme-opt="light" class="theme-btn p-2.5 rounded-xl border border-gray-300 bg-gray-100 text-gray-900 text-xs font-semibold text-center transition cursor-pointer">
+              Modo Claro
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Tamaño de tarjetas -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2.5">Tamaño de tarjetas del catálogo</label>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" onclick="setCardDensity('compact')" data-density-opt="compact" class="density-btn py-2 px-3 rounded-xl border border-subtle bg-black/20 text-xs font-semibold transition cursor-pointer">
+              Compacto
+            </button>
+            <button type="button" onclick="setCardDensity('standard')" data-density-opt="standard" class="density-btn py-2 px-3 rounded-xl border border-subtle bg-black/20 text-xs font-semibold transition cursor-pointer">
+              Estándar
+            </button>
+            <button type="button" onclick="setCardDensity('large')" data-density-opt="large" class="density-btn py-2 px-3 rounded-xl border border-subtle bg-black/20 text-xs font-semibold transition cursor-pointer">
+              Cine Grande
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Preferencias de reproducción -->
+        <div class="space-y-3 pt-2 border-t border-subtle">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="block text-xs font-semibold">Reproducción automática</span>
+              <span class="text-[11px] text-gray-400">Iniciar video al abrir detalles</span>
+            </div>
+            <input id="prefAutoplay" type="checkbox" onchange="togglePrefSetting('autoplay', this.checked)" class="w-4 h-4 accent-rose-600 cursor-pointer" />
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="block text-xs font-semibold">Mostrar porcentaje de coincidencia</span>
+              <span class="text-[11px] text-gray-400">Etiqueta verde de recomendación</span>
+            </div>
+            <input id="prefShowMatch" type="checkbox" checked onchange="togglePrefSetting('showMatch', this.checked)" class="w-4 h-4 accent-rose-600 cursor-pointer" />
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold">Calidad de transmisión</span>
+            <select id="prefQuality" onchange="togglePrefSetting('quality', this.value)" class="bg-black/30 border border-subtle rounded-lg px-2.5 py-1 text-xs focus:outline-none">
+              <option value="4K HDR">4K Ultra HD + HDR</option>
+              <option value="1080p HD">1080p Full HD</option>
+              <option value="Ahorro de datos">Ahorro de datos (720p)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-3 border-t border-subtle">
+          <button type="button" onclick="resetCustomization()" class="text-xs text-gray-400 hover:text-white underline cursor-pointer">
+            Restaurar valores
+          </button>
+          <button type="button" onclick="closeCustomizeModal()" class="bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition cursor-pointer">
+            Listo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: CAMBIAR CUENTA (ESTILO PERFIL CENTRADO SIN CORTES)           -->
+  <!-- ===================================================================== -->
+  <div id="accountSwitcherModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-surface border border-subtle rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-modal my-auto">
+      <div class="relative h-24 bg-gradient-to-r from-indigo-950 via-slate-900 to-rose-950/70 px-6 flex items-center justify-between">
+        <div>
+          <span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-accent-soft text-accent border border-accent/30 rounded">
+            Multicuenta Privada
+          </span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1">¿Quién está viendo ahora?</h2>
+        </div>
+        <button onclick="closeAccountSwitcherModal()" aria-label="Cerrar" class="w-8 h-8 rounded-full bg-black/50 hover:bg-accent text-white flex items-center justify-center text-xs transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <p class="text-xs text-gray-400">
+          Selecciona un perfil para cambiar de sesión al instante o crea una cuenta nueva con sus propios datos.
+        </p>
+
+        <div id="modalProfilesGrid" class="flex flex-wrap items-start justify-center gap-4 sm:gap-6 py-2"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-subtle">
+          <button id="modalManageAccountsBtn" type="button" onclick="toggleManageAccountsMode()"
+            class="px-4 py-2 rounded-xl border border-subtle hover:border-accent text-xs font-semibold transition cursor-pointer">
+            Administrar cuentas
+          </button>
+          <button type="button" onclick="closeAccountSwitcherModal()"
+            class="bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-2 rounded-xl text-xs transition cursor-pointer">
+            Listo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN PARA ELIMINAR CUENTA -->
+  <div id="confirmDeleteAccountModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#141824] border border-white/15 rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl animate-modal">
+      <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/40 text-red-400 flex items-center justify-center mx-auto text-xl">
+        🗑️
+      </div>
+      <h3 class="text-lg font-extrabold text-white">¿Eliminar esta cuenta?</h3>
+      <p id="confirmDeleteAccountText" class="text-xs text-gray-400 leading-relaxed">
+        Se borrarán permanentemente su Mi Lista, historial, canciones favoritas y configuración personal.
+      </p>
+      <div class="flex items-center gap-3 pt-2">
+        <button type="button" onclick="closeDeleteAccountConfirm()" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer">
+          Cancelar
+        </button>
+        <button type="button" onclick="confirmDeleteAccount()" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition cursor-pointer">
+          Sí, eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST / NOTIFICACIÓN FLOTANTE -->
+  <div id="toastNotification" class="fixed bottom-20 md:bottom-16 right-4 z-50 hidden bg-surface border border-subtle px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-accent"></span>
+    <span id="toastText">Acción completada</span>
+  </div>
+
+  <!-- Enlace al archivo JavaScript principal -->
+  <script src="index.js"></script>
+</body>
+</html>
