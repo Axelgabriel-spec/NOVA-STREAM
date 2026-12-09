@@ -1886,6 +1886,156 @@ function inicializarBuscador() {
 // Activa el buscador al cargar la página
 document.addEventListener('DOMContentLoaded', inicializarBuscador);
 
+// =========================================================================
+// APERTURA DE MODAL AL DAR CLIC EN CUALQUIER PELÍCULA O SERIE
+// =========================================================================
+function openModal(itemId) {
+  const item = catalog.find(c => Number(c.id) === Number(itemId));
+  if (!item) {
+    console.warn('No se encontró el título con ID:', itemId);
+    return;
+  }
+
+  currentModalItem = item;
+
+  // 1. Busca tu modal existente en el HTML o crea uno dinámico si no existe
+  let modal = document.getElementById('detailModal') || document.getElementById('movieModal') || document.getElementById('playerModal');
+
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'detailModal';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto';
+    document.body.appendChild(modal);
+  }
+
+  // 2. Renderiza el contenido completo del título seleccionado con botones funcionales
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="relative w-full max-w-3xl rounded-2xl bg-[#141824] border border-white/15 text-white shadow-2xl overflow-hidden my-auto">
+      <button type="button" onclick="closeModal()" aria-label="Cerrar"
+        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/70 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition cursor-pointer">
+        ✕
+      </button>
+
+      <!-- Zona de portada / reproductor -->
+      <div id="modalMediaBox" class="relative w-full aspect-video bg-black overflow-hidden">
+        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover opacity-85" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#141824] via-transparent to-black/30"></div>
+        <button type="button" onclick="reproducirDesdeModal()"
+          class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-2xl flex items-center justify-center shadow-2xl hover:scale-110 transition cursor-pointer">
+          ▶
+        </button>
+      </div>
+
+      <!-- Detalles y controles -->
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold mb-2">
+          <span class="text-emerald-400 font-bold">${item.match || '95%'} de coincidencia</span>
+          <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">${item.year || '2026'}</span>
+          <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">${item.duration || 'HD'}</span>
+          <span class="text-gray-400">${item.genre || ''}</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">${item.title}</h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">${item.desc || 'Sin descripción disponible.'}</p>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="reproducirDesdeModal()"
+            class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+            ▶ Ver ahora
+          </button>
+          <button type="button" onclick="toggleMyListFromModal(${item.id})"
+            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition cursor-pointer">
+            ${typeof myList !== 'undefined' && myList.includes(item.id) ? '✓ En Mi Lista' : '+ Mi Lista'}
+          </button>
+          <button type="button" onclick="downloadCurrentVideo()"
+            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition cursor-pointer">
+            ⬇ Descargar / Ficha
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function closeModal() {
+  const modal = document.getElementById('detailModal') || document.getElementById('movieModal') || document.getElementById('playerModal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.innerHTML = ''; // Detiene el audio/video al cerrar
+  }
+  currentModalItem = null;
+}
+
+function toggleMyListFromModal(id) {
+  if (!Array.isArray(myList)) myList = [];
+  const idx = myList.indexOf(id);
+  if (idx === -1) {
+    myList.push(id);
+    if (typeof showToast === 'function') showToast('Agregado a Mi Lista');
+  } else {
+    myList.splice(idx, 1);
+    if (typeof showToast === 'function') showToast('Eliminado de Mi Lista');
+  }
+  if (typeof persistActiveAccountData === 'function') persistActiveAccountData();
+  if (typeof renderCatalog === 'function') renderCatalog();
+  openModal(id); // Refresca el estado del botón
+}
+
+async function reproducirDesdeModal() {
+  if (!currentModalItem) return;
+  const mediaBox = document.getElementById('modalMediaBox');
+  if (!mediaBox) return;
+
+  const fileUrl = currentModalItem.videoUrl || '';
+
+  // 1. Si es un video .mp4 directo
+  if (fileUrl && /\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(fileUrl)) {
+    mediaBox.innerHTML = `
+      <video src="${fileUrl}" controls autoplay playsinline class="w-full h-full bg-black"></video>
+    `;
+    return;
+  }
+
+  // 2. Si viene de TMDB, busca y reproduce su tráiler oficial de YouTube dentro del mismo recuadro
+  const matchId = fileUrl.match(/\/(movie|tv)\/(\d+)/);
+  const mediaType = matchId ? matchId[1] : (currentModalItem.type === 'serie' ? 'tv' : 'movie');
+  const tmdbId = matchId ? matchId[2] : (currentModalItem.tmdbId || (currentModalItem.id > 100000 ? currentModalItem.id - 100000 : currentModalItem.id));
+
+  mediaBox.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm text-gray-300">Cargando video...</div>`;
+
+  try {
+    let res = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tmdbId}/videos?api_key=${TMDB_API_KEY}&language=es-MX`);
+    let data = await res.json();
+
+    if (!data.results || data.results.length === 0) {
+      res = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tmdbId}/videos?api_key=${TMDB_API_KEY}&language=en-US`);
+      data = await res.json();
+    }
+
+    const trailer = (data.results || []).find(v => v.site === 'YouTube' && (v.type === 'Trailer' || v.type === 'Teaser')) || (data.results || [])[0];
+
+    if (trailer && trailer.key) {
+      mediaBox.innerHTML = `
+        <iframe class="w-full h-full border-0"
+          src="https://www.youtube.com/embed/${trailer.key}?autoplay=1&rel=0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      `;
+    } else {
+      mediaBox.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-4 text-center">
+          <p class="text-sm text-gray-300">No hay video directo disponible para este título.</p>
+          ${fileUrl ? `<a href="${fileUrl}" target="_blank" class="px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold">Abrir en TMDB</a>` : ''}
+        </div>
+      `;
+    }
+  } catch (err) {
+    mediaBox.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm text-rose-400">Error al cargar el reproductor.</div>`;
+  }
+}
+
 // Al iniciar la app o entrar con una cuenta:
 initAuth();
 cargarCatalogoDesdeTMDB();
