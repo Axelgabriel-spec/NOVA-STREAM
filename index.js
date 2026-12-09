@@ -1,180 +1,299 @@
-const PLUTO_TV_URLS = {
+const STREAM_URLS = {
   home: 'https://pluto.tv/latam/home/',
   live: 'https://pluto.tv/latam/watch/live-tv/',
   search: 'https://pluto.tv/latam/search'
 };
 
 // =========================================================================
-// CATÁLOGO PLUTO TV LATINOAMÉRICA (IFRAMES EN VIVO Y ON DEMAND)
+// CATÁLOGO DE SERIES, PELÍCULAS Y DOCUMENTALES (ESTILO PÓSTER VERTICAL)
 // =========================================================================
 const catalog = [
+  // --- CATEGORÍA: NICKELODEON TEEN ---
   {
     id: 1,
-    title: "Pluto TV Cine Estelar",
-    type: "pelicula",
-    section: "Pluto TV • Películas en Vivo",
+    title: "Victorious",
+    type: "serie",
+    section: "Nickelodeon Teen",
     year: 2026,
-    duration: "En Vivo 24/7",
+    duration: "4 Temp.",
     match: "99%",
-    genre: "Cine • Éxitos de Taquilla",
-    img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-estelar",
-    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-estelar",
-    desc: "Las mejores películas de Hollywood, drama, acción y aventuras transmitidas las 24 horas completamente gratis en Pluto TV."
+    genre: "Comedia • Música",
+    img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/victorious-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/victorious-latam",
+    desc: "Tori Vega entra inesperadamente a Hollywood Arts, una prestigiosa escuela secundaria de artes escénicas llena de estudiantes excéntricos y talentosos."
   },
   {
     id: 2,
-    title: "Pluto TV Cine Acción",
-    type: "pelicula",
-    section: "Pluto TV • Películas en Vivo",
+    title: "Sam & Cat",
+    type: "serie",
+    section: "Nickelodeon Teen",
     year: 2026,
-    duration: "En Vivo 24/7",
+    duration: "1 Temp.",
     match: "98%",
-    genre: "Acción • Adrenalina",
-    img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-accion",
-    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-accion",
-    desc: "Persecuciones a alta velocidad, artes marciales y explosiones sin pausa en el canal de acción de Pluto TV Latinoamérica."
+    genre: "Comedia • Juvenil",
+    img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/sam-and-cat-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/sam-and-cat-latam",
+    desc: "Sam Puckett y Cat Valentine se convierten en mejores amigas, compañeras de cuarto y socias de un divertido negocio de niñeras en Los Ángeles."
   },
   {
     id: 3,
-    title: "Pluto TV Cine Ciencia Ficción",
-    type: "pelicula",
-    section: "Pluto TV • Películas en Vivo",
+    title: "Big Time Rush",
+    type: "serie",
+    section: "Nickelodeon Teen",
     year: 2026,
-    duration: "En Vivo 24/7",
+    duration: "4 Temp.",
     match: "97%",
-    genre: "Ciencia Ficción • Futuro",
-    img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-sci-fi",
-    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-sci-fi",
-    desc: "Viajes espaciales, distopías futuristas y tecnología alienígena en programación continua gratuita."
+    genre: "Comedia • Música",
+    img: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/big-time-rush-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/big-time-rush-latam",
+    desc: "Cuatro jugadores de hockey de Minnesota ven cambiar sus vidas de la noche a la mañana cuando son elegidos para formar una banda pop en Hollywood."
   },
   {
     id: 4,
-    title: "Pluto TV Cine Terror",
-    type: "pelicula",
-    section: "Pluto TV • Películas en Vivo",
+    title: "The Thundermans",
+    type: "serie",
+    section: "Nickelodeon Teen",
     year: 2026,
-    duration: "En Vivo 24/7",
-    match: "96%",
-    genre: "Terror • Suspenso",
-    img: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-terror",
-    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-terror",
-    desc: "Clásicos del horror, suspenso psicológico y criaturas sobrenaturales sin suscripción."
+    duration: "4 Temp.",
+    match: "98%",
+    genre: "Superhéroes • Comedia",
+    img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/the-thundermans-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/the-thundermans-latam",
+    desc: "Una familia suburbana con superpoderes intenta llevar una vida normal mientras los mellizos Phoebe y Max compiten por sus habilidades."
   },
   {
     id: 5,
-    title: "Pluto TV Series",
+    title: "Game Shakers",
     type: "serie",
-    section: "Pluto TV • Series y Entretenimiento",
+    section: "Nickelodeon Teen",
     year: 2026,
-    duration: "En Vivo 24/7",
-    match: "98%",
-    genre: "Series • Drama y Crimen",
-    img: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-series",
-    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-series",
-    desc: "Maratones de tus series favoritas de drama, misterio y acción disponibles gratis en Pluto TV."
+    duration: "3 Temp.",
+    match: "96%",
+    genre: "Comedia • Videojuegos",
+    img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/game-shakers-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/game-shakers-latam",
+    desc: "Dos chicas de séptimo grado crean un videojuego viral para un proyecto escolar y fundan una exitosa empresa en Brooklyn."
   },
   {
     id: 6,
-    title: "Pluto TV Anime",
+    title: "iCarly",
     type: "serie",
-    section: "Pluto TV • Series y Entretenimiento",
+    section: "Nickelodeon Teen",
     year: 2026,
-    duration: "En Vivo 24/7",
+    duration: "6 Temp.",
     match: "99%",
-    genre: "Anime • Aventura",
-    img: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-anime",
-    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-anime",
-    desc: "Los mejores títulos de animación japonesa, batallas épicas y aventuras dobladas al español."
+    genre: "Comedia • Juvenil",
+    img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/icarly",
+    plutoUrl: "https://pluto.tv/latam/live-tv/icarly",
+    desc: "Carly Shay y sus mejores amigos Sam y Freddie producen su propio programa web desde casa y se convierten en fenómenos de internet."
   },
+
+  // --- CATEGORÍA: PELÍCULAS ESTELARES ---
   {
     id: 7,
-    title: "Pluto TV Star Trek",
-    type: "serie",
-    section: "Pluto TV • Series y Entretenimiento",
+    title: "Cine Estelar",
+    type: "pelicula",
+    section: "Películas Estelares",
     year: 2026,
-    duration: "En Vivo 24/7",
-    match: "97%",
-    genre: "Ciencia Ficción • Serie",
-    img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/star-trek",
-    plutoUrl: "https://pluto.tv/latam/live-tv/star-trek",
-    desc: "Explora la frontera final con episodios clásicos y modernos de la saga Star Trek las 24 horas."
+    duration: "En Vivo",
+    match: "98%",
+    genre: "Drama • Éxitos",
+    img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-estelar",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-estelar",
+    desc: "Grandes producciones cinematográficas de drama, suspenso y aventuras disponibles las 24 horas."
   },
   {
     id: 8,
-    title: "Pluto TV CSI",
-    type: "serie",
-    section: "Pluto TV • Series y Entretenimiento",
+    title: "Cine Acción",
+    type: "pelicula",
+    section: "Películas Estelares",
     year: 2026,
-    duration: "En Vivo 24/7",
-    match: "96%",
-    genre: "Crimen • Investigación",
-    img: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/csi",
-    plutoUrl: "https://pluto.tv/latam/live-tv/csi",
-    desc: "Sigue la evidencia forense en los casos más complejos de investigación criminal."
+    duration: "En Vivo",
+    match: "97%",
+    genre: "Acción • Adrenalina",
+    img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-accion",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-accion",
+    desc: "Persecuciones, artes marciales y explosiones sin pausa en una selección continua de películas de acción."
   },
   {
     id: 9,
-    title: "Pluto TV Naturaleza",
-    type: "documental",
-    section: "Pluto TV • Documentales y Cultura",
+    title: "Cine Ciencia Ficción",
+    type: "pelicula",
+    section: "Películas Estelares",
     year: 2026,
-    duration: "En Vivo 24/7",
-    match: "99%",
-    genre: "Naturaleza • Documental",
-    img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-naturaleza",
-    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-naturaleza",
-    desc: "Documentales espectaculares sobre la vida salvaje, los océanos y los ecosistemas del planeta."
+    duration: "En Vivo",
+    match: "96%",
+    genre: "Ciencia Ficción",
+    img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-sci-fi",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-sci-fi",
+    desc: "Viajes espaciales, distopías futuristas y mundos alienígenas en programación continua."
   },
   {
     id: 10,
-    title: "Pluto TV Historia",
-    type: "documental",
-    section: "Pluto TV • Documentales y Cultura",
+    title: "Cine Terror",
+    type: "pelicula",
+    section: "Películas Estelares",
     year: 2026,
-    duration: "En Vivo 24/7",
+    duration: "En Vivo",
     match: "95%",
-    genre: "Historia • Ciencia",
-    img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-historia",
-    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-historia",
-    desc: "Los acontecimientos, civilizaciones y personajes que transformaron el mundo."
+    genre: "Terror • Suspenso",
+    img: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-terror",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-terror",
+    desc: "Clásicos del horror y suspenso psicológico para los amantes del miedo."
   },
   {
     id: 11,
-    title: "Pluto TV On Demand (Películas Gratis)",
+    title: "Cine Comedia",
     type: "pelicula",
-    section: "Pluto TV • Catálogo Bajo Demanda",
+    section: "Películas Estelares",
     year: 2026,
-    duration: "A la carta",
-    match: "98%",
-    genre: "On Demand • Gratis",
-    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b90?auto=format&fit=crop&w=800&q=80",
-    iframeUrl: "https://pluto.tv/latam/on-demand",
-    plutoUrl: "https://pluto.tv/latam/on-demand",
-    desc: "Elige qué película o serie quieres ver y cuándo verla dentro del catálogo bajo demanda gratuito de Pluto TV."
+    duration: "En Vivo",
+    match: "96%",
+    genre: "Comedia • Familiar",
+    img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-comedia",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-comedia",
+    desc: "Las mejores comedias románticas, familiares y clásicos del humor."
   },
+
+  // --- CATEGORÍA: SERIES Y CRIMEN ---
   {
     id: 12,
-    title: "Pluto TV Guía Completa en Vivo",
-    type: "documental",
-    section: "Pluto TV • Catálogo Bajo Demanda",
+    title: "CSI: Investigación",
+    type: "serie",
+    section: "Series y Crimen",
     year: 2026,
-    duration: "+120 Canales",
+    duration: "15 Temp.",
+    match: "98%",
+    genre: "Crimen • Misterio",
+    img: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/csi",
+    plutoUrl: "https://pluto.tv/latam/live-tv/csi",
+    desc: "Un equipo de científicos forenses analiza cada pista física en la escena del crimen para resolver casos imposibles."
+  },
+  {
+    id: 13,
+    title: "Star Trek",
+    type: "serie",
+    section: "Series y Crimen",
+    year: 2026,
+    duration: "7 Temp.",
+    match: "97%",
+    genre: "Ciencia Ficción • Aventura",
+    img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/star-trek",
+    plutoUrl: "https://pluto.tv/latam/live-tv/star-trek",
+    desc: "Explora la frontera final a bordo de la nave Enterprise en misiones diplomáticas y de descubrimiento galáctico."
+  },
+  {
+    id: 14,
+    title: "South Park",
+    type: "serie",
+    section: "Series y Crimen",
+    year: 2026,
+    duration: "26 Temp.",
     match: "99%",
-    genre: "TV en Vivo • Gratis",
-    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    genre: "Animación • Comedia",
+    img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/south-park-latam",
+    plutoUrl: "https://pluto.tv/latam/live-tv/south-park-latam",
+    desc: "Las irreverentes y satíricas aventuras de Stan, Kyle, Cartman y Kenny en un pequeño pueblo de Colorado."
+  },
+  {
+    id: 15,
+    title: "Naruto",
+    type: "serie",
+    section: "Series y Crimen",
+    year: 2026,
+    duration: "9 Temp.",
+    match: "99%",
+    genre: "Anime • Acción",
+    img: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/naruto",
+    plutoUrl: "https://pluto.tv/latam/live-tv/naruto",
+    desc: "Naruto Uzumaki, un joven ninja hiperactivo, busca el reconocimiento de su aldea y sueña con convertirse en Hokage."
+  },
+  {
+    id: 16,
+    title: "Novelas y Drama",
+    type: "serie",
+    section: "Series y Crimen",
+    year: 2026,
+    duration: "En Vivo",
+    match: "95%",
+    genre: "Drama • Romance",
+    img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-novelas",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-novelas",
+    desc: "Historias de pasión, secretos familiares y giros inesperados en español."
+  },
+
+  // --- CATEGORÍA: DOCUMENTALES Y NATURALEZA ---
+  {
+    id: 17,
+    title: "Planeta Naturaleza",
+    type: "documental",
+    section: "Documentales y Naturaleza",
+    year: 2026,
+    duration: "En Vivo",
+    match: "99%",
+    genre: "Naturaleza • Vida Salvaje",
+    img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-naturaleza",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-naturaleza",
+    desc: "Documentales espectaculares sobre la fauna salvaje, los océanos y los ecosistemas más extremos de la Tierra."
+  },
+  {
+    id: 18,
+    title: "Archivos de Historia",
+    type: "documental",
+    section: "Documentales y Naturaleza",
+    year: 2026,
+    duration: "En Vivo",
+    match: "96%",
+    genre: "Historia • Civilizaciones",
+    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b90?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-historia",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-historia",
+    desc: "Los acontecimientos, descubrimientos y personajes que moldearon la historia de la humanidad."
+  },
+  {
+    id: 19,
+    title: "Deportes Extremos",
+    type: "documental",
+    section: "Documentales y Naturaleza",
+    year: 2026,
+    duration: "En Vivo",
+    match: "97%",
+    genre: "Deportes • Acción",
+    img: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-deportes",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-deportes",
+    desc: "Competencias de alto impacto, artes marciales y deportes extremos las 24 horas."
+  },
+  {
+    id: 20,
+    title: "Guía en Vivo (+120 Canales)",
+    type: "documental",
+    section: "Documentales y Naturaleza",
+    year: 2026,
+    duration: "En Vivo",
+    match: "99%",
+    genre: "TV en Vivo • Variedad",
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
     iframeUrl: "https://pluto.tv/latam/watch/live-tv/",
     plutoUrl: "https://pluto.tv/latam/watch/live-tv/",
-    desc: "Accede a la parrilla completa con más de 120 canales gratuitos de cine, series, deportes, música y noticias."
+    desc: "Explora toda la programación en vivo de cine, series, comedia, música y documentales."
   }
 ];
 
@@ -259,7 +378,7 @@ let audioVolume = 0.7;
 let trackElapsedSec = 0;
 
 // =========================================================================
-// 1. INTEGRACIÓN CON PLUTO TV LATINOAMÉRICA
+// 1. APERTURA EXTERNA DIRECTA
 // =========================================================================
 function abrirEnPlutoTV(titulo = '', seccion = 'search', urlDirecta = '') {
   if (urlDirecta) {
@@ -268,7 +387,7 @@ function abrirEnPlutoTV(titulo = '', seccion = 'search', urlDirecta = '') {
   }
 
   if (seccion === 'live') {
-    window.open(PLUTO_TV_URLS.live, '_blank', 'noopener,noreferrer');
+    window.open(STREAM_URLS.live, '_blank', 'noopener,noreferrer');
     return;
   }
 
@@ -276,10 +395,10 @@ function abrirEnPlutoTV(titulo = '', seccion = 'search', urlDirecta = '') {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(titulo).catch(() => {});
     }
-    showToast(`Abriendo Pluto TV (título "${titulo}" copiado para pegar)`);
-    window.open(PLUTO_TV_URLS.search, '_blank', 'noopener,noreferrer');
+    showToast(`Título "${titulo}" copiado para buscar`);
+    window.open(STREAM_URLS.search, '_blank', 'noopener,noreferrer');
   } else {
-    window.open(PLUTO_TV_URLS.home, '_blank', 'noopener,noreferrer');
+    window.open(STREAM_URLS.home, '_blank', 'noopener,noreferrer');
   }
 }
 
@@ -915,13 +1034,13 @@ function resetCustomization() {
 }
 
 // =========================================================================
-// 4. ACCESO DIRECTO PLUTO TV Y DESCARGAS DE AUDIO (.WAV / .MP3)
+// 4. DESCARGAS DE AUDIO (.WAV / .MP3)
 // =========================================================================
 function downloadCurrentVideo() {
   if (!currentModalItem) return;
-  const targetUrl = currentModalItem.plutoUrl || currentModalItem.iframeUrl || PLUTO_TV_URLS.live;
+  const targetUrl = currentModalItem.plutoUrl || currentModalItem.iframeUrl || STREAM_URLS.live;
   window.open(targetUrl, '_blank', 'noopener,noreferrer');
-  showToast(`Abriendo canal en Pluto TV: ${currentModalItem.title}`);
+  showToast(`Abriendo canal: ${currentModalItem.title}`);
 }
 
 function downloadCurrentTrack() {
@@ -1062,7 +1181,7 @@ function switchMainView(view) {
     musicView?.classList.add('hidden');
     heroSection?.classList.remove('hidden');
     videoView?.classList.remove('hidden');
-    if (searchInput) searchInput.placeholder = 'Buscar canales, películas, series...';
+    if (searchInput) searchInput.placeholder = 'Buscar series, películas, documentales...';
     renderCatalog(searchInput?.value || '');
   }
   updateNavbarActiveState();
@@ -1394,7 +1513,7 @@ function updatePlayerLikeButton() {
 }
 
 // =========================================================================
-// 6. CATÁLOGO PLUTO TV, MODAL DINÁMICO Y REPRODUCTOR IFRAME
+// 6. CARRUSELES HORIZONTALES DE PÓSTERS VERTICALES (ESTILO NICKELODEON TEEN)
 // =========================================================================
 function syncListCounters() {
   const c1 = document.getElementById('listCount');
@@ -1439,44 +1558,51 @@ function renderCatalog(searchQuery = '') {
   });
 
   if (filtrados.length === 0) {
-    container.innerHTML = `<p class="text-gray-400 text-center py-12">No se encontraron canales o títulos para mostrar.</p>`;
+    container.innerHTML = `<p class="text-gray-400 text-center py-12">No se encontraron títulos para mostrar.</p>`;
     return;
   }
 
   const secciones = {};
   filtrados.forEach(item => {
-    const sec = item.section || 'Pluto TV';
+    const sec = item.section || 'Destacados';
     if (!secciones[sec]) secciones[sec] = [];
     secciones[sec].push(item);
   });
 
-  const gridColsClass = userPrefs.density === 'compact'
-    ? 'grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
-    : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5';
+  const cardWidthClass = userPrefs.density === 'compact'
+    ? 'w-32 sm:w-40 md:w-44'
+    : 'w-36 sm:w-44 md:w-52';
 
   container.innerHTML = Object.entries(secciones).map(([nombreSeccion, items]) => `
-    <section class="mb-10">
-      <h2 class="text-xl sm:text-2xl font-bold mb-4 px-1">${nombreSeccion}</h2>
-      <div class="grid ${gridColsClass} gap-4 sm:gap-6">
-        ${items.map(item => `
-          <div onclick="openModal(${item.id})" class="group relative rounded-xl overflow-hidden bg-[#141824] border border-white/10 cursor-pointer hover:scale-[1.03] hover:border-amber-400/70 transition-all duration-200 shadow-lg">
-            <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
-              <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-400 text-black text-[10px] font-extrabold uppercase tracking-wider shadow">
-                Pluto TV
-              </span>
+    <section class="mb-9">
+      <div class="flex items-center gap-1.5 mb-3.5 px-1">
+        <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">${nombreSeccion}</h2>
+        <span class="text-lg sm:text-xl font-bold text-gray-400">&gt;</span>
+      </div>
+      <div class="flex gap-3.5 sm:gap-4 overflow-x-auto pb-3 scroll-smooth" style="scrollbar-width: none;">
+        ${items.map(item => {
+          const inList = myList.includes(item.id);
+          return `
+            <div onclick="openModal(${item.id})" class="group flex-none ${cardWidthClass} cursor-pointer select-none">
+              <div class="relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-slate-900 shadow-lg ring-1 ring-white/10 group-hover:ring-2 group-hover:ring-white/60 transition-all duration-200">
+                <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-200 flex items-center justify-center">
+                  <div class="w-11 h-11 rounded-full bg-white/95 text-black flex items-center justify-center font-bold text-base shadow-xl">▶</div>
+                </div>
+                <button type="button" onclick="event.stopPropagation(); quickToggleList(${item.id})" title="${inList ? 'Quitar de Mi Lista' : 'Añadir a Mi Lista'}"
+                  class="absolute top-2 right-2 w-7 h-7 rounded-full ${inList ? 'bg-emerald-500 text-black' : 'bg-black/65 text-white hover:bg-white hover:text-black'} font-bold text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition cursor-pointer">
+                  ${inList ? '✓' : '+'}
+                </button>
+              </div>
+              <div class="mt-2 px-0.5">
+                <h3 class="font-bold text-xs sm:text-sm truncate group-hover:text-white transition">${item.title}</h3>
+                ${userPrefs.showMatch !== false ? `
+                  <p class="text-[11px] text-gray-400 truncate mt-0.5">${item.duration} • ${item.genre}</p>
+                ` : ''}
+              </div>
             </div>
-            <div class="p-3">
-              ${userPrefs.showMatch !== false ? `
-                <div class="flex items-center justify-between text-xs text-amber-400 font-bold mb-1">
-                  <span>${item.duration || 'Gratis'}</span>
-                  <span class="text-emerald-400">${item.match || '98%'}</span>
-                </div>` : ''}
-              <h3 class="font-bold text-sm sm:text-base truncate">${item.title}</h3>
-              <p class="text-xs text-gray-400 truncate mt-0.5">${item.genre || ''}</p>
-            </div>
-          </div>
-        `).join('')}
+          `;
+        }).join('')}
       </div>
     </section>
   `).join('');
@@ -1500,7 +1626,7 @@ function openModal(itemId) {
   document.getElementById('detailModal')?.classList.add('hidden');
   const inList = Array.isArray(myList) && myList.includes(item.id);
   const safeTitle = item.title.replace(/'/g, "\\'");
-  const plutoLink = item.plutoUrl || item.iframeUrl || PLUTO_TV_URLS.live;
+  const directLink = item.plutoUrl || item.iframeUrl || STREAM_URLS.live;
 
   modal.classList.remove('hidden');
   modal.innerHTML = `
@@ -1517,9 +1643,9 @@ function openModal(itemId) {
 
       <div class="p-5 sm:p-6">
         <div class="flex flex-wrap items-center gap-2 text-xs font-semibold mb-2">
-          <span class="px-2 py-0.5 rounded bg-amber-400 text-black font-extrabold">PLUTO TV GRATIS</span>
+          <span class="px-2 py-0.5 rounded bg-amber-400 text-black font-extrabold">GRATIS</span>
           <span class="text-emerald-400 font-bold">${item.match || '98%'} de coincidencia</span>
-          <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">${item.duration || 'En Vivo'}</span>
+          <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">${item.duration || 'Disponible'}</span>
           <span class="text-gray-400">${item.genre || ''}</span>
         </div>
 
@@ -1529,15 +1655,15 @@ function openModal(itemId) {
         <div class="flex flex-wrap gap-3">
           <button type="button" onclick="reproducirDesdeModal()"
             class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-sm flex items-center gap-2 transition cursor-pointer">
-            ▶ Reproducir en Iframe
+            ▶ Reproducir ahora
           </button>
-          <button type="button" onclick="abrirEnPlutoTV('', 'direct', '${plutoLink}')"
+          <button type="button" onclick="abrirEnPlutoTV('', 'direct', '${directLink}')"
             class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer">
-            📺 Abrir Canal en Pluto TV
+            📺 Abrir señal directa
           </button>
           <button type="button" onclick="abrirEnPlutoTV('${safeTitle}', 'search')"
             class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition cursor-pointer">
-            🔍 Buscar en Pluto TV
+            🔍 Buscar episodios
           </button>
           <button type="button" onclick="toggleMyListFromModal(${item.id})"
             class="px-4 py-2.5 rounded-xl ${inList ? 'bg-emerald-600/85 hover:bg-emerald-600' : 'bg-white/10 hover:bg-white/20'} text-white font-semibold text-sm transition cursor-pointer">
@@ -1580,7 +1706,7 @@ function reproducirDesdeModal() {
     persistActiveAccountData();
   }
 
-  const iframeSrc = currentModalItem.iframeUrl || currentModalItem.plutoUrl || PLUTO_TV_URLS.live;
+  const iframeSrc = currentModalItem.iframeUrl || currentModalItem.plutoUrl || STREAM_URLS.live;
 
   mediaBox.innerHTML = `
     <div class="relative w-full h-full bg-black">
@@ -1594,7 +1720,7 @@ function reproducirDesdeModal() {
       <div class="absolute bottom-2 right-2 z-10">
         <a href="${iframeSrc}" target="_blank" rel="noopener noreferrer"
           class="px-3 py-1.5 rounded-lg bg-black/80 hover:bg-amber-400 hover:text-black text-white text-xs font-bold border border-white/20 transition">
-          Si no carga el reproductor, abrir en Pluto TV ↗
+          Abrir en ventana completa ↗
         </a>
       </div>
     </div>
@@ -1653,6 +1779,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
+
+  const heroPlayBtn = document.getElementById('heroPlayBtn');
+  if (heroPlayBtn && catalog.length > 0) {
+    heroPlayBtn.onclick = () => openModal(catalog[0].id);
+  }
 
   initAuth();
   inicializarBuscador();
