@@ -6,7 +6,6 @@ const STREAM_URLS = {
 
 // =========================================================================
 // CONFIGURACIÓN DE YOUTUBE DATA API V3
-// (Pega aquí tu clave de Google Cloud Console)
 // =========================================================================
 const YOUTUBE_API_KEY = 'AIzaSyDpdrIeUXhyFR0SoEEpVeCo6A5OmdeHny4';
 
@@ -189,6 +188,14 @@ let audioVolume = 0.7;
 let trackElapsedSec = 0;
 
 // =========================================================================
+// BLOQUEO DE SCROLL EN MÓVIL CUANDO HAY UN MODAL ABIERTO
+// =========================================================================
+function setBodyModalLock(isLocked) {
+  document.body.style.overflow = isLocked ? 'hidden' : '';
+  document.documentElement.style.overflowX = 'hidden';
+}
+
+// =========================================================================
 // 1. INTEGRACIÓN YOUTUBE DATA API V3 (SERIES Y PELÍCULAS INDIVIDUALES)
 // =========================================================================
 function limpiarTituloSerie(rawTitle) {
@@ -288,7 +295,7 @@ function abrirEnPlutoTV(titulo = '', seccion = 'search', urlDirecta = '') {
 }
 
 // =========================================================================
-// 2. MENÚ VERTICAL ADAPTATIVO Y SISTEMA MULTICUENTA (CORREGIDO)
+// 2. MENÚ VERTICAL ADAPTATIVO Y SISTEMA MULTICUENTA
 // =========================================================================
 function toggleMobileDrawer() {
   const sidebar = document.getElementById('verticalSidebar');
@@ -421,7 +428,6 @@ function initAuth() {
   loadAccountsFromStorage();
   const savedActiveId = localStorage.getItem(STORAGE_KEYS.ACTIVE_ID);
 
-  // 1. Si hay sesión activa guardada, entra directo sin pedir registro
   if (savedActiveId && accountsList.length > 0) {
     const activeAccount = accountsList.find(acc => acc.id === savedActiveId);
     if (activeAccount) {
@@ -431,7 +437,6 @@ function initAuth() {
     }
   }
 
-  // 2. Si existen cuentas guardadas en este navegador/dominio, muestra el selector de perfiles
   if (accountsList.length > 0) {
     document.getElementById('appShell')?.classList.add('hidden');
     document.getElementById('authScreen')?.classList.remove('hidden');
@@ -439,7 +444,6 @@ function initAuth() {
     return;
   }
 
-  // 3. Si es un dominio nuevo (ej. GitHub Pages por primera vez), muestra registro limpio
   document.getElementById('appShell')?.classList.add('hidden');
   document.getElementById('authScreen')?.classList.remove('hidden');
   showRegisterView(false);
@@ -550,12 +554,14 @@ function openAccountSwitcher() {
   const btn2 = document.getElementById('modalManageAccountsBtn');
   if (btn2) btn2.textContent = 'Administrar cuentas';
   renderNetflixProfilesGrid();
+  setBodyModalLock(true);
   document.getElementById('accountSwitcherModal')?.classList.remove('hidden');
 }
 
 function closeAccountSwitcherModal() {
   isManageAccountsMode = false;
   document.getElementById('accountSwitcherModal')?.classList.add('hidden');
+  setBodyModalLock(false);
 }
 
 function startAddNewAccountFromModal() {
@@ -701,7 +707,6 @@ function handleRegister(e) {
     return false;
   }
 
-  // Si el correo ya existe, inicia sesión automáticamente con esa cuenta en lugar de bloquearla
   const existingAccount = accountsList.find(acc => acc.email === email);
   if (existingAccount) {
     hydrateStateFromAccount(existingAccount);
@@ -795,11 +800,13 @@ function openProfileModal() {
 
   document.getElementById('editProfileName').value = currentUser.name;
   document.getElementById('editProfileEmail').value = currentUser.email;
+  setBodyModalLock(true);
   document.getElementById('profileModal')?.classList.remove('hidden');
 }
 
 function closeProfileModal() {
   document.getElementById('profileModal')?.classList.add('hidden');
+  setBodyModalLock(false);
 }
 
 function handleProfilePhotoUpdate(event) {
@@ -901,11 +908,13 @@ function applyPreferences() {
 
 function openCustomizeModal() {
   applyPreferences();
+  setBodyModalLock(true);
   document.getElementById('customizeModal')?.classList.remove('hidden');
 }
 
 function closeCustomizeModal() {
   document.getElementById('customizeModal')?.classList.add('hidden');
+  setBodyModalLock(false);
 }
 
 function setAccentColor(colorKey) { userPrefs.accent = colorKey; applyPreferences(); savePreferences(); }
@@ -1411,7 +1420,7 @@ function updatePlayerLikeButton() {
 }
 
 // =========================================================================
-// 6. CARRUSELES HORIZONTALES DE PÓSTERS VERTICALES Y REPRODUCTOR ANTI-BLOQUEO
+// 6. CARRUSELES HORIZONTALES DE PÓSTERS VERTICALES Y MODAL RESPONSIVO
 // =========================================================================
 function syncListCounters() {
   const c1 = document.getElementById('listCount');
@@ -1516,55 +1525,51 @@ function openModal(itemId) {
   if (!modal) {
     modal = document.createElement('div');
     modal.id = 'dynamicDetailModal';
-    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto';
+    modal.className = 'fixed inset-0 z-50 w-screen h-dvh flex items-start sm:items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto overflow-x-hidden';
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     document.body.appendChild(modal);
   }
 
   document.getElementById('detailModal')?.classList.add('hidden');
+  setBodyModalLock(true);
+
   const inList = Array.isArray(myList) && myList.includes(item.id);
-  const safeTitle = item.title.replace(/'/g, "\\'");
   const directLink = item.plutoUrl || item.iframeUrl || STREAM_URLS.live;
 
   modal.classList.remove('hidden');
   modal.innerHTML = `
     <div class="relative w-full max-w-4xl rounded-2xl bg-[#141824] border border-white/15 text-white shadow-2xl overflow-hidden my-auto">
       <button type="button" onclick="closeModal()" aria-label="Cerrar"
-        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/70 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition cursor-pointer">✕</button>
+        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/75 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition cursor-pointer">✕</button>
 
       <div id="modalMediaBox" class="relative w-full aspect-video bg-black overflow-hidden">
         <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover opacity-80" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#141824] via-transparent to-black/30"></div>
         <button type="button" onclick="reproducirDesdeModal()"
-          class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-amber-400 hover:bg-amber-300 text-black text-2xl font-bold flex items-center justify-center shadow-2xl hover:scale-110 transition cursor-pointer">▶</button>
+          class="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-amber-400 hover:bg-amber-300 text-black text-xl sm:text-2xl font-bold flex items-center justify-center shadow-2xl hover:scale-110 transition cursor-pointer">▶</button>
       </div>
 
-      <div class="p-5 sm:p-6">
+      <div class="p-4 sm:p-6">
         <div class="flex flex-wrap items-center gap-2 text-xs font-semibold mb-2">
           <span class="px-2 py-0.5 rounded bg-amber-400 text-black font-extrabold">GRATIS</span>
           <span class="text-emerald-400 font-bold">${item.match || '98%'} de coincidencia</span>
           <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">${item.duration || 'Disponible'}</span>
-          <span class="text-gray-400">${item.genre || ''}</span>
         </div>
 
-        <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">${item.title}</h2>
-        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">${item.desc || ''}</p>
+        <h2 class="text-xl sm:text-3xl font-extrabold mb-2 sm:mb-3 break-words">${item.title}</h2>
+        <p class="text-xs sm:text-base text-gray-300 leading-relaxed mb-5 line-clamp-4 sm:line-clamp-none">${item.desc || ''}</p>
 
-        <div class="flex flex-wrap gap-3">
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
           <button type="button" onclick="reproducirDesdeModal()"
-            class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-sm flex items-center gap-2 transition cursor-pointer">
+            class="w-full sm:w-auto justify-center px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-sm flex items-center gap-2 transition cursor-pointer">
             ▶ Reproducir ahora
           </button>
           <button type="button" onclick="abrirEnPlutoTV('', 'direct', '${directLink}')"
-            class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+            class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer">
             📺 Abrir señal directa
           </button>
-          <button type="button" onclick="abrirEnPlutoTV('${safeTitle}', 'search')"
-            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition cursor-pointer">
-            🔍 Buscar episodios
-          </button>
           <button type="button" onclick="toggleMyListFromModal(${item.id})"
-            class="px-4 py-2.5 rounded-xl ${inList ? 'bg-emerald-600/85 hover:bg-emerald-600' : 'bg-white/10 hover:bg-white/20'} text-white font-semibold text-sm transition cursor-pointer">
+            class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl ${inList ? 'bg-emerald-600/85 hover:bg-emerald-600' : 'bg-white/10 hover:bg-white/20'} text-white font-semibold text-sm transition cursor-pointer">
             ${inList ? '✓ En Mi Lista' : '+ Mi Lista'}
           </button>
         </div>
@@ -1584,6 +1589,7 @@ function closeModal() {
   const modal = document.getElementById('dynamicDetailModal');
   if (modal) { modal.classList.add('hidden'); modal.innerHTML = ''; }
   document.getElementById('detailModal')?.classList.add('hidden');
+  setBodyModalLock(false);
   currentModalItem = null;
 }
 
