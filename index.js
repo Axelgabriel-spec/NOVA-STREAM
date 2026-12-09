@@ -2,22 +2,22 @@ const TMDB_API_KEY = 'e330b13225335610f90c4e3b7a317cf2';
 const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/w780';
 
 const catalog = [
-  { id: 1, title: "Proyecto Hail Mary", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 20m", match: "98%", genre: "Ciencia Ficción • Drama", img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/movie/687163", downloadUrl: "https://www.themoviedb.org/movie/687163", desc: "Un astronauta despierta en una nave espacial sin recordar quién es ni cómo llegó allí, mientras intenta salvar el sol de la Tierra de una extinción inminente." },
-  { id: 2, title: "La Odisea", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 45m", match: "97%", genre: "Acción • Aventura", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/movie/137113", downloadUrl: "https://www.themoviedb.org/movie/137113", desc: "Tras la caída de Troya, Odiseo emprende un peligroso viaje de regreso a Ítaca enfrentando criaturas míticas y la ira de los dioses." },
-  { id: 3, title: "Spider-Man: Brand New Day", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 18m", match: "96%", genre: "Acción • Fantasía", img: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/movie/969681", downloadUrl: "https://www.themoviedb.org/movie/969681", desc: "Con el mundo habiendo olvidado su identidad, Peter Parker enfrenta una nueva amenaza capaz de cambiar de cuerpo mientras intenta reconstruir su vida." },
-  { id: 4, title: "Los Juegos del Hambre: Amanecer en la Cosecha", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 25m", match: "95%", genre: "Acción • Aventura", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/movie/1290821", downloadUrl: "https://www.themoviedb.org/movie/1290821", desc: "Veinticuatro años antes de Katniss Everdeen, el joven Haymitch Abernathy es elegido para competir en el quincuagésimo Vasallaje de los Veinticinco." },
-  { id: 5, title: "El Caballero de los Siete Reinos", type: "serie", section: "Series Aclamadas", year: 2026, duration: "1 Temp.", match: "97%", genre: "Fantasía • Aventura", img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/tv/224372", downloadUrl: "https://www.themoviedb.org/tv/224372", desc: "Un siglo antes de los eventos de Juego de Tronos, el caballero errante Ser Duncan el Alto y su joven escudero Egg recorren Poniente." },
-  { id: 6, title: "The Pitt", type: "serie", section: "Series Aclamadas", year: 2026, duration: "2 Temp.", match: "96%", genre: "Drama • Medicina", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/tv/250307", downloadUrl: "https://www.themoviedb.org/tv/250307", desc: "El día a día en tiempo real del personal médico de un hospital de urgencias en Pittsburgh bajo extrema presión." },
-  { id: 7, title: "The Last of Us", type: "serie", section: "Series Aclamadas", year: 2025, duration: "2 Temp.", match: "98%", genre: "Drama • Postapocalíptico", img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/tv/100088", downloadUrl: "https://www.themoviedb.org/tv/100088", desc: "Cinco años después de su peligroso viaje por Estados Unidos, Joel y Ellie enfrentan las consecuencias de sus decisiones en un mundo devastado." },
-  { id: 8, title: "El Eternauta", type: "serie", section: "Series Aclamadas", year: 2025, duration: "1 Temp.", match: "95%", genre: "Ciencia Ficción • Suspenso", img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/tv/224141", downloadUrl: "https://www.themoviedb.org/tv/224141", desc: "Tras una nevada mortal que acaba con millones de personas en Buenos Aires, Juan Salvo y un grupo de sobrevivientes luchan contra una amenaza invisible." },
-  { id: 9, title: "Tron: Ares", type: "pelicula", section: "Tendencias ahora", year: 2025, duration: "2h 05m", match: "92%", genre: "Ciencia Ficción • Acción", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/movie/533533", downloadUrl: "https://www.themoviedb.org/movie/533533", desc: "Un programa altamente sofisticado llamado Ares es enviado desde el mundo digital al mundo real en una peligrosa misión." },
-  { id: 10, title: "Predator: Badlands", type: "pelicula", section: "Películas Destacadas", year: 2025, duration: "1h 58m", match: "93%", genre: "Ciencia Ficción • Terror", img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/movie/1242898", downloadUrl: "https://www.themoviedb.org/movie/1242898", desc: "En un planeta remoto del futuro, un joven Depredador marginado de su clan encuentra un aliado inesperado en su cacería más difícil." },
-  { id: 11, title: "Mortal Kombat II", type: "pelicula", section: "Películas Destacadas", year: 2025, duration: "2h 02m", match: "91%", genre: "Acción • Fantasía", img: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/movie/931349", downloadUrl: "https://www.themoviedb.org/movie/931349", desc: "Los campeones de la Tierra se unen a Johnny Cage para enfrentar al emperador Shao Kahn en el torneo definitivo por la supervivencia." },
-  { id: 12, title: "Resident Evil", type: "pelicula", section: "Películas Destacadas", year: 2026, duration: "2h 00m", match: "90%", genre: "Terror • Suspenso", img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/movie/1218925", downloadUrl: "https://www.themoviedb.org/movie/1218925", desc: "Un nuevo brote viral desata el caos mientras un grupo de sobrevivientes intenta escapar de una instalación subterránea infestada." },
-  { id: 13, title: "Severance", type: "serie", section: "Series Aclamadas", year: 2025, duration: "2 Temp.", match: "99%", genre: "Ciencia Ficción • Misterio", img: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/tv/95396", downloadUrl: "https://www.themoviedb.org/tv/95396", desc: "Mark lidera un equipo de empleados cuyos recuerdos laborales y personales han sido separados quirúrgicamente." },
-  { id: 14, title: "Andor", type: "serie", section: "Series Aclamadas", year: 2025, duration: "2 Temp.", match: "97%", genre: "Ciencia Ficción • Acción", img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/tv/83867", downloadUrl: "https://www.themoviedb.org/tv/83867", desc: "El camino de Cassian Andor desde un ladrón cínico hasta convertirse en una pieza clave de la Alianza Rebelde contra el Imperio." },
-  { id: 15, title: "Nuestro Planeta", type: "documental", section: "Tendencias ahora", year: 2025, duration: "2 Temp.", match: "99%", genre: "Naturaleza • Documental", img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/tv/83880", downloadUrl: "https://www.themoviedb.org/tv/83880", desc: "Explora la belleza natural de la Tierra y cómo el cambio climático impacta a todas las criaturas vivientes en cada continente." },
-  { id: 16, title: "La Tierra de Noche", type: "documental", section: "Series Aclamadas", year: 2025, duration: "1 Temp.", match: "95%", genre: "Naturaleza • Ciencia", img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80", videoUrl: "https://www.themoviedb.org/tv/97400", downloadUrl: "https://www.themoviedb.org/tv/97400", desc: "Gracias a tecnología de visión nocturna de última generación, observa la vida oculta de los animales cuando cae la oscuridad." }
+  { id: 1, tmdbId: 687163, title: "Proyecto Hail Mary", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 20m", match: "98%", genre: "Ciencia Ficción • Drama", img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/687163", desc: "Un astronauta despierta en una nave espacial sin recordar quién es ni cómo llegó allí, mientras intenta salvar el sol de la Tierra de una extinción inminente." },
+  { id: 2, tmdbId: 137113, title: "La Odisea", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 45m", match: "97%", genre: "Acción • Aventura", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/137113", desc: "Tras la caída de Troya, Odiseo emprende un peligroso viaje de regreso a Ítaca enfrentando criaturas míticas y la ira de los dioses." },
+  { id: 3, tmdbId: 969681, title: "Spider-Man: Brand New Day", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 18m", match: "96%", genre: "Acción • Fantasía", img: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/969681", desc: "Con el mundo habiendo olvidado su identidad, Peter Parker enfrenta una nueva amenaza capaz de cambiar de cuerpo mientras intenta reconstruir su vida." },
+  { id: 4, tmdbId: 1290821, title: "Los Juegos del Hambre: Amanecer en la Cosecha", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 25m", match: "95%", genre: "Acción • Aventura", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/1290821", desc: "Veinticuatro años antes de Katniss Everdeen, el joven Haymitch Abernathy es elegido para competir en el quincuagésimo Vasallaje de los Veinticinco." },
+  { id: 5, tmdbId: 224372, title: "El Caballero de los Siete Reinos", type: "serie", section: "Series Aclamadas", year: 2026, duration: "1 Temp.", match: "97%", genre: "Fantasía • Aventura", img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/224372", desc: "Un siglo antes de los eventos de Juego de Tronos, el caballero errante Ser Duncan el Alto y su joven escudero Egg recorren Poniente." },
+  { id: 6, tmdbId: 250307, title: "The Pitt", type: "serie", section: "Series Aclamadas", year: 2026, duration: "2 Temp.", match: "96%", genre: "Drama • Medicina", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/250307", desc: "El día a día en tiempo real del personal médico de un hospital de urgencias en Pittsburgh bajo extrema presión." },
+  { id: 7, tmdbId: 100088, title: "The Last of Us", type: "serie", section: "Series Aclamadas", year: 2025, duration: "2 Temp.", match: "98%", genre: "Drama • Postapocalíptico", img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/100088", desc: "Cinco años después de su peligroso viaje por Estados Unidos, Joel y Ellie enfrentan las consecuencias de sus decisiones en un mundo devastado." },
+  { id: 8, tmdbId: 224141, title: "El Eternauta", type: "serie", section: "Series Aclamadas", year: 2025, duration: "1 Temp.", match: "95%", genre: "Ciencia Ficción • Suspenso", img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/224141", desc: "Tras una nevada mortal que acaba con millones de personas en Buenos Aires, Juan Salvo y un grupo de sobrevivientes luchan contra una amenaza invisible." },
+  { id: 9, tmdbId: 533533, title: "Tron: Ares", type: "pelicula", section: "Tendencias ahora", year: 2025, duration: "2h 05m", match: "92%", genre: "Ciencia Ficción • Acción", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b90?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/533533", desc: "Un programa altamente sofisticado llamado Ares es enviado desde el mundo digital al mundo real en una peligrosa misión." },
+  { id: 10, tmdbId: 1242898, title: "Predator: Badlands", type: "pelicula", section: "Películas Destacadas", year: 2025, duration: "1h 58m", match: "93%", genre: "Ciencia Ficción • Terror", img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/1242898", desc: "En un planeta remoto del futuro, un joven Depredador marginado de su clan encuentra un aliado inesperado en su cacería más difícil." },
+  { id: 11, tmdbId: 931349, title: "Mortal Kombat II", type: "pelicula", section: "Películas Destacadas", year: 2025, duration: "2h 02m", match: "91%", genre: "Acción • Fantasía", img: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/931349", desc: "Los campeones de la Tierra se unen a Johnny Cage para enfrentar al emperador Shao Kahn en el torneo definitivo por la supervivencia." },
+  { id: 12, tmdbId: 1218925, title: "Resident Evil", type: "pelicula", section: "Películas Destacadas", year: 2026, duration: "2h 00m", match: "90%", genre: "Terror • Suspenso", img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/1218925", desc: "Un nuevo brote viral desata el caos mientras un grupo de sobrevivientes intenta escapar de una instalación subterránea infestada." },
+  { id: 13, tmdbId: 95396, title: "Severance", type: "serie", section: "Series Aclamadas", year: 2025, duration: "2 Temp.", match: "99%", genre: "Ciencia Ficción • Misterio", img: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/95396", desc: "Mark lidera un equipo de empleados cuyos recuerdos laborales y personales han sido separados quirúrgicamente." },
+  { id: 14, tmdbId: 83867, title: "Andor", type: "serie", section: "Series Aclamadas", year: 2025, duration: "2 Temp.", match: "97%", genre: "Ciencia Ficción • Acción", img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/83867", desc: "El camino de Cassian Andor desde un ladrón cínico hasta convertirse en una pieza clave de la Alianza Rebelde contra el Imperio." },
+  { id: 15, tmdbId: 83880, title: "Nuestro Planeta", type: "documental", section: "Tendencias ahora", year: 2025, duration: "2 Temp.", match: "99%", genre: "Naturaleza • Documental", img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/83880", desc: "Explora la belleza natural de la Tierra y cómo el cambio climático impacta a todas las criaturas vivientes en cada continente." },
+  { id: 16, tmdbId: 97400, title: "La Tierra de Noche", type: "documental", section: "Series Aclamadas", year: 2025, duration: "1 Temp.", match: "95%", genre: "Naturaleza • Ciencia", img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/97400", desc: "Gracias a tecnología de visión nocturna de última generación, observa la vida oculta de los animales cuando cae la oscuridad." }
 ];
 
 const soundtrackAlbums = [
@@ -88,6 +88,9 @@ let currentView = 'video';
 let currentFilter = 'all';
 let currentMusicFilter = 'all';
 let currentModalItem = null;
+let currentStreamServer = 0;
+let currentSeason = 1;
+let currentEpisode = 1;
 
 let audioCtx = null;
 let audioStepTimer = null;
@@ -101,7 +104,7 @@ let audioVolume = 0.7;
 let trackElapsedSec = 0;
 
 // =========================================================================
-// MENÚ VERTICAL ADAPTATIVO Y SISTEMA MULTICUENTA
+// 1. MENÚ VERTICAL ADAPTATIVO Y SISTEMA MULTICUENTA
 // =========================================================================
 function toggleMobileDrawer() {
   const sidebar = document.getElementById('verticalSidebar');
@@ -581,7 +584,7 @@ function syncUserUI() {
 }
 
 // =========================================================================
-// PERFIL, PERSONALIZACIÓN Y DESCARGAS
+// 2. PERFIL, PERSONALIZACIÓN Y DESCARGAS
 // =========================================================================
 function openProfileModal() {
   if (!currentUser) return;
@@ -735,23 +738,23 @@ function resetCustomization() {
 
 function downloadCurrentVideo() {
   if (!currentModalItem) return;
-  const fileUrl = currentModalItem.downloadUrl || currentModalItem.videoUrl;
-  if (!fileUrl) {
-    showToast('Este título no tiene un archivo de descarga disponible');
-    return;
-  }
+  const mediaPath = currentModalItem.type === 'serie' ? 'tv' : 'movie';
+  const tmdbId = currentModalItem.tmdbId || (currentModalItem.id > 100000 ? currentModalItem.id - 100000 : currentModalItem.id);
+  const fileUrl = currentModalItem.downloadUrl || currentModalItem.videoUrl || `https://www.themoviedb.org/${mediaPath}/${tmdbId}`;
+
   const link = document.createElement('a');
   link.href = fileUrl;
   link.download = `${currentModalItem.title.toLowerCase().replace(/\s+/g, '-')}.mp4`;
   link.target = '_blank';
+  link.rel = 'noopener noreferrer';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  showToast(`Abriendo descarga/ficha: ${currentModalItem.title}`);
+  showToast(`Abriendo ficha / descarga: ${currentModalItem.title}`);
 }
 
 // =========================================================================
-// MÚSICA (OST) Y SINTETIZADOR
+// 3. MÚSICA (OST) Y SINTETIZADOR
 // =========================================================================
 function switchMainView(view) {
   currentView = view;
@@ -1015,7 +1018,7 @@ function updatePlayerLikeButton() {
 }
 
 // =========================================================================
-// CATÁLOGO, TMDB, BUSCADOR EN VIVO Y REPRODUCTOR MODAL
+// 4. CATÁLOGO, TMDB, BUSCADOR EN VIVO Y REPRODUCTOR DE PELÍCULAS + TRÁILER
 // =========================================================================
 function syncListCounters() {
   const c1 = document.getElementById('listCount');
@@ -1071,20 +1074,25 @@ function renderCatalog(searchQuery = '') {
     secciones[sec].push(item);
   });
 
+  const gridColsClass = userPrefs.density === 'compact'
+    ? 'grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
+    : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5';
+
   container.innerHTML = Object.entries(secciones).map(([nombreSeccion, items]) => `
     <section class="mb-10">
       <h2 class="text-xl sm:text-2xl font-bold mb-4 px-1">${nombreSeccion}</h2>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
+      <div class="grid ${gridColsClass} gap-4 sm:gap-6">
         ${items.map(item => `
           <div onclick="openModal(${item.id})" class="group relative rounded-xl overflow-hidden bg-[#141824] border border-white/10 cursor-pointer hover:scale-[1.03] hover:border-rose-500/60 transition-all duration-200 shadow-lg">
             <div class="aspect-video w-full overflow-hidden bg-slate-900">
               <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             </div>
             <div class="p-3">
-              <div class="flex items-center justify-between text-xs text-emerald-400 font-bold mb-1">
-                <span>${item.match || '95%'} para ti</span>
-                <span class="text-gray-400">${item.year || '2026'}</span>
-              </div>
+              ${userPrefs.showMatch !== false ? `
+                <div class="flex items-center justify-between text-xs text-emerald-400 font-bold mb-1">
+                  <span>${item.match || '95%'} para ti</span>
+                  <span class="text-gray-400">${item.year || '2026'}</span>
+                </div>` : ''}
               <h3 class="font-bold text-sm sm:text-base truncate">${item.title}</h3>
               <p class="text-xs text-gray-400 truncate mt-0.5">${item.genre || ''}</p>
             </div>
@@ -1133,7 +1141,7 @@ async function cargarCatalogoDesdeTMDB() {
           genre: type === 'pelicula' ? 'Cine • Actual' : 'Serie • Actual',
           img: `${TMDB_IMG_BASE}${item.backdrop_path}`,
           desc: item.overview || 'Sin descripción disponible.',
-          videoUrl: `https://www.themoviedb.org/${mediaPath}/${item.id}`,
+          videoUrl: '',
           downloadUrl: `https://www.themoviedb.org/${mediaPath}/${item.id}`
         };
 
@@ -1158,7 +1166,12 @@ function actualizarHeroConEstreno(item) {
   if (heroBg) heroBg.style.backgroundImage = `url('${item.img}')`;
   if (heroTitle) heroTitle.textContent = item.title;
   if (heroDesc) heroDesc.textContent = item.desc;
-  if (heroPlayBtn) heroPlayBtn.onclick = () => openModal(item.id);
+  if (heroPlayBtn) {
+    heroPlayBtn.onclick = () => {
+      openModal(item.id);
+      reproducirPeliculaCompleta();
+    };
+  }
 }
 
 function openModal(itemId) {
@@ -1166,12 +1179,15 @@ function openModal(itemId) {
   if (!item) return;
 
   currentModalItem = item;
-  let modal = document.getElementById('dynamicDetailModal');
+  currentStreamServer = 0;
+  currentSeason = 1;
+  currentEpisode = 1;
 
+  let modal = document.getElementById('dynamicDetailModal');
   if (!modal) {
     modal = document.createElement('div');
     modal.id = 'dynamicDetailModal';
-    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto';
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     document.body.appendChild(modal);
   }
@@ -1181,16 +1197,18 @@ function openModal(itemId) {
 
   modal.classList.remove('hidden');
   modal.innerHTML = `
-    <div class="relative w-full max-w-3xl rounded-2xl bg-[#141824] border border-white/15 text-white shadow-2xl overflow-hidden my-auto">
+    <div class="relative w-full max-w-4xl rounded-2xl bg-[#141824] border border-white/15 text-white shadow-2xl overflow-hidden my-auto">
       <button type="button" onclick="closeModal()" aria-label="Cerrar"
-        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/70 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition cursor-pointer">✕</button>
+        class="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-black/80 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition cursor-pointer">✕</button>
 
       <div id="modalMediaBox" class="relative w-full aspect-video bg-black overflow-hidden">
         <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover opacity-85" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#141824] via-transparent to-black/30"></div>
-        <button type="button" onclick="reproducirDesdeModal()"
+        <button type="button" onclick="reproducirPeliculaCompleta()" title="Ver película completa"
           class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-2xl flex items-center justify-center shadow-2xl hover:scale-110 transition cursor-pointer">▶</button>
       </div>
+
+      <div id="playerControlsBar" class="hidden px-4 py-2.5 bg-black/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
 
       <div class="p-5 sm:p-6">
         <div class="flex flex-wrap items-center gap-2 text-xs font-semibold mb-2">
@@ -1204,25 +1222,35 @@ function openModal(itemId) {
         <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">${item.desc || 'Sin descripción disponible.'}</p>
 
         <div class="flex flex-wrap gap-3">
-          <button type="button" onclick="reproducirDesdeModal()"
-            class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer">▶ Ver ahora</button>
+          <button type="button" onclick="reproducirPeliculaCompleta()"
+            class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer shadow-lg">
+            ▶ Ver ahora
+          </button>
+          <button type="button" onclick="reproducirTrailerModal()"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600/85 hover:bg-indigo-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+            🎬 Tráiler
+          </button>
           <button type="button" onclick="toggleMyListFromModal(${item.id})"
             class="px-4 py-2.5 rounded-xl ${inList ? 'bg-emerald-600/85 hover:bg-emerald-600' : 'bg-white/10 hover:bg-white/20'} text-white font-semibold text-sm transition cursor-pointer">
             ${inList ? '✓ En Mi Lista' : '+ Mi Lista'}
           </button>
           <button type="button" onclick="downloadCurrentVideo()"
-            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition cursor-pointer">⬇ Descargar / Ficha</button>
+            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition cursor-pointer">
+            ⬇ Descargar / Ficha
+          </button>
         </div>
       </div>
     </div>
   `;
 
-  if (userPrefs && userPrefs.autoplay) reproducirDesdeModal();
+  if (userPrefs && userPrefs.autoplay) {
+    reproducirPeliculaCompleta();
+  }
 }
 
 function openModalById(id, forcePlay = false) {
   openModal(id);
-  if (forcePlay) reproducirDesdeModal();
+  if (forcePlay) reproducirPeliculaCompleta();
 }
 
 function closeModal() {
@@ -1237,11 +1265,41 @@ function toggleMyListFromModal(id) {
   openModal(id);
 }
 
-async function reproducirDesdeModal() {
+function getStreamEmbedUrls(tmdbId, isSerie, season, episode) {
+  if (isSerie) {
+    return [
+      { name: 'Servidor 1 (HD)', url: `https://vidsrc.cc/v2/embed/tv/${tmdbId}/${season}/${episode}` },
+      { name: 'Servidor 2', url: `https://vidsrc.xyz/embed/tv?tmdb=${tmdbId}&season=${season}&episode=${episode}` },
+      { name: 'Servidor 3', url: `https://www.2embed.cc/embedtv/${tmdbId}&s=${season}&e=${episode}` }
+    ];
+  }
+  return [
+    { name: 'Servidor 1 (HD)', url: `https://vidsrc.cc/v2/embed/movie/${tmdbId}` },
+    { name: 'Servidor 2', url: `https://vidsrc.xyz/embed/movie?tmdb=${tmdbId}` },
+    { name: 'Servidor 3', url: `https://www.2embed.cc/embed/${tmdbId}` }
+  ];
+}
+
+function cambiarServidorStream(serverIdx) {
+  currentStreamServer = serverIdx;
+  reproducirPeliculaCompleta();
+}
+
+function cambiarEpisodioSerie() {
+  const sEl = document.getElementById('streamSeasonInput');
+  const eEl = document.getElementById('streamEpisodeInput');
+  currentSeason = Math.max(1, parseInt(sEl?.value || '1', 10));
+  currentEpisode = Math.max(1, parseInt(eEl?.value || '1', 10));
+  reproducirPeliculaCompleta();
+}
+
+// Reproductor de película / serie completa dentro de la misma aplicación
+function reproducirPeliculaCompleta() {
   if (!currentModalItem) return;
   if (isAudioPlaying) pauseAudioPlayback();
 
   const mediaBox = document.getElementById('modalMediaBox');
+  const controlsBar = document.getElementById('playerControlsBar');
   if (!mediaBox) return;
 
   if (!watchedIds.includes(currentModalItem.id)) {
@@ -1250,16 +1308,75 @@ async function reproducirDesdeModal() {
   }
 
   const fileUrl = currentModalItem.videoUrl || '';
+
+  // 1. Si el título tiene archivo de video propio (.mp4, .webm, .m3u8), lo reproduce nativamente
   if (fileUrl && /\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(fileUrl)) {
+    if (controlsBar) controlsBar.classList.add('hidden');
     mediaBox.innerHTML = `<video src="${fileUrl}" controls autoplay playsinline class="w-full h-full bg-black"></video>`;
     return;
   }
 
-  const matchId = fileUrl.match(/\/(movie|tv)\/(\d+)/);
-  const mediaType = matchId ? matchId[1] : (currentModalItem.type === 'serie' ? 'tv' : 'movie');
-  const tmdbId = matchId ? matchId[2] : (currentModalItem.tmdbId || (currentModalItem.id > 100000 ? currentModalItem.id - 100000 : currentModalItem.id));
+  // 2. Reproduce la película o serie completa embebida mediante su ID de TMDB
+  const isSerie = currentModalItem.type === 'serie' || currentModalItem.type === 'documental';
+  const tmdbId = currentModalItem.tmdbId || (currentModalItem.id > 100000 ? currentModalItem.id - 100000 : currentModalItem.id);
+  const servers = getStreamEmbedUrls(tmdbId, isSerie, currentSeason, currentEpisode);
+  const activeServer = servers[currentStreamServer] || servers[0];
 
-  mediaBox.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm text-gray-300 animate-pulse">Cargando transmisión rápida...</div>`;
+  mediaBox.innerHTML = `
+    <iframe class="w-full h-full border-0 bg-black"
+      src="${activeServer.url}"
+      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+      allowfullscreen
+      referrerpolicy="origin">
+    </iframe>`;
+
+  if (controlsBar) {
+    controlsBar.classList.remove('hidden');
+    const episodeSelectorHtml = isSerie ? `
+      <div class="flex items-center gap-1.5">
+        <span class="text-gray-400">Temp:</span>
+        <input id="streamSeasonInput" type="number" min="1" max="50" value="${currentSeason}" onchange="cambiarEpisodioSerie()"
+          class="w-12 px-1.5 py-1 rounded bg-white/10 border border-white/15 text-white text-center" />
+        <span class="text-gray-400">Ep:</span>
+        <input id="streamEpisodeInput" type="number" min="1" max="200" value="${currentEpisode}" onchange="cambiarEpisodioSerie()"
+          class="w-12 px-1.5 py-1 rounded bg-white/10 border border-white/15 text-white text-center" />
+      </div>
+    ` : '';
+
+    controlsBar.innerHTML = `
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-gray-400 font-semibold mr-1">Reproduciendo:</span>
+        ${servers.map((srv, idx) => `
+          <button type="button" onclick="cambiarServidorStream(${idx})"
+            class="px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer ${idx === currentStreamServer ? 'bg-rose-600 text-white' : 'bg-white/10 hover:bg-white/20 text-gray-300'}">
+            ${srv.name}
+          </button>
+        `).join('')}
+      </div>
+      <div class="flex items-center gap-2">
+        ${episodeSelectorHtml}
+        <button type="button" onclick="reproducirTrailerModal()"
+          class="px-2.5 py-1 rounded-lg bg-indigo-600/80 hover:bg-indigo-500 text-white font-semibold cursor-pointer">
+          Ver Tráiler
+        </button>
+      </div>
+    `;
+  }
+}
+
+// Reproductor del tráiler oficial dentro del mismo modal
+async function reproducirTrailerModal() {
+  if (!currentModalItem) return;
+  if (isAudioPlaying) pauseAudioPlayback();
+
+  const mediaBox = document.getElementById('modalMediaBox');
+  const controlsBar = document.getElementById('playerControlsBar');
+  if (!mediaBox) return;
+
+  const mediaType = (currentModalItem.type === 'serie' || currentModalItem.type === 'documental') ? 'tv' : 'movie';
+  const tmdbId = currentModalItem.tmdbId || (currentModalItem.id > 100000 ? currentModalItem.id - 100000 : currentModalItem.id);
+
+  mediaBox.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm text-gray-300 animate-pulse">Cargando tráiler oficial...</div>`;
 
   try {
     let res = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tmdbId}/videos?api_key=${TMDB_API_KEY}&language=es-MX`);
@@ -1274,23 +1391,39 @@ async function reproducirDesdeModal() {
 
     if (trailer && trailer.key) {
       mediaBox.innerHTML = `
-        <iframe class="w-full h-full border-0"
+        <iframe class="w-full h-full border-0 bg-black"
           src="https://www.youtube.com/embed/${trailer.key}?autoplay=1&rel=0&modestbranding=1"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>`;
+
+      if (controlsBar) {
+        controlsBar.classList.remove('hidden');
+        controlsBar.innerHTML = `
+          <span class="text-indigo-300 font-semibold">🎬 Viendo tráiler oficial</span>
+          <button type="button" onclick="reproducirPeliculaCompleta()"
+            class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold cursor-pointer">
+            ▶ Cambiar a Película Completa
+          </button>
+        `;
+      }
     } else {
       mediaBox.innerHTML = `
         <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-4 text-center">
-          <p class="text-sm text-gray-300">No hay video directo disponible para este título.</p>
-          ${fileUrl ? `<a href="${fileUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold">Abrir ficha en TMDB</a>` : ''}
+          <p class="text-sm text-gray-300">No hay tráiler disponible para este título.</p>
+          <button type="button" onclick="reproducirPeliculaCompleta()" class="px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">
+            ▶ Ver Película Completa
+          </button>
         </div>`;
     }
   } catch (err) {
-    mediaBox.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm text-rose-400">Error de conexión al cargar el video.</div>`;
+    mediaBox.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm text-rose-400">Error de conexión al cargar el tráiler.</div>`;
   }
 }
 
+// =========================================================================
+// 5. NOTIFICACIONES, BUSCADOR EN VIVO Y ARRANQUE DE LA APP
+// =========================================================================
 let toastTimer = null;
 function showToast(message) {
   const toast = document.getElementById('toastNotification');
@@ -1343,7 +1476,7 @@ function inicializarBuscador() {
             genre: isSerie ? 'Serie • Búsqueda' : 'Película • Búsqueda',
             img: `${TMDB_IMG_BASE}${item.backdrop_path}`,
             desc: item.overview || 'Sin descripción disponible.',
-            videoUrl: `https://www.themoviedb.org/${item.media_type}/${item.id}`,
+            videoUrl: '',
             downloadUrl: `https://www.themoviedb.org/${item.media_type}/${item.id}`
           });
         });
@@ -1369,5 +1502,3 @@ document.addEventListener('DOMContentLoaded', () => {
   inicializarBuscador();
   cargarCatalogoDesdeTMDB();
 });
-
-
