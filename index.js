@@ -10,15 +10,195 @@ const STREAM_URLS = {
 const YOUTUBE_API_KEY = 'AIzaSyDpdrIeUXhyFR0SoEEpVeCo6A5OmdeHny4';
 
 const YOUTUBE_SERIES_CATEGORIES = [
-  { query: "serie completa capitulos en español latino", section: "Series Destacadas", type: "serie", maxResults: 8 },
-  { query: "anime capitulos completos español latino oficial", section: "Anime y Animación", type: "serie", maxResults: 8 },
-  { query: "pelicula completa en español latino hd oficial", section: "Películas Completas", type: "pelicula", maxResults: 8 },
-  { query: "documental completo español dw", section: "Documentales", type: "documental", maxResults: 6 }
+  { query: "serie completa capitulos en español latino", section: "Series Destacadas", type: "serie", maxResults: 10 },
+  { query: "anime capitulos completos español latino oficial", section: "Anime y Animación", type: "serie", maxResults: 10 },
+  { query: "pelicula completa en español latino hd oficial", section: "Películas Completas", type: "pelicula", maxResults: 10 },
+  { query: "caricaturas retro capitulos completos español latino", section: "Animación Retro", type: "serie", maxResults: 8 },
+  { query: "documental completo español dw", section: "Documentales", type: "documental", maxResults: 8 }
 ];
 
 // =========================================================================
 // CATÁLOGO BASE DE SERIES, PELÍCULAS Y DOCUMENTALES
 // =========================================================================
+const catalog = [
+  // --- CATEGORÍA: NICKELODEON TEEN ---
+  {
+    id: 1,
+    title: "Victorious",
+    type: "serie",
+    section: "Nickelodeon Teen",
+    year: 2026,
+    duration: "4 Temp.",
+    match: "99%",
+    genre: "Comedia • Música",
+    img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/victorious-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/victorious-latam",
+    desc: "Tori Vega entra inesperadamente a Hollywood Arts, una prestigiosa escuela secundaria de artes escénicas llena de estudiantes excéntricos y talentosos."
+  },
+  {
+    id: 2,
+    title: "Sam & Cat",
+    type: "serie",
+    section: "Nickelodeon Teen",
+    year: 2026,
+    duration: "1 Temp.",
+    match: "98%",
+    genre: "Comedia • Juvenil",
+    img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/sam-and-cat-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/sam-and-cat-latam",
+    desc: "Sam Puckett y Cat Valentine se convierten en mejores amigas, compañeras de cuarto y socias de un divertido negocio de niñeras en Los Ángeles."
+  },
+  {
+    id: 3,
+    title: "Big Time Rush",
+    type: "serie",
+    section: "Nickelodeon Teen",
+    year: 2026,
+    duration: "4 Temp.",
+    match: "97%",
+    genre: "Comedia • Música",
+    img: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/big-time-rush-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/big-time-rush-latam",
+    desc: "Cuatro jugadores de hockey de Minnesota ven cambiar sus vidas de la noche a la mañana cuando son elegidos para formar una banda pop en Hollywood."
+  },
+  {
+    id: 4,
+    title: "The Thundermans",
+    type: "serie",
+    section: "Nickelodeon Teen",
+    year: 2026,
+    duration: "4 Temp.",
+    match: "98%",
+    genre: "Superhéroes • Comedia",
+    img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/the-thundermans-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/the-thundermans-latam",
+    desc: "Una familia suburbana con superpoderes intenta llevar una vida normal mientras los mellizos Phoebe y Max compiten por sus habilidades."
+  },
+  {
+    id: 5,
+    title: "Game Shakers",
+    type: "serie",
+    section: "Nickelodeon Teen",
+    year: 2026,
+    duration: "3 Temp.",
+    match: "96%",
+    genre: "Comedia • Videojuegos",
+    img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand/series/game-shakers-latam",
+    plutoUrl: "https://pluto.tv/latam/on-demand/series/game-shakers-latam",
+    desc: "Dos chicas de séptimo grado crean un videojuego viral para un proyecto escolar y fundan una exitosa empresa en Brooklyn."
+  },
+  {
+    id: 6,
+    title: "iCarly",
+    type: "serie",
+    section: "Nickelodeon Teen",
+    year: 2026,
+    duration: "6 Temp.",
+    match: "99%",
+    genre: "Comedia • Juvenil",
+    img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/icarly",
+    plutoUrl: "https://pluto.tv/latam/live-tv/icarly",
+    desc: "Carly Shay y sus mejores amigos Sam y Freddie producen su propio programa web desde casa y se convierten en fenómenos de internet."
+  },
+
+  // --- CATEGORÍA: CINE Y CLÁSICOS EN YOUTUBE ---
+  {
+    id: 7,
+    youtubeId: "H91BxkiuIAE",
+    title: "La Noche de los Muertos Vivientes",
+    type: "pelicula",
+    section: "Cine y Clásicos en YouTube",
+    year: 1968,
+    duration: "1h 36m • HD",
+    match: "98%",
+    genre: "Terror • Culto",
+    img: "https://img.youtube.com/vi/H91BxkiuIAE/hqdefault.jpg",
+    iframeUrl: "https://www.youtube-nocookie.com/embed/H91BxkiuIAE?autoplay=1",
+    plutoUrl: "https://www.youtube.com/watch?v=H91BxkiuIAE",
+    desc: "Un grupo de desconocidos se refugia en una granja aislada de Pensilvania mientras los muertos cobran vida y atacan a los vivos."
+  },
+  {
+    id: 8,
+    youtubeId: "FC6jFoYm3xs",
+    title: "Nosferatu: Una Sinfonía del Horror",
+    type: "pelicula",
+    section: "Cine y Clásicos en YouTube",
+    year: 1922,
+    duration: "1h 34m • Clásico",
+    match: "97%",
+    genre: "Terror • Expresionismo",
+    img: "https://img.youtube.com/vi/FC6jFoYm3xs/hqdefault.jpg",
+    iframeUrl: "https://www.youtube-nocookie.com/embed/FC6jFoYm3xs?autoplay=1",
+    plutoUrl: "https://www.youtube.com/watch?v=FC6jFoYm3xs",
+    desc: "El misterioso Conde Orlok convoca a un agente inmobiliario a su castillo en los Cárpatos antes de desatar una plaga en la ciudad."
+  },
+  {
+    id: 9,
+    youtubeId: "xFrGuyw1V8s",
+    title: "Viaje a la Luna (Georges Méliès)",
+    type: "pelicula",
+    section: "Cine y Clásicos en YouTube",
+    year: 1902,
+    duration: "14m • Restaurada",
+    match: "99%",
+    genre: "Ciencia Ficción • Aventura",
+    img: "https://img.youtube.com/vi/xFrGuyw1V8s/hqdefault.jpg",
+    iframeUrl: "https://www.youtube-nocookie.com/embed/xFrGuyw1V8s?autoplay=1",
+    plutoUrl: "https://www.youtube.com/watch?v=xFrGuyw1V8s",
+    desc: "La obra maestra pionera de la ciencia ficción donde un grupo de astrónomos viaja a la Luna dentro de una cápsula disparada por un cañón gigante."
+  },
+  {
+    id: 10,
+    youtubeId: "844k70B84kY",
+    title: "Charada (Audrey Hepburn & Cary Grant)",
+    type: "pelicula",
+    section: "Cine y Clásicos en YouTube",
+    year: 1963,
+    duration: "1h 53m • HD",
+    match: "98%",
+    genre: "Suspenso • Romance",
+    img: "https://img.youtube.com/vi/844k70B84kY/hqdefault.jpg",
+    iframeUrl: "https://www.youtube-nocookie.com/embed/844k70B84kY?autoplay=1",
+    plutoUrl: "https://www.youtube.com/watch?v=844k70B84kY",
+    desc: "Tras regresar a París y descubrir que su esposo ha sido asesinado, una mujer es perseguida por tres hombres que buscan una fortuna desaparecida."
+  },
+  {
+    id: 11,
+    youtubeId: "o2hA_7o2W2g",
+    title: "El Fantasma de la Ópera",
+    type: "pelicula",
+    section: "Cine y Clásicos en YouTube",
+    year: 1925,
+    duration: "1h 46m • Clásico",
+    match: "96%",
+    genre: "Misterio • Drama",
+    img: "https://img.youtube.com/vi/o2hA_7o2W2g/hqdefault.jpg",
+    iframeUrl: "https://www.youtube-nocookie.com/embed/o2hA_7o2W2g?autoplay=1",
+    plutoUrl: "https://www.youtube.com/watch?v=o2hA_7o2W2g",
+    desc: "Un compositor desfigurado que habita en las catacumbas de la Ópera de París se obsesiona con impulsar la carrera de una joven soprano."
+  },
+  {
+    id: 12,
+    youtubeId: "S3P5E65G_nA",
+    title: "Planeta Tierra: Maravillas Naturales 4K",
+    type: "documental",
+    section: "Cine y Clásicos en YouTube",
+    year: 2025,
+    duration: "52m • 4K UHD",
+    match: "99%",
+    genre: "Naturaleza • Documental",
+    img: "https://img.youtube.com/vi/S3P5E65G_nA/hqdefault.jpg",
+    iframeUrl: "https://www.youtube-nocookie.com/embed/S3P5E65G_nA?autoplay=1",
+    plutoUrl: "https://www.youtube.com/watch?v=S3P5E65G_nA",
+    desc: "Un recorrido visual en ultra alta definición por los paisajes más impresionantes, selvas tropicales y arrecifes del mundo."
+  }
+];
 
 const soundtrackAlbums = [
   { id: "alb-horizonte", mediaTitle: "Horizonte Silencioso", title: "Horizonte Silencioso (Original Series Soundtrack)", artist: "Kaelen Vance", year: 2026, cover: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80" },
