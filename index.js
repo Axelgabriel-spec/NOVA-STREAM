@@ -1,23 +1,181 @@
-const TMDB_API_KEY = 'e330b13225335610f90c4e3b7a317cf2';
-const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/w780';
+const PLUTO_TV_URLS = {
+  home: 'https://pluto.tv/latam/home/',
+  live: 'https://pluto.tv/latam/watch/live-tv/',
+  search: 'https://pluto.tv/latam/search'
+};
 
+// =========================================================================
+// CATÁLOGO PLUTO TV LATINOAMÉRICA (IFRAMES EN VIVO Y ON DEMAND)
+// =========================================================================
 const catalog = [
-  { id: 1, tmdbId: 687163, title: "Proyecto Hail Mary", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 20m", match: "98%", genre: "Ciencia Ficción • Drama", img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/687163", desc: "Un astronauta despierta en una nave espacial sin recordar quién es ni cómo llegó allí, mientras intenta salvar el sol de la Tierra de una extinción inminente." },
-  { id: 2, tmdbId: 137113, title: "La Odisea", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 45m", match: "97%", genre: "Acción • Aventura", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/137113", desc: "Tras la caída de Troya, Odiseo emprende un peligroso viaje de regreso a Ítaca enfrentando criaturas míticas y la ira de los dioses." },
-  { id: 3, tmdbId: 969681, title: "Spider-Man: Brand New Day", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 18m", match: "96%", genre: "Acción • Fantasía", img: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/969681", desc: "Con el mundo habiendo olvidado su identidad, Peter Parker enfrenta una nueva amenaza capaz de cambiar de cuerpo mientras intenta reconstruir su vida." },
-  { id: 4, tmdbId: 1290821, title: "Los Juegos del Hambre: Amanecer en la Cosecha", type: "pelicula", section: "Tendencias ahora", year: 2026, duration: "2h 25m", match: "95%", genre: "Acción • Aventura", img: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/1290821", desc: "Veinticuatro años antes de Katniss Everdeen, el joven Haymitch Abernathy es elegido para competir en el quincuagésimo Vasallaje de los Veinticinco." },
-  { id: 5, tmdbId: 224372, title: "El Caballero de los Siete Reinos", type: "serie", section: "Series Aclamadas", year: 2026, duration: "1 Temp.", match: "97%", genre: "Fantasía • Aventura", img: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/224372", desc: "Un siglo antes de los eventos de Juego de Tronos, el caballero errante Ser Duncan el Alto y su joven escudero Egg recorren Poniente." },
-  { id: 6, tmdbId: 250307, title: "The Pitt", type: "serie", section: "Series Aclamadas", year: 2026, duration: "2 Temp.", match: "96%", genre: "Drama • Medicina", img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/250307", desc: "El día a día en tiempo real del personal médico de un hospital de urgencias en Pittsburgh bajo extrema presión." },
-  { id: 7, tmdbId: 100088, title: "The Last of Us", type: "serie", section: "Series Aclamadas", year: 2025, duration: "2 Temp.", match: "98%", genre: "Drama • Postapocalíptico", img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/100088", desc: "Cinco años después de su peligroso viaje por Estados Unidos, Joel y Ellie enfrentan las consecuencias de sus decisiones en un mundo devastado." },
-  { id: 8, tmdbId: 224141, title: "El Eternauta", type: "serie", section: "Series Aclamadas", year: 2025, duration: "1 Temp.", match: "95%", genre: "Ciencia Ficción • Suspenso", img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/224141", desc: "Tras una nevada mortal que acaba con millones de personas en Buenos Aires, Juan Salvo y un grupo de sobrevivientes luchan contra una amenaza invisible." },
-  { id: 9, tmdbId: 533533, title: "Tron: Ares", type: "pelicula", section: "Tendencias ahora", year: 2025, duration: "2h 05m", match: "92%", genre: "Ciencia Ficción • Acción", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b90?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/533533", desc: "Un programa altamente sofisticado llamado Ares es enviado desde el mundo digital al mundo real en una peligrosa misión." },
-  { id: 10, tmdbId: 1242898, title: "Predator: Badlands", type: "pelicula", section: "Películas Destacadas", year: 2025, duration: "1h 58m", match: "93%", genre: "Ciencia Ficción • Terror", img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/1242898", desc: "En un planeta remoto del futuro, un joven Depredador marginado de su clan encuentra un aliado inesperado en su cacería más difícil." },
-  { id: 11, tmdbId: 931349, title: "Mortal Kombat II", type: "pelicula", section: "Películas Destacadas", year: 2025, duration: "2h 02m", match: "91%", genre: "Acción • Fantasía", img: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/931349", desc: "Los campeones de la Tierra se unen a Johnny Cage para enfrentar al emperador Shao Kahn en el torneo definitivo por la supervivencia." },
-  { id: 12, tmdbId: 1218925, title: "Resident Evil", type: "pelicula", section: "Películas Destacadas", year: 2026, duration: "2h 00m", match: "90%", genre: "Terror • Suspenso", img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/movie/1218925", desc: "Un nuevo brote viral desata el caos mientras un grupo de sobrevivientes intenta escapar de una instalación subterránea infestada." },
-  { id: 13, tmdbId: 95396, title: "Severance", type: "serie", section: "Series Aclamadas", year: 2025, duration: "2 Temp.", match: "99%", genre: "Ciencia Ficción • Misterio", img: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/95396", desc: "Mark lidera un equipo de empleados cuyos recuerdos laborales y personales han sido separados quirúrgicamente." },
-  { id: 14, tmdbId: 83867, title: "Andor", type: "serie", section: "Series Aclamadas", year: 2025, duration: "2 Temp.", match: "97%", genre: "Ciencia Ficción • Acción", img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/83867", desc: "El camino de Cassian Andor desde un ladrón cínico hasta convertirse en una pieza clave de la Alianza Rebelde contra el Imperio." },
-  { id: 15, tmdbId: 83880, title: "Nuestro Planeta", type: "documental", section: "Tendencias ahora", year: 2025, duration: "2 Temp.", match: "99%", genre: "Naturaleza • Documental", img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/83880", desc: "Explora la belleza natural de la Tierra y cómo el cambio climático impacta a todas las criaturas vivientes en cada continente." },
-  { id: 16, tmdbId: 97400, title: "La Tierra de Noche", type: "documental", section: "Series Aclamadas", year: 2025, duration: "1 Temp.", match: "95%", genre: "Naturaleza • Ciencia", img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80", videoUrl: "", downloadUrl: "https://www.themoviedb.org/tv/97400", desc: "Gracias a tecnología de visión nocturna de última generación, observa la vida oculta de los animales cuando cae la oscuridad." }
+  {
+    id: 1,
+    title: "Pluto TV Cine Estelar",
+    type: "pelicula",
+    section: "Pluto TV • Películas en Vivo",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "99%",
+    genre: "Cine • Éxitos de Taquilla",
+    img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-estelar",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-estelar",
+    desc: "Las mejores películas de Hollywood, drama, acción y aventuras transmitidas las 24 horas completamente gratis en Pluto TV."
+  },
+  {
+    id: 2,
+    title: "Pluto TV Cine Acción",
+    type: "pelicula",
+    section: "Pluto TV • Películas en Vivo",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "98%",
+    genre: "Acción • Adrenalina",
+    img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-accion",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-accion",
+    desc: "Persecuciones a alta velocidad, artes marciales y explosiones sin pausa en el canal de acción de Pluto TV Latinoamérica."
+  },
+  {
+    id: 3,
+    title: "Pluto TV Cine Ciencia Ficción",
+    type: "pelicula",
+    section: "Pluto TV • Películas en Vivo",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "97%",
+    genre: "Ciencia Ficción • Futuro",
+    img: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-sci-fi",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-sci-fi",
+    desc: "Viajes espaciales, distopías futuristas y tecnología alienígena en programación continua gratuita."
+  },
+  {
+    id: 4,
+    title: "Pluto TV Cine Terror",
+    type: "pelicula",
+    section: "Pluto TV • Películas en Vivo",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "96%",
+    genre: "Terror • Suspenso",
+    img: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-terror",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-cine-terror",
+    desc: "Clásicos del horror, suspenso psicológico y criaturas sobrenaturales sin suscripción."
+  },
+  {
+    id: 5,
+    title: "Pluto TV Series",
+    type: "serie",
+    section: "Pluto TV • Series y Entretenimiento",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "98%",
+    genre: "Series • Drama y Crimen",
+    img: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-series",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-series",
+    desc: "Maratones de tus series favoritas de drama, misterio y acción disponibles gratis en Pluto TV."
+  },
+  {
+    id: 6,
+    title: "Pluto TV Anime",
+    type: "serie",
+    section: "Pluto TV • Series y Entretenimiento",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "99%",
+    genre: "Anime • Aventura",
+    img: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-anime",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-anime",
+    desc: "Los mejores títulos de animación japonesa, batallas épicas y aventuras dobladas al español."
+  },
+  {
+    id: 7,
+    title: "Pluto TV Star Trek",
+    type: "serie",
+    section: "Pluto TV • Series y Entretenimiento",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "97%",
+    genre: "Ciencia Ficción • Serie",
+    img: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/star-trek",
+    plutoUrl: "https://pluto.tv/latam/live-tv/star-trek",
+    desc: "Explora la frontera final con episodios clásicos y modernos de la saga Star Trek las 24 horas."
+  },
+  {
+    id: 8,
+    title: "Pluto TV CSI",
+    type: "serie",
+    section: "Pluto TV • Series y Entretenimiento",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "96%",
+    genre: "Crimen • Investigación",
+    img: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/csi",
+    plutoUrl: "https://pluto.tv/latam/live-tv/csi",
+    desc: "Sigue la evidencia forense en los casos más complejos de investigación criminal."
+  },
+  {
+    id: 9,
+    title: "Pluto TV Naturaleza",
+    type: "documental",
+    section: "Pluto TV • Documentales y Cultura",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "99%",
+    genre: "Naturaleza • Documental",
+    img: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-naturaleza",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-naturaleza",
+    desc: "Documentales espectaculares sobre la vida salvaje, los océanos y los ecosistemas del planeta."
+  },
+  {
+    id: 10,
+    title: "Pluto TV Historia",
+    type: "documental",
+    section: "Pluto TV • Documentales y Cultura",
+    year: 2026,
+    duration: "En Vivo 24/7",
+    match: "95%",
+    genre: "Historia • Ciencia",
+    img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/live-tv/pluto-tv-historia",
+    plutoUrl: "https://pluto.tv/latam/live-tv/pluto-tv-historia",
+    desc: "Los acontecimientos, civilizaciones y personajes que transformaron el mundo."
+  },
+  {
+    id: 11,
+    title: "Pluto TV On Demand (Películas Gratis)",
+    type: "pelicula",
+    section: "Pluto TV • Catálogo Bajo Demanda",
+    year: 2026,
+    duration: "A la carta",
+    match: "98%",
+    genre: "On Demand • Gratis",
+    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b90?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/on-demand",
+    plutoUrl: "https://pluto.tv/latam/on-demand",
+    desc: "Elige qué película o serie quieres ver y cuándo verla dentro del catálogo bajo demanda gratuito de Pluto TV."
+  },
+  {
+    id: 12,
+    title: "Pluto TV Guía Completa en Vivo",
+    type: "documental",
+    section: "Pluto TV • Catálogo Bajo Demanda",
+    year: 2026,
+    duration: "+120 Canales",
+    match: "99%",
+    genre: "TV en Vivo • Gratis",
+    img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    iframeUrl: "https://pluto.tv/latam/watch/live-tv/",
+    plutoUrl: "https://pluto.tv/latam/watch/live-tv/",
+    desc: "Accede a la parrilla completa con más de 120 canales gratuitos de cine, series, deportes, música y noticias."
+  }
 ];
 
 const soundtrackAlbums = [
@@ -88,9 +246,6 @@ let currentView = 'video';
 let currentFilter = 'all';
 let currentMusicFilter = 'all';
 let currentModalItem = null;
-let currentStreamServer = 0;
-let currentSeason = 1;
-let currentEpisode = 1;
 
 let audioCtx = null;
 let audioStepTimer = null;
@@ -104,7 +259,32 @@ let audioVolume = 0.7;
 let trackElapsedSec = 0;
 
 // =========================================================================
-// 1. MENÚ VERTICAL ADAPTATIVO Y SISTEMA MULTICUENTA
+// 1. INTEGRACIÓN CON PLUTO TV LATINOAMÉRICA
+// =========================================================================
+function abrirEnPlutoTV(titulo = '', seccion = 'search', urlDirecta = '') {
+  if (urlDirecta) {
+    window.open(urlDirecta, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  if (seccion === 'live') {
+    window.open(PLUTO_TV_URLS.live, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  if (titulo) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(titulo).catch(() => {});
+    }
+    showToast(`Abriendo Pluto TV (título "${titulo}" copiado para pegar)`);
+    window.open(PLUTO_TV_URLS.search, '_blank', 'noopener,noreferrer');
+  } else {
+    window.open(PLUTO_TV_URLS.home, '_blank', 'noopener,noreferrer');
+  }
+}
+
+// =========================================================================
+// 2. MENÚ VERTICAL ADAPTATIVO Y SISTEMA MULTICUENTA
 // =========================================================================
 function toggleMobileDrawer() {
   const sidebar = document.getElementById('verticalSidebar');
@@ -136,6 +316,7 @@ function setScreenMode(mode) {
 function applyScreenMode() {
   const isTV = userPrefs.screenMode === 'tv';
   document.body.classList.toggle('smart-tv-active', isTV);
+
   const btnDesktop = document.getElementById('btnModeDesktop');
   const btnTV = document.getElementById('btnModeTV');
   if (btnDesktop && btnTV) {
@@ -206,9 +387,7 @@ function persistActiveAccountData() {
     settings: { ...userPrefs }
   };
   currentUser = accountsList[idx];
-  try {
-    saveAccountsToStorage();
-  } catch (e) {}
+  try { saveAccountsToStorage(); } catch (e) {}
 }
 
 function hydrateStateFromAccount(account) {
@@ -250,8 +429,7 @@ function initAuth() {
 
 function showAccountSelectorView(allowCancel = false) {
   isManageAccountsMode = false;
-  const authErr = document.getElementById('authError');
-  if (authErr) authErr.classList.add('hidden');
+  document.getElementById('authError')?.classList.add('hidden');
   document.getElementById('registerAccountView')?.classList.add('hidden');
   document.getElementById('accountSelectorView')?.classList.remove('hidden');
 
@@ -584,7 +762,7 @@ function syncUserUI() {
 }
 
 // =========================================================================
-// 2. PERFIL, PERSONALIZACIÓN Y DESCARGAS
+// 3. PERFIL DE USUARIO Y PERSONALIZACIÓN
 // =========================================================================
 function openProfileModal() {
   if (!currentUser) return;
@@ -736,25 +914,136 @@ function resetCustomization() {
   showToast('Apariencia restaurada para esta cuenta');
 }
 
+// =========================================================================
+// 4. ACCESO DIRECTO PLUTO TV Y DESCARGAS DE AUDIO (.WAV / .MP3)
+// =========================================================================
 function downloadCurrentVideo() {
   if (!currentModalItem) return;
-  const mediaPath = currentModalItem.type === 'serie' ? 'tv' : 'movie';
-  const tmdbId = currentModalItem.tmdbId || (currentModalItem.id > 100000 ? currentModalItem.id - 100000 : currentModalItem.id);
-  const fileUrl = currentModalItem.downloadUrl || currentModalItem.videoUrl || `https://www.themoviedb.org/${mediaPath}/${tmdbId}`;
+  const targetUrl = currentModalItem.plutoUrl || currentModalItem.iframeUrl || PLUTO_TV_URLS.live;
+  window.open(targetUrl, '_blank', 'noopener,noreferrer');
+  showToast(`Abriendo canal en Pluto TV: ${currentModalItem.title}`);
+}
 
-  const link = document.createElement('a');
-  link.href = fileUrl;
-  link.download = `${currentModalItem.title.toLowerCase().replace(/\s+/g, '-')}.mp4`;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  showToast(`Abriendo ficha / descarga: ${currentModalItem.title}`);
+function downloadCurrentTrack() {
+  if (currentTrackIndex < 0 || !soundtrackTracks[currentTrackIndex]) {
+    showToast('Selecciona o reproduce una canción primero');
+    return;
+  }
+  downloadTrackById(soundtrackTracks[currentTrackIndex].id);
+}
+
+async function downloadTrackById(trackId) {
+  const track = soundtrackTracks.find(t => t.id === trackId);
+  if (!track) return;
+
+  const slug = track.title
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+  const externalUrl = track.downloadUrl || track.audioUrl;
+  if (externalUrl) {
+    const link = document.createElement('a');
+    link.href = externalUrl;
+    link.download = `${slug}.mp3`;
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast(`Descargando: ${track.title}`);
+    return;
+  }
+
+  showToast(`Preparando audio: ${track.title}...`);
+  try {
+    const wavBlob = await renderSynthTrackToWav(track, 20);
+    const blobUrl = URL.createObjectURL(wavBlob);
+
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = `${slug}.wav`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+    showToast(`Descargado: ${track.title}.wav`);
+  } catch (err) {
+    showToast('No se pudo generar el archivo de descarga');
+  }
+}
+
+async function renderSynthTrackToWav(track, renderDurationSec = 20) {
+  const sampleRate = 44100;
+  const totalFrames = sampleRate * renderDurationSec;
+  const offlineCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, totalFrames, sampleRate);
+
+  const stepSec = 60 / (track.tempo || 90);
+  const scale = track.scale || [220, 261.63, 329.63, 392];
+  let step = 0;
+
+  for (let t = 0; t < renderDurationSec; t += stepSec) {
+    const freq = scale[step % scale.length];
+    const osc = offlineCtx.createOscillator();
+    const gain = offlineCtx.createGain();
+
+    osc.type = track.wave || 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(0.22, t + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, Math.min(t + stepSec * 0.95, renderDurationSec));
+
+    osc.connect(gain);
+    gain.connect(offlineCtx.destination);
+
+    osc.start(t);
+    osc.stop(Math.min(t + stepSec, renderDurationSec));
+    step++;
+  }
+
+  const audioBuffer = await offlineCtx.startRendering();
+  return audioBufferToWavBlob(audioBuffer);
+}
+
+function audioBufferToWavBlob(buffer) {
+  const numChannels = buffer.numberOfChannels;
+  const sampleRate = buffer.sampleRate;
+  const samples = buffer.getChannelData(0);
+  const dataLength = samples.length * 2;
+  const arrayBuffer = new ArrayBuffer(44 + dataLength);
+  const view = new DataView(arrayBuffer);
+
+  const writeString = (offset, str) => {
+    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+  };
+
+  writeString(0, 'RIFF');
+  view.setUint32(4, 36 + dataLength, true);
+  writeString(8, 'WAVE');
+  writeString(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, numChannels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * numChannels * 2, true);
+  view.setUint16(32, numChannels * 2, true);
+  view.setUint16(34, 16, true);
+  writeString(36, 'data');
+  view.setUint32(40, dataLength, true);
+
+  let offset = 44;
+  for (let i = 0; i < samples.length; i++, offset += 2) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+
+  return new Blob([arrayBuffer], { type: 'audio/wav' });
 }
 
 // =========================================================================
-// 3. MÚSICA (OST) Y SINTETIZADOR
+// 5. SECCIÓN DE MÚSICA (OST) Y SINTETIZADOR WEB AUDIO API
 // =========================================================================
 function switchMainView(view) {
   currentView = view;
@@ -773,7 +1062,7 @@ function switchMainView(view) {
     musicView?.classList.add('hidden');
     heroSection?.classList.remove('hidden');
     videoView?.classList.remove('hidden');
-    if (searchInput) searchInput.placeholder = 'Buscar títulos, géneros...';
+    if (searchInput) searchInput.placeholder = 'Buscar canales, películas, series...';
     renderCatalog(searchInput?.value || '');
   }
   updateNavbarActiveState();
@@ -788,6 +1077,19 @@ function updateNavbarActiveState() {
     btn.classList.toggle('text-white', isActive);
     btn.classList.toggle('font-semibold', isActive);
   });
+}
+
+function openSoundtrackForMedia(mediaTitle) {
+  const album = soundtrackAlbums.find(a => a.mediaTitle.toLowerCase() === mediaTitle.toLowerCase());
+  switchMainView('music');
+  if (album) {
+    setMusicFilter(album.id);
+    const firstTrackIdx = soundtrackTracks.findIndex(t => t.albumId === album.id);
+    if (firstTrackIdx !== -1) playTrackByIndex(firstTrackIdx);
+  } else {
+    setMusicFilter('all');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function formatSeconds(sec) {
@@ -834,7 +1136,11 @@ function getFilteredMusicTracks(searchQuery = '') {
   return soundtrackTracks.filter(track => {
     const album = soundtrackAlbums.find(a => a.id === track.albumId);
     const q = searchQuery.toLowerCase();
-    const matchesQuery = !q || track.title.toLowerCase().includes(q) || track.artist.toLowerCase().includes(q) || track.mediaTitle.toLowerCase().includes(q) || (album && album.title.toLowerCase().includes(q));
+    const matchesQuery = !q ||
+      track.title.toLowerCase().includes(q) ||
+      track.artist.toLowerCase().includes(q) ||
+      track.mediaTitle.toLowerCase().includes(q) ||
+      (album && album.title.toLowerCase().includes(q));
     if (!matchesQuery) return false;
     if (currentMusicFilter === 'all') return true;
     if (currentMusicFilter === 'liked') return likedTrackIds.includes(track.id);
@@ -878,9 +1184,17 @@ function renderMusicSection(searchQuery = '') {
     const isCurrent = globalIdx === currentTrackIndex;
     const isLiked = likedTrackIds.includes(track.id);
 
+    const numOrEq = (isCurrent && isAudioPlaying)
+      ? `<div class="inline-flex items-end justify-center gap-0.5 h-3.5 w-4">
+           <span class="w-1 bg-emerald-400 rounded-full eq-bar-1"></span>
+           <span class="w-1 bg-emerald-400 rounded-full eq-bar-2"></span>
+           <span class="w-1 bg-emerald-400 rounded-full eq-bar-3"></span>
+         </div>`
+      : `<span class="${isCurrent ? 'text-emerald-400 font-bold' : 'text-gray-400'}">${idx + 1}</span>`;
+
     return `
       <div onclick="playTrackByIndex(${globalIdx})" class="grid grid-cols-12 gap-3 sm:gap-4 items-center px-3.5 sm:px-5 py-3 hover:bg-white/10 transition cursor-pointer ${isCurrent ? 'bg-emerald-500/10' : ''}">
-        <div class="col-span-1 text-center text-xs"><span class="${isCurrent ? 'text-emerald-400 font-bold' : 'text-gray-400'}">${idx + 1}</span></div>
+        <div class="col-span-1 text-center text-xs">${numOrEq}</div>
         <div class="col-span-8 sm:col-span-5 flex items-center gap-3 min-w-0">
           <img src="${album ? album.cover : ''}" alt="${track.title}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
           <div class="min-w-0">
@@ -912,14 +1226,24 @@ function triggerSynthNote(track, stepIdx) {
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+
     const freq = track.scale[stepIdx % track.scale.length] * (stepIdx % 4 === 0 ? 0.5 : 1);
     osc.type = track.wave || 'sine';
     osc.frequency.setValueAtTime(freq, now);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(950, now);
+
+    const peakGain = Math.max(0.001, audioVolume * 0.14);
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(Math.max(0.001, audioVolume * 0.14), now + 0.08);
+    gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.08);
     gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
-    osc.connect(gain);
+
+    osc.connect(filter);
+    filter.connect(gain);
     gain.connect(audioCtx.destination);
+
     osc.start(now);
     osc.stop(now + 0.7);
   } catch (e) {}
@@ -934,6 +1258,7 @@ function playTrackByIndex(idx) {
   if (idx < 0 || idx >= soundtrackTracks.length) return;
   ensureAudioContext();
   stopSynthTimers();
+
   currentTrackIndex = idx;
   trackElapsedSec = 0;
   isAudioPlaying = true;
@@ -954,7 +1279,9 @@ function playTrackByIndex(idx) {
   let step = 0;
   const stepMs = Math.max(260, Math.round((60 / (track.tempo || 90)) * 1000));
   triggerSynthNote(track, step++);
-  audioStepTimer = setInterval(() => { if (isAudioPlaying) triggerSynthNote(track, step++); }, stepMs);
+  audioStepTimer = setInterval(() => {
+    if (isAudioPlaying) triggerSynthNote(track, step++);
+  }, stepMs);
 
   audioProgressTimer = setInterval(() => {
     if (!isAudioPlaying) return;
@@ -997,8 +1324,57 @@ function playNextTrack() {
 }
 function playPrevTrack() {
   if (soundtrackTracks.length === 0) return;
+  if (trackElapsedSec > 4) {
+    trackElapsedSec = 0;
+    document.getElementById('audioCurrentTime').textContent = '0:00';
+    document.getElementById('audioProgressFill').style.width = '0%';
+    return;
+  }
   const prevIdx = currentTrackIndex <= 0 ? soundtrackTracks.length - 1 : currentTrackIndex - 1;
   playTrackByIndex(prevIdx);
+}
+function playAllMusicFiltered() {
+  const filtered = getFilteredMusicTracks(document.getElementById('searchInput')?.value || '');
+  if (filtered.length === 0) return;
+  const idx = soundtrackTracks.findIndex(t => t.id === filtered[0].id);
+  if (idx !== -1) playTrackByIndex(idx);
+}
+function playShuffleMusic() {
+  isShuffleEnabled = true;
+  document.getElementById('btnShuffle')?.classList.add('text-emerald-400');
+  playTrackByIndex(Math.floor(Math.random() * soundtrackTracks.length));
+  showToast('Reproducción aleatoria activada');
+}
+function toggleShuffle() {
+  isShuffleEnabled = !isShuffleEnabled;
+  document.getElementById('btnShuffle')?.classList.toggle('text-emerald-400', isShuffleEnabled);
+  showToast(isShuffleEnabled ? 'Aleatorio activado' : 'Aleatorio desactivado');
+}
+function toggleRepeat() {
+  isRepeatEnabled = !isRepeatEnabled;
+  document.getElementById('btnRepeat')?.classList.toggle('text-emerald-400', isRepeatEnabled);
+  showToast(isRepeatEnabled ? 'Repetir pista activado' : 'Repetir pista desactivado');
+}
+function seekAudio(event) {
+  if (currentTrackIndex === -1) return;
+  const bar = document.getElementById('audioProgressContainer');
+  const rect = bar.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  const track = soundtrackTracks[currentTrackIndex];
+  trackElapsedSec = Math.floor(ratio * track.durationSec);
+  document.getElementById('audioCurrentTime').textContent = formatSeconds(trackElapsedSec);
+  document.getElementById('audioProgressFill').style.width = `${ratio * 100}%`;
+}
+function setAudioVolume(val) {
+  audioVolume = parseFloat(val);
+  isAudioMuted = audioVolume === 0;
+  const btn = document.getElementById('btnMute');
+  if (btn) btn.textContent = isAudioMuted ? '🔇' : '🔊';
+}
+function toggleMuteAudio() {
+  isAudioMuted = !isAudioMuted;
+  const btn = document.getElementById('btnMute');
+  if (btn) btn.textContent = isAudioMuted ? '🔇' : '🔊';
 }
 function toggleTrackLikeById(trackId) {
   const idx = likedTrackIds.indexOf(trackId);
@@ -1018,7 +1394,7 @@ function updatePlayerLikeButton() {
 }
 
 // =========================================================================
-// 4. CATÁLOGO, TMDB, BUSCADOR EN VIVO Y REPRODUCTOR DE PELÍCULAS + TRÁILER
+// 6. CATÁLOGO PLUTO TV, MODAL DINÁMICO Y REPRODUCTOR IFRAME
 // =========================================================================
 function syncListCounters() {
   const c1 = document.getElementById('listCount');
@@ -1063,13 +1439,13 @@ function renderCatalog(searchQuery = '') {
   });
 
   if (filtrados.length === 0) {
-    container.innerHTML = `<p class="text-gray-400 text-center py-12">No se encontraron títulos para mostrar.</p>`;
+    container.innerHTML = `<p class="text-gray-400 text-center py-12">No se encontraron canales o títulos para mostrar.</p>`;
     return;
   }
 
   const secciones = {};
   filtrados.forEach(item => {
-    const sec = item.section || 'Catálogo';
+    const sec = item.section || 'Pluto TV';
     if (!secciones[sec]) secciones[sec] = [];
     secciones[sec].push(item);
   });
@@ -1083,15 +1459,18 @@ function renderCatalog(searchQuery = '') {
       <h2 class="text-xl sm:text-2xl font-bold mb-4 px-1">${nombreSeccion}</h2>
       <div class="grid ${gridColsClass} gap-4 sm:gap-6">
         ${items.map(item => `
-          <div onclick="openModal(${item.id})" class="group relative rounded-xl overflow-hidden bg-[#141824] border border-white/10 cursor-pointer hover:scale-[1.03] hover:border-rose-500/60 transition-all duration-200 shadow-lg">
-            <div class="aspect-video w-full overflow-hidden bg-slate-900">
+          <div onclick="openModal(${item.id})" class="group relative rounded-xl overflow-hidden bg-[#141824] border border-white/10 cursor-pointer hover:scale-[1.03] hover:border-amber-400/70 transition-all duration-200 shadow-lg">
+            <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
               <img src="${item.img}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-amber-400 text-black text-[10px] font-extrabold uppercase tracking-wider shadow">
+                Pluto TV
+              </span>
             </div>
             <div class="p-3">
               ${userPrefs.showMatch !== false ? `
-                <div class="flex items-center justify-between text-xs text-emerald-400 font-bold mb-1">
-                  <span>${item.match || '95%'} para ti</span>
-                  <span class="text-gray-400">${item.year || '2026'}</span>
+                <div class="flex items-center justify-between text-xs text-amber-400 font-bold mb-1">
+                  <span>${item.duration || 'Gratis'}</span>
+                  <span class="text-emerald-400">${item.match || '98%'}</span>
                 </div>` : ''}
               <h3 class="font-bold text-sm sm:text-base truncate">${item.title}</h3>
               <p class="text-xs text-gray-400 truncate mt-0.5">${item.genre || ''}</p>
@@ -1103,154 +1482,78 @@ function renderCatalog(searchQuery = '') {
   `).join('');
 }
 
-async function cargarCatalogoDesdeTMDB() {
-  if (!TMDB_API_KEY || TMDB_API_KEY === 'TU_API_KEY_AQUI') return;
-
-  const endpoints = [
-    { url: `https://api.themoviedb.org/3/movie/now_playing?api_key=${TMDB_API_KEY}&language=es-MX&page=1`, type: 'pelicula', section: 'Estrenos en Cartelera' },
-    { url: `https://api.themoviedb.org/3/trending/movie/week?api_key=${TMDB_API_KEY}&language=es-MX`, type: 'pelicula', section: 'Tendencias ahora' },
-    { url: `https://api.themoviedb.org/3/movie/popular?api_key=${TMDB_API_KEY}&language=es-MX&page=1`, type: 'pelicula', section: 'Películas Populares' },
-    { url: `https://api.themoviedb.org/3/tv/on_the_air?api_key=${TMDB_API_KEY}&language=es-MX&page=1`, type: 'serie', section: 'Series en Emisión Actual' },
-    { url: `https://api.themoviedb.org/3/trending/tv/week?api_key=${TMDB_API_KEY}&language=es-MX`, type: 'serie', section: 'Series Aclamadas' },
-    { url: `https://api.themoviedb.org/3/tv/top_rated?api_key=${TMDB_API_KEY}&language=es-MX&page=1`, type: 'serie', section: 'Lo Mejor Valorado' }
-  ];
-
-  try {
-    const respuestas = await Promise.all(endpoints.map(ep => fetch(ep.url).then(r => r.json())));
-    const idsExistentes = new Set(catalog.map(c => c.id));
-    let primerEstrenoHero = null;
-
-    respuestas.forEach((data, idx) => {
-      const { type, section } = endpoints[idx];
-      const mediaPath = type === 'pelicula' ? 'movie' : 'tv';
-
-      (data.results || []).forEach(item => {
-        const uniqueId = type === 'serie' ? item.id + 100000 : item.id;
-        if (idsExistentes.has(uniqueId) || !item.backdrop_path) return;
-        idsExistentes.add(uniqueId);
-
-        const tituloFormateado = {
-          id: uniqueId,
-          tmdbId: item.id,
-          title: type === 'pelicula' ? item.title : item.name,
-          type,
-          section,
-          year: ((type === 'pelicula' ? item.release_date : item.first_air_date) || '2026').slice(0, 4),
-          match: `${Math.round((item.vote_average || 8) * 10)}%`,
-          duration: type === 'pelicula' ? '2h 10m' : '1 Temp.',
-          genre: type === 'pelicula' ? 'Cine • Actual' : 'Serie • Actual',
-          img: `${TMDB_IMG_BASE}${item.backdrop_path}`,
-          desc: item.overview || 'Sin descripción disponible.',
-          videoUrl: '',
-          downloadUrl: `https://www.themoviedb.org/${mediaPath}/${item.id}`
-        };
-
-        if (!primerEstrenoHero && type === 'pelicula' && item.overview) primerEstrenoHero = tituloFormateado;
-        catalog.push(tituloFormateado);
-      });
-    });
-
-    if (primerEstrenoHero) actualizarHeroConEstreno(primerEstrenoHero);
-    renderCatalog(document.getElementById('searchInput')?.value || '');
-  } catch (error) {
-    console.error('Error al cargar estrenos actuales de TMDB:', error);
-  }
-}
-
-function actualizarHeroConEstreno(item) {
-  const heroBg = document.getElementById('heroBg');
-  const heroTitle = document.getElementById('heroTitle');
-  const heroDesc = document.getElementById('heroDesc');
-  const heroPlayBtn = document.getElementById('heroPlayBtn');
-
-  if (heroBg) heroBg.style.backgroundImage = `url('${item.img}')`;
-  if (heroTitle) heroTitle.textContent = item.title;
-  if (heroDesc) heroDesc.textContent = item.desc;
-  if (heroPlayBtn) {
-    heroPlayBtn.onclick = () => {
-      openModal(item.id);
-      reproducirPeliculaCompleta();
-    };
-  }
-}
-
 function openModal(itemId) {
   const item = catalog.find(c => Number(c.id) === Number(itemId));
   if (!item) return;
 
   currentModalItem = item;
-  currentStreamServer = 0;
-  currentSeason = 1;
-  currentEpisode = 1;
-
   let modal = document.getElementById('dynamicDetailModal');
+
   if (!modal) {
     modal = document.createElement('div');
     modal.id = 'dynamicDetailModal';
-    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto';
+    modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto';
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     document.body.appendChild(modal);
   }
 
   document.getElementById('detailModal')?.classList.add('hidden');
   const inList = Array.isArray(myList) && myList.includes(item.id);
+  const safeTitle = item.title.replace(/'/g, "\\'");
+  const plutoLink = item.plutoUrl || item.iframeUrl || PLUTO_TV_URLS.live;
 
   modal.classList.remove('hidden');
   modal.innerHTML = `
     <div class="relative w-full max-w-4xl rounded-2xl bg-[#141824] border border-white/15 text-white shadow-2xl overflow-hidden my-auto">
       <button type="button" onclick="closeModal()" aria-label="Cerrar"
-        class="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-black/80 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition cursor-pointer">✕</button>
+        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/70 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition cursor-pointer">✕</button>
 
       <div id="modalMediaBox" class="relative w-full aspect-video bg-black overflow-hidden">
-        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover opacity-85" />
+        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover opacity-80" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#141824] via-transparent to-black/30"></div>
-        <button type="button" onclick="reproducirPeliculaCompleta()" title="Ver película completa"
-          class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-2xl flex items-center justify-center shadow-2xl hover:scale-110 transition cursor-pointer">▶</button>
+        <button type="button" onclick="reproducirDesdeModal()"
+          class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-amber-400 hover:bg-amber-300 text-black text-2xl font-bold flex items-center justify-center shadow-2xl hover:scale-110 transition cursor-pointer">▶</button>
       </div>
-
-      <div id="playerControlsBar" class="hidden px-4 py-2.5 bg-black/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs"></div>
 
       <div class="p-5 sm:p-6">
         <div class="flex flex-wrap items-center gap-2 text-xs font-semibold mb-2">
-          <span class="text-emerald-400 font-bold">${item.match || '95%'} de coincidencia</span>
-          <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">${item.year || '2026'}</span>
-          <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">${item.duration || 'HD'}</span>
+          <span class="px-2 py-0.5 rounded bg-amber-400 text-black font-extrabold">PLUTO TV GRATIS</span>
+          <span class="text-emerald-400 font-bold">${item.match || '98%'} de coincidencia</span>
+          <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">${item.duration || 'En Vivo'}</span>
           <span class="text-gray-400">${item.genre || ''}</span>
         </div>
 
         <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">${item.title}</h2>
-        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">${item.desc || 'Sin descripción disponible.'}</p>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">${item.desc || ''}</p>
 
         <div class="flex flex-wrap gap-3">
-          <button type="button" onclick="reproducirPeliculaCompleta()"
-            class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer shadow-lg">
-            ▶ Ver ahora
+          <button type="button" onclick="reproducirDesdeModal()"
+            class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-sm flex items-center gap-2 transition cursor-pointer">
+            ▶ Reproducir en Iframe
           </button>
-          <button type="button" onclick="reproducirTrailerModal()"
-            class="px-4 py-2.5 rounded-xl bg-indigo-600/85 hover:bg-indigo-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer">
-            🎬 Tráiler
+          <button type="button" onclick="abrirEnPlutoTV('', 'direct', '${plutoLink}')"
+            class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+            📺 Abrir Canal en Pluto TV
+          </button>
+          <button type="button" onclick="abrirEnPlutoTV('${safeTitle}', 'search')"
+            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition cursor-pointer">
+            🔍 Buscar en Pluto TV
           </button>
           <button type="button" onclick="toggleMyListFromModal(${item.id})"
             class="px-4 py-2.5 rounded-xl ${inList ? 'bg-emerald-600/85 hover:bg-emerald-600' : 'bg-white/10 hover:bg-white/20'} text-white font-semibold text-sm transition cursor-pointer">
             ${inList ? '✓ En Mi Lista' : '+ Mi Lista'}
-          </button>
-          <button type="button" onclick="downloadCurrentVideo()"
-            class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition cursor-pointer">
-            ⬇ Descargar / Ficha
           </button>
         </div>
       </div>
     </div>
   `;
 
-  if (userPrefs && userPrefs.autoplay) {
-    reproducirPeliculaCompleta();
-  }
+  if (userPrefs && userPrefs.autoplay) reproducirDesdeModal();
 }
 
 function openModalById(id, forcePlay = false) {
   openModal(id);
-  if (forcePlay) reproducirPeliculaCompleta();
+  if (forcePlay) reproducirDesdeModal();
 }
 
 function closeModal() {
@@ -1265,41 +1568,11 @@ function toggleMyListFromModal(id) {
   openModal(id);
 }
 
-function getStreamEmbedUrls(tmdbId, isSerie, season, episode) {
-  if (isSerie) {
-    return [
-      { name: 'Servidor 1 (HD)', url: `https://vidsrc.cc/v2/embed/tv/${tmdbId}/${season}/${episode}` },
-      { name: 'Servidor 2', url: `https://vidsrc.xyz/embed/tv?tmdb=${tmdbId}&season=${season}&episode=${episode}` },
-      { name: 'Servidor 3', url: `https://www.2embed.cc/embedtv/${tmdbId}&s=${season}&e=${episode}` }
-    ];
-  }
-  return [
-    { name: 'Servidor 1 (HD)', url: `https://vidsrc.cc/v2/embed/movie/${tmdbId}` },
-    { name: 'Servidor 2', url: `https://vidsrc.xyz/embed/movie?tmdb=${tmdbId}` },
-    { name: 'Servidor 3', url: `https://www.2embed.cc/embed/${tmdbId}` }
-  ];
-}
-
-function cambiarServidorStream(serverIdx) {
-  currentStreamServer = serverIdx;
-  reproducirPeliculaCompleta();
-}
-
-function cambiarEpisodioSerie() {
-  const sEl = document.getElementById('streamSeasonInput');
-  const eEl = document.getElementById('streamEpisodeInput');
-  currentSeason = Math.max(1, parseInt(sEl?.value || '1', 10));
-  currentEpisode = Math.max(1, parseInt(eEl?.value || '1', 10));
-  reproducirPeliculaCompleta();
-}
-
-// Reproductor de película / serie completa dentro de la misma aplicación
-function reproducirPeliculaCompleta() {
+function reproducirDesdeModal() {
   if (!currentModalItem) return;
   if (isAudioPlaying) pauseAudioPlayback();
 
   const mediaBox = document.getElementById('modalMediaBox');
-  const controlsBar = document.getElementById('playerControlsBar');
   if (!mediaBox) return;
 
   if (!watchedIds.includes(currentModalItem.id)) {
@@ -1307,122 +1580,29 @@ function reproducirPeliculaCompleta() {
     persistActiveAccountData();
   }
 
-  const fileUrl = currentModalItem.videoUrl || '';
-
-  // 1. Si el título tiene archivo de video propio (.mp4, .webm, .m3u8), lo reproduce nativamente
-  if (fileUrl && /\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(fileUrl)) {
-    if (controlsBar) controlsBar.classList.add('hidden');
-    mediaBox.innerHTML = `<video src="${fileUrl}" controls autoplay playsinline class="w-full h-full bg-black"></video>`;
-    return;
-  }
-
-  // 2. Reproduce la película o serie completa embebida mediante su ID de TMDB
-  const isSerie = currentModalItem.type === 'serie' || currentModalItem.type === 'documental';
-  const tmdbId = currentModalItem.tmdbId || (currentModalItem.id > 100000 ? currentModalItem.id - 100000 : currentModalItem.id);
-  const servers = getStreamEmbedUrls(tmdbId, isSerie, currentSeason, currentEpisode);
-  const activeServer = servers[currentStreamServer] || servers[0];
+  const iframeSrc = currentModalItem.iframeUrl || currentModalItem.plutoUrl || PLUTO_TV_URLS.live;
 
   mediaBox.innerHTML = `
-    <iframe class="w-full h-full border-0 bg-black"
-      src="${activeServer.url}"
-      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-      allowfullscreen
-      referrerpolicy="origin">
-    </iframe>`;
-
-  if (controlsBar) {
-    controlsBar.classList.remove('hidden');
-    const episodeSelectorHtml = isSerie ? `
-      <div class="flex items-center gap-1.5">
-        <span class="text-gray-400">Temp:</span>
-        <input id="streamSeasonInput" type="number" min="1" max="50" value="${currentSeason}" onchange="cambiarEpisodioSerie()"
-          class="w-12 px-1.5 py-1 rounded bg-white/10 border border-white/15 text-white text-center" />
-        <span class="text-gray-400">Ep:</span>
-        <input id="streamEpisodeInput" type="number" min="1" max="200" value="${currentEpisode}" onchange="cambiarEpisodioSerie()"
-          class="w-12 px-1.5 py-1 rounded bg-white/10 border border-white/15 text-white text-center" />
+    <div class="relative w-full h-full bg-black">
+      <iframe
+        class="w-full h-full border-0"
+        src="${iframeSrc}"
+        title="${currentModalItem.title}"
+        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+      <div class="absolute bottom-2 right-2 z-10">
+        <a href="${iframeSrc}" target="_blank" rel="noopener noreferrer"
+          class="px-3 py-1.5 rounded-lg bg-black/80 hover:bg-amber-400 hover:text-black text-white text-xs font-bold border border-white/20 transition">
+          Si no carga el reproductor, abrir en Pluto TV ↗
+        </a>
       </div>
-    ` : '';
-
-    controlsBar.innerHTML = `
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="text-gray-400 font-semibold mr-1">Reproduciendo:</span>
-        ${servers.map((srv, idx) => `
-          <button type="button" onclick="cambiarServidorStream(${idx})"
-            class="px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer ${idx === currentStreamServer ? 'bg-rose-600 text-white' : 'bg-white/10 hover:bg-white/20 text-gray-300'}">
-            ${srv.name}
-          </button>
-        `).join('')}
-      </div>
-      <div class="flex items-center gap-2">
-        ${episodeSelectorHtml}
-        <button type="button" onclick="reproducirTrailerModal()"
-          class="px-2.5 py-1 rounded-lg bg-indigo-600/80 hover:bg-indigo-500 text-white font-semibold cursor-pointer">
-          Ver Tráiler
-        </button>
-      </div>
-    `;
-  }
-}
-
-// Reproductor del tráiler oficial dentro del mismo modal
-async function reproducirTrailerModal() {
-  if (!currentModalItem) return;
-  if (isAudioPlaying) pauseAudioPlayback();
-
-  const mediaBox = document.getElementById('modalMediaBox');
-  const controlsBar = document.getElementById('playerControlsBar');
-  if (!mediaBox) return;
-
-  const mediaType = (currentModalItem.type === 'serie' || currentModalItem.type === 'documental') ? 'tv' : 'movie';
-  const tmdbId = currentModalItem.tmdbId || (currentModalItem.id > 100000 ? currentModalItem.id - 100000 : currentModalItem.id);
-
-  mediaBox.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm text-gray-300 animate-pulse">Cargando tráiler oficial...</div>`;
-
-  try {
-    let res = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tmdbId}/videos?api_key=${TMDB_API_KEY}&language=es-MX`);
-    let data = await res.json();
-
-    if (!data.results || data.results.length === 0) {
-      res = await fetch(`https://api.themoviedb.org/3/${mediaType}/${tmdbId}/videos?api_key=${TMDB_API_KEY}&language=en-US`);
-      data = await res.json();
-    }
-
-    const trailer = (data.results || []).find(v => v.site === 'YouTube' && (v.type === 'Trailer' || v.type === 'Teaser')) || (data.results || [])[0];
-
-    if (trailer && trailer.key) {
-      mediaBox.innerHTML = `
-        <iframe class="w-full h-full border-0 bg-black"
-          src="https://www.youtube.com/embed/${trailer.key}?autoplay=1&rel=0&modestbranding=1"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>`;
-
-      if (controlsBar) {
-        controlsBar.classList.remove('hidden');
-        controlsBar.innerHTML = `
-          <span class="text-indigo-300 font-semibold">🎬 Viendo tráiler oficial</span>
-          <button type="button" onclick="reproducirPeliculaCompleta()"
-            class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold cursor-pointer">
-            ▶ Cambiar a Película Completa
-          </button>
-        `;
-      }
-    } else {
-      mediaBox.innerHTML = `
-        <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-4 text-center">
-          <p class="text-sm text-gray-300">No hay tráiler disponible para este título.</p>
-          <button type="button" onclick="reproducirPeliculaCompleta()" class="px-4 py-2 rounded-lg bg-rose-600 text-white text-xs font-bold cursor-pointer">
-            ▶ Ver Película Completa
-          </button>
-        </div>`;
-    }
-  } catch (err) {
-    mediaBox.innerHTML = `<div class="w-full h-full flex items-center justify-center text-sm text-rose-400">Error de conexión al cargar el tráiler.</div>`;
-  }
+    </div>
+  `;
 }
 
 // =========================================================================
-// 5. NOTIFICACIONES, BUSCADOR EN VIVO Y ARRANQUE DE LA APP
+// 7. NOTIFICACIONES, BUSCADOR Y ARRANQUE ÚNICO DE LA APP
 // =========================================================================
 let toastTimer = null;
 function showToast(message) {
@@ -1436,54 +1616,17 @@ function showToast(message) {
   }
 }
 
-let searchDebounceTimer = null;
 function inicializarBuscador() {
   const searchInput = document.getElementById('searchInput');
   if (!searchInput) return;
 
   searchInput.addEventListener('input', (e) => {
     const query = e.target.value.trim();
-    if (currentView === 'music') { renderMusicSection(query); return; }
-
-    renderCatalog(query);
-    clearTimeout(searchDebounceTimer);
-    if (query.length < 3 || !TMDB_API_KEY) return;
-
-    searchDebounceTimer = setTimeout(async () => {
-      try {
-        const res = await fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&language=es-MX&query=${encodeURIComponent(query)}`);
-        const data = await res.json();
-        const idsExistentes = new Set(catalog.map(c => c.id));
-        let huboNuevos = false;
-
-        (data.results || []).forEach(item => {
-          if (item.media_type !== 'movie' && item.media_type !== 'tv') return;
-          const isSerie = item.media_type === 'tv';
-          const uniqueId = isSerie ? item.id + 100000 : item.id;
-          if (idsExistentes.has(uniqueId) || !item.backdrop_path) return;
-          idsExistentes.add(uniqueId);
-          huboNuevos = true;
-
-          catalog.push({
-            id: uniqueId,
-            tmdbId: item.id,
-            title: isSerie ? item.name : item.title,
-            type: isSerie ? 'serie' : 'pelicula',
-            section: 'Resultados de Búsqueda',
-            year: ((isSerie ? item.first_air_date : item.release_date) || '2026').slice(0, 4),
-            match: `${Math.round((item.vote_average || 8) * 10)}%`,
-            duration: isSerie ? '1 Temp.' : '2h 05m',
-            genre: isSerie ? 'Serie • Búsqueda' : 'Película • Búsqueda',
-            img: `${TMDB_IMG_BASE}${item.backdrop_path}`,
-            desc: item.overview || 'Sin descripción disponible.',
-            videoUrl: '',
-            downloadUrl: `https://www.themoviedb.org/${item.media_type}/${item.id}`
-          });
-        });
-
-        if (huboNuevos) renderCatalog(query);
-      } catch (err) {}
-    }, 350);
+    if (currentView === 'music') {
+      renderMusicSection(query);
+    } else {
+      renderCatalog(query);
+    }
   });
 }
 
@@ -1498,7 +1641,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const regPhotoInput = document.getElementById('regPhotoInput');
   if (regPhotoInput) regPhotoInput.onchange = handleRegPhotoChange;
 
+  ['profileModal', 'customizeModal', 'accountSwitcherModal'].forEach(modalId => {
+    const el = document.getElementById(modalId);
+    if (el) {
+      el.addEventListener('click', (e) => {
+        if (e.target.id === modalId) {
+          if (modalId === 'profileModal') closeProfileModal();
+          if (modalId === 'customizeModal') closeCustomizeModal();
+          if (modalId === 'accountSwitcherModal') closeAccountSwitcherModal();
+        }
+      });
+    }
+  });
+
   initAuth();
   inicializarBuscador();
-  cargarCatalogoDesdeTMDB();
+  renderCatalog();
 });
