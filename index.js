@@ -1,5 +1,6 @@
 const TMDB_API_KEY = 'e330b13225335610f90c4e3b7a317cf2';
 const TMDB_IMG_BASE = 'https://image.tmdb.org/t/p/w780';
+
 // =========================================================================
 // 1. CARGA DE ESTRENOS ACTUALES Y TENDENCIAS DESDE TMDB
 // =========================================================================
