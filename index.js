@@ -31,7 +31,8 @@ const catalog = [
     duration: "4 Temp.",
     match: "99%",
     genre: "Comedia • Música",
-    img: "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=80",
+    img: "https://image.tmdb.org/t/p/w500/8f0l6w9p8x5y0z7k3m2n4b1v6c8.jpg", // Póster o usa el de abajo
+    img: "https://m.media-amazon.com/images/M/MV5BMTY3MzI0MjI0Nl5BMl5BanBnXkFtZTcwMzI3NzM3Mw@@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://pluto.tv/latam/on-demand/series/victorious-latam",
     plutoUrl: "https://pluto.tv/latam/on-demand/series/victorious-latam",
     desc: "Tori Vega entra inesperadamente a Hollywood Arts, una prestigiosa escuela secundaria de artes escénicas llena de estudiantes excéntricos y talentosos."
@@ -45,7 +46,7 @@ const catalog = [
     duration: "1 Temp.",
     match: "98%",
     genre: "Comedia • Juvenil",
-    img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80",
+    img: "https://m.media-amazon.com/images/M/MV5BMTc2NDM1NTE0Ml5BMl5BanBnXkFtZTgwOTMyMjE3MDE@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://pluto.tv/latam/on-demand/series/sam-and-cat-latam",
     plutoUrl: "https://pluto.tv/latam/on-demand/series/sam-and-cat-latam",
     desc: "Sam Puckett y Cat Valentine se convierten en mejores amigas, compañeras de cuarto y socias de un divertido negocio de niñeras en Los Ángeles."
@@ -59,7 +60,7 @@ const catalog = [
     duration: "4 Temp.",
     match: "97%",
     genre: "Comedia • Música",
-    img: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80",
+    img: "https://m.media-amazon.com/images/M/MV5BMTQ3OTY2MzA4NV5BMl5BanBnXkFtZTcwNjQ0MzM3Mw@@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://pluto.tv/latam/on-demand/series/big-time-rush-latam",
     plutoUrl: "https://pluto.tv/latam/on-demand/series/big-time-rush-latam",
     desc: "Cuatro jugadores de hockey de Minnesota ven cambiar sus vidas de la noche a la mañana cuando son elegidos para formar una banda pop en Hollywood."
@@ -73,7 +74,7 @@ const catalog = [
     duration: "4 Temp.",
     match: "98%",
     genre: "Superhéroes • Comedia",
-    img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
+    img: "https://m.media-amazon.com/images/M/MV5BMTg4MjA2NTQ1NF5BMl5BanBnXkFtZTgwMDE5Njk0MDE@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://pluto.tv/latam/on-demand/series/the-thundermans-latam",
     plutoUrl: "https://pluto.tv/latam/on-demand/series/the-thundermans-latam",
     desc: "Una familia suburbana con superpoderes intenta llevar una vida normal mientras los mellizos Phoebe y Max compiten por sus habilidades."
@@ -87,7 +88,7 @@ const catalog = [
     duration: "3 Temp.",
     match: "96%",
     genre: "Comedia • Videojuegos",
-    img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80",
+    img: "https://m.media-amazon.com/images/M/MV5BNjM3MzYxMzYtZGRlNC00OTY2LWIyODAtZmM3YzM2ZThjZDRlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://pluto.tv/latam/on-demand/series/game-shakers-latam",
     plutoUrl: "https://pluto.tv/latam/on-demand/series/game-shakers-latam",
     desc: "Dos chicas de séptimo grado crean un videojuego viral para un proyecto escolar y fundan una exitosa empresa en Brooklyn."
@@ -101,7 +102,7 @@ const catalog = [
     duration: "6 Temp.",
     match: "99%",
     genre: "Comedia • Juvenil",
-    img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+    img: "https://m.media-amazon.com/images/M/MV5BMjE0NjI4NTc2MF5BMl5BanBnXkFtZTcwMzI3NzM3Mw@@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://pluto.tv/latam/live-tv/icarly",
     plutoUrl: "https://pluto.tv/latam/live-tv/icarly",
     desc: "Carly Shay y sus mejores amigos Sam y Freddie producen su propio programa web desde casa y se convierten en fenómenos de internet."
@@ -118,7 +119,7 @@ const catalog = [
     duration: "1h 36m • HD",
     match: "98%",
     genre: "Terror • Culto",
-    img: "https://img.youtube.com/vi/H91BxkiuIAE/hqdefault.jpg",
+    img: "https://m.media-amazon.com/images/M/MV5BMzRmN2E1ZDUtZDc2ZC00ZmI3LTkwOTctNzE2ZDIzMGJiMTYzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://www.youtube-nocookie.com/embed/H91BxkiuIAE?autoplay=1",
     plutoUrl: "https://www.youtube.com/watch?v=H91BxkiuIAE",
     desc: "Un grupo de desconocidos se refugia en una granja aislada de Pensilvania mientras los muertos cobran vida y atacan a los vivos."
@@ -133,7 +134,7 @@ const catalog = [
     duration: "1h 34m • Clásico",
     match: "97%",
     genre: "Terror • Expresionismo",
-    img: "https://img.youtube.com/vi/FC6jFoYm3xs/hqdefault.jpg",
+    img: "https://m.media-amazon.com/images/M/MV5BMTAxYjEyMTctZTg3Ni00MGZmLWIxMmMtOGM2NTFiY2U3MmExXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://www.youtube-nocookie.com/embed/FC6jFoYm3xs?autoplay=1",
     plutoUrl: "https://www.youtube.com/watch?v=FC6jFoYm3xs",
     desc: "El misterioso Conde Orlok convoca a un agente inmobiliario a su castillo en los Cárpatos antes de desatar una plaga en la ciudad."
@@ -148,7 +149,7 @@ const catalog = [
     duration: "14m • Restaurada",
     match: "99%",
     genre: "Ciencia Ficción • Aventura",
-    img: "https://img.youtube.com/vi/xFrGuyw1V8s/hqdefault.jpg",
+    img: "https://m.media-amazon.com/images/M/MV5BMzllM2U3M2YtOTcxMi00NzU3LWE1YzItOTk0MDUwMWU0ZjUzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://www.youtube-nocookie.com/embed/xFrGuyw1V8s?autoplay=1",
     plutoUrl: "https://www.youtube.com/watch?v=xFrGuyw1V8s",
     desc: "La obra maestra pionera de la ciencia ficción donde un grupo de astrónomos viaja a la Luna dentro de una cápsula disparada por un cañón gigante."
@@ -163,7 +164,7 @@ const catalog = [
     duration: "1h 53m • HD",
     match: "98%",
     genre: "Suspenso • Romance",
-    img: "https://img.youtube.com/vi/844k70B84kY/hqdefault.jpg",
+    img: "https://m.media-amazon.com/images/M/MV5BMTA0Y2Y5Y2ItYmM1ZS00NTRmLTk0MTUtNjY5NzM2YzY2YzY2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://www.youtube-nocookie.com/embed/844k70B84kY?autoplay=1",
     plutoUrl: "https://www.youtube.com/watch?v=844k70B84kY",
     desc: "Tras regresar a París y descubrir que su esposo ha sido asesinado, una mujer es perseguida por tres hombres que buscan una fortuna desaparecida."
@@ -178,7 +179,7 @@ const catalog = [
     duration: "1h 46m • Clásico",
     match: "96%",
     genre: "Misterio • Drama",
-    img: "https://img.youtube.com/vi/o2hA_7o2W2g/hqdefault.jpg",
+    img: "https://m.media-amazon.com/images/M/MV5BMTg3NzM0OTQ0Nl5BMl5BanBnXkFtZTgwMzI3NzM3Mw@@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://www.youtube-nocookie.com/embed/o2hA_7o2W2g?autoplay=1",
     plutoUrl: "https://www.youtube.com/watch?v=o2hA_7o2W2g",
     desc: "Un compositor desfigurado que habita en las catacumbas de la Ópera de París se obsesiona con impulsar la carrera de una joven soprano."
@@ -193,7 +194,7 @@ const catalog = [
     duration: "52m • 4K UHD",
     match: "99%",
     genre: "Naturaleza • Documental",
-    img: "https://img.youtube.com/vi/S3P5E65G_nA/hqdefault.jpg",
+    img: "https://m.media-amazon.com/images/M/MV5BNmZlYzIzMTItY2EzYS00YTEyLTg0ZjEtMDMzZjM3ODdhN2UzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     iframeUrl: "https://www.youtube-nocookie.com/embed/S3P5E65G_nA?autoplay=1",
     plutoUrl: "https://www.youtube.com/watch?v=S3P5E65G_nA",
     desc: "Un recorrido visual en ultra alta definición por los paisajes más impresionantes, selvas tropicales y arrecifes del mundo."
