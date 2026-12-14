@@ -548,9 +548,11 @@
     <span id="toastText">Notificación</span>
   </div>
 
-  <!-- Reproductor de audio oculto para las canciones -->
-<div id="ytMusicHiddenPlayer" style="position:fixed; width:1px; height:1px; opacity:0.01; pointer-events:none; bottom:0; left:0; z-index:-1;"></div>
-
+ <!-- Motor de audio de YouTube Music (200x200 para evitar bloqueo de autoplay del navegador) -->
+<div style="position:fixed; bottom:-250px; right:0; width:200px; height:200px; pointer-events:none; z-index:-1;">
+  <div id="ytMusicHiddenPlayer"></div>
+</div>
+ 
 
   <script src="index.js"></script>
 </body>
