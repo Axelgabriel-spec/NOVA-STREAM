@@ -23,25 +23,84 @@ const YOUTUBE_SERIES_CATEGORIES = [
 const catalog = [ ];
 
 const soundtrackAlbums = [
-  { id: "alb-horizonte", mediaTitle: "Horizonte Silencioso", title: "Horizonte Silencioso (Original Series Soundtrack)", artist: "Kaelen Vance", year: 2026, cover: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=600&q=80" },
-  { id: "alb-neon", mediaTitle: "Neón en Tokio", title: "Neón en Tokio (Synthwave Motion Picture Score)", artist: "AKIRA-9 & Sora", year: 2025, cover: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?auto=format&fit=crop&w=600&q=80" },
-  { id: "alb-oceanos", mediaTitle: "Planeta Salvaje: Océanos", title: "Planeta Salvaje: Océanos (Symphonic Suite)", artist: "Orquesta Filarmónica Nórdica", year: 2026, cover: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80" },
-  { id: "alb-orbita", mediaTitle: "La Última Órbita", title: "La Última Órbita (Original Score)", artist: "Elena Rostova", year: 2024, cover: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=600&q=80" },
-  { id: "alb-valen", mediaTitle: "Crónicas de Valen", title: "Crónicas de Valen: Temporada 1-3 OST", artist: "Bramwell & Choir", year: 2025, cover: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" },
-  { id: "alb-codigo", mediaTitle: "Código Cero", title: "Código Cero (Electronic Thriller OST)", artist: "NullPointer", year: 2026, cover: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" }
+  // --- ÁLBUMES DE TUS SERIES ---
+  // --- ÁLBUMES DE ÉXITOS GLOBALES Y LATINOS ---
+  { 
+    id: "alb-top-youtube", 
+    mediaTitle: "Top Global YouTube", 
+    title: "Los Videos Más Vistos de la Historia", 
+    artist: "Luis Fonsi, Ed Sheeran & Wiz Khalifa", 
+    year: 2026, 
+    cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" 
+  },
+  { 
+    id: "alb-corridos-latino", 
+    mediaTitle: "Éxitos México & LATAM", 
+    title: "Génesis, Ferxxocalipsis & BZRP", 
+    artist: "Peso Pluma, Feid & Bizarrap", 
+    year: 2026, 
+    cover: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" 
+  },
+  { 
+    id: "alb-urbano", 
+    mediaTitle: "Éxitos Latinos & Urbanos", 
+    title: "Papi Juancho & La 167 Hits", 
+    artist: "Maluma, Farruko & Karol G", 
+    year: 2026, 
+    cover: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80" 
+  },
+  { 
+    id: "alb-alanwalker", 
+    mediaTitle: "Alan Walker & Marshmello", 
+    title: "Walkerverse & Joytime Essentials", 
+    artist: "Alan Walker & Marshmello", 
+    year: 2025, 
+    cover: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80" 
+  },
+  { 
+    id: "alb-synthpop", 
+    mediaTitle: "Éxitos Nocturnos", 
+    title: "After Hours & Future Nostalgia", 
+    artist: "The Weeknd & Dua Lipa", 
+    year: 2025, 
+    cover: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" 
+  },
+  { 
+    id: "alb-electronic", 
+    mediaTitle: "Electrónica & Rock", 
+    title: "Tron Legacy & Evolve", 
+    artist: "Daft Punk & Imagine Dragons", 
+    year: 2024, 
+    cover: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" 
+  }
 ];
 
 const soundtrackTracks = [
-  { id: 101, albumId: "alb-horizonte", mediaTitle: "Horizonte Silencioso", title: "Señal en el Abismo (Tema Principal)", artist: "Kaelen Vance", durationSec: 194, tempo: 72, scale: [146.83, 174.61, 220.00, 261.63, 293.66], wave: "sine", audioUrl: "", downloadUrl: "" },
-  { id: 102, albumId: "alb-horizonte", mediaTitle: "Horizonte Silencioso", title: "Bajo el Hielo Ártico", artist: "Kaelen Vance", durationSec: 168, tempo: 66, scale: [130.81, 155.56, 196.00, 233.08, 261.63], wave: "triangle", audioUrl: "", downloadUrl: "" },
-  { id: 103, albumId: "alb-neon", mediaTitle: "Neón en Tokio", title: "Lluvia de Neón 2099", artist: "AKIRA-9 & Sora", durationSec: 212, tempo: 118, scale: [110.00, 130.81, 164.81, 196.00, 220.00], wave: "sawtooth", audioUrl: "", downloadUrl: "" },
-  { id: 104, albumId: "alb-neon", mediaTitle: "Neón en Tokio", title: "Persecución en Shibuya", artist: "AKIRA-9", durationSec: 185, tempo: 128, scale: [146.83, 164.81, 174.61, 220.00, 246.94], wave: "sawtooth", audioUrl: "", downloadUrl: "" },
-  { id: 105, albumId: "alb-oceanos", mediaTitle: "Planeta Salvaje: Océanos", title: "Bioluminiscencia", artist: "Orquesta Filarmónica Nórdica", durationSec: 230, tempo: 68, scale: [174.61, 220.00, 261.63, 329.63, 349.23], wave: "sine", audioUrl: "", downloadUrl: "" },
-  { id: 106, albumId: "alb-orbita", mediaTitle: "La Última Órbita", title: "Gravedad Cero", artist: "Elena Rostova", durationSec: 205, tempo: 62, scale: [164.81, 196.00, 246.94, 293.66, 329.63], wave: "sine", audioUrl: "", downloadUrl: "" },
-  { id: 107, albumId: "alb-orbita", mediaTitle: "La Última Órbita", title: "Reentrada Atmosférica", artist: "Elena Rostova", durationSec: 176, tempo: 96, scale: [146.83, 174.61, 220.00, 246.94, 293.66], wave: "triangle", audioUrl: "", downloadUrl: "" },
-  { id: 108, albumId: "alb-valen", mediaTitle: "Crónicas de Valen", title: "El Juramento del Norte", artist: "Bramwell & Choir", durationSec: 242, tempo: 84, scale: [130.81, 146.83, 196.00, 220.00, 261.63], wave: "triangle", audioUrl: "", downloadUrl: "" },
-  { id: 109, albumId: "alb-codigo", mediaTitle: "Código Cero", title: "Algoritmo Fantasma", artist: "NullPointer", durationSec: 162, tempo: 122, scale: [110.00, 146.83, 164.81, 220.00, 261.63], wave: "sawtooth", audioUrl: "", downloadUrl: "" },
-  { id: 110, albumId: "alb-codigo", mediaTitle: "Código Cero", title: "Cortafuegos Roto", artist: "NullPointer", durationSec: 190, tempo: 132, scale: [123.47, 146.83, 185.00, 220.00, 246.94], wave: "square", audioUrl: "", downloadUrl: "" }
+  // --- TOP MÁS ESCUCHADOS EN YOUTUBE (GLOBAL Y LATAM) ---
+  { id: 101, albumId: "alb-top-youtube", mediaTitle: "Top Global YouTube", title: "Despacito", artist: "Luis Fonsi ft. Daddy Yankee", durationSec: 281, youtubeId: "kJQP7kiw5Fk", tempo: 89, scale: [146.83, 185.00, 220.00, 246.94, 293.66], wave: "triangle" },
+  { id: 102, albumId: "alb-top-youtube", mediaTitle: "Top Global YouTube", title: "Shape of You", artist: "Ed Sheeran", durationSec: 263, youtubeId: "JGwWNGJdvx8", tempo: 96, scale: [138.59, 164.81, 207.65, 246.94, 277.18], wave: "sine" },
+  { id: 103, albumId: "alb-corridos-latino", mediaTitle: "Éxitos México & LATAM", title: "Ella Baila Sola", artist: "Eslabón Armado & Peso Pluma", durationSec: 165, youtubeId: "lZiaYpD9ZrI", tempo: 148, scale: [174.61, 207.65, 233.08, 261.63, 311.13], wave: "triangle" },
+  { id: 104, albumId: "alb-corridos-latino", mediaTitle: "Éxitos México & LATAM", title: "Shakira: Bzrp Music Sessions, Vol. 53", artist: "Bizarrap & Shakira", durationSec: 217, youtubeId: "CocEMWdc7Ck", tempo: 122, scale: [146.83, 174.61, 220.00, 261.63, 293.66], wave: "sawtooth" },
+  { id: 118, albumId: "alb-corridos-latino", mediaTitle: "Éxitos México & LATAM", title: "Luna", artist: "Feid & ATL Jacob", durationSec: 196, youtubeId: "x2oUajHp8pg", tempo: 100, scale: [164.81, 196.00, 246.94, 293.66, 329.63], wave: "sine" },
+
+  // --- ÉXITOS LATINOS Y URBANOS (MALUMA, FARRUKO, KAROL G, BAD BUNNY) ---
+  { id: 105, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Hawái", artist: "Maluma", durationSec: 199, youtubeId: "pK060iUFWXg", tempo: 90, scale: [146.83, 174.61, 220.00, 261.63, 293.66], wave: "sine" },
+  { id: 106, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Felices los 4", artist: "Maluma", durationSec: 229, youtubeId: "t_jHrUE5IOk", tempo: 94, scale: [164.81, 196.00, 246.94, 293.66, 329.63], wave: "triangle" },
+  { id: 107, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Pepas", artist: "Farruko", durationSec: 287, youtubeId: "y8trd3gjDj0", tempo: 130, scale: [196.00, 233.08, 261.63, 311.13, 392.00], wave: "sawtooth" },
+  { id: 108, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Provenza", artist: "Karol G", durationSec: 210, youtubeId: "ca48oMV59LU", tempo: 111, scale: [174.61, 220.00, 261.63, 329.63, 349.23], wave: "sine" },
+  { id: 109, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Tití Me Preguntó", artist: "Bad Bunny", durationSec: 243, youtubeId: "Cr8K88UcO0s", tempo: 107, scale: [130.81, 155.56, 196.00, 233.08, 261.63], wave: "triangle" },
+
+  // --- CANCIONES DE ALAN WALKER Y MARSHMELLO ---
+  { id: 110, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Faded", artist: "Alan Walker", durationSec: 212, youtubeId: "60ItHLz5WEA", tempo: 90, scale: [185.00, 220.00, 277.18, 329.63, 369.99], wave: "sine" },
+  { id: 111, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Darkside", artist: "Alan Walker ft. Au/Ra & Tomine Harket", durationSec: 211, youtubeId: "M-P4QBt-FWw", tempo: 85, scale: [146.83, 174.61, 220.00, 261.63, 293.66], wave: "sawtooth" },
+  { id: 112, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Alone", artist: "Marshmello", durationSec: 273, youtubeId: "ALZHF5UqnU4", tempo: 142, scale: [220.00, 261.63, 329.63, 392.00, 440.00], wave: "triangle" },
+  { id: 113, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Happier", artist: "Marshmello ft. Bastille", durationSec: 214, youtubeId: "m7Bc3pLyij0", tempo: 100, scale: [174.61, 220.00, 261.63, 349.23, 392.00], wave: "sine" },
+
+  // --- CANCIONES DE OTROS ARTISTAS ---
+  { id: 114, albumId: "alb-synthpop", mediaTitle: "Éxitos Nocturnos", title: "Blinding Lights", artist: "The Weeknd", durationSec: 200, youtubeId: "4NRXx6U8ABQ", tempo: 171, scale: [174.61, 196.00, 233.08, 261.63, 311.13], wave: "sawtooth" },
+  { id: 115, albumId: "alb-synthpop", mediaTitle: "Éxitos Nocturnos", title: "Levitating", artist: "Dua Lipa", durationSec: 203, youtubeId: "TUVcZfQe-Kw", tempo: 103, scale: [246.94, 293.66, 369.99, 440.00, 493.88], wave: "triangle" },
+  { id: 116, albumId: "alb-electronic", mediaTitle: "Electrónica & Rock", title: "Derezzed (Tron: Legacy)", artist: "Daft Punk", durationSec: 104, youtubeId: "m4cgLL8JaVI", tempo: 120, scale: [130.81, 155.56, 196.00, 233.08, 261.63], wave: "square" },
+  { id: 117, albumId: "alb-electronic", mediaTitle: "Electrónica & Rock", title: "Believer", artist: "Imagine Dragons", durationSec: 204, youtubeId: "7wtfhZwyrcc", tempo: 125, scale: [116.54, 138.59, 174.61, 207.65, 233.08], wave: "sawtooth" }
 ];
 
 const STORAGE_KEYS = {
@@ -101,6 +160,198 @@ let isRepeatEnabled = false;
 let isAudioMuted = false;
 let audioVolume = 0.7;
 let trackElapsedSec = 0;
+
+
+// =========================================================================
+// REPRODUCTOR INTERNO DE AUDIO REAL (YOUTUBE IFRAME API)
+// =========================================================================
+let ytMusicPlayer = null;
+let ytApiReady = false;
+let pendingTrackToPlay = null;
+
+function initYouTubeMusicAPI() {
+  if (window.YT && window.YT.Player) {
+    ytApiReady = true;
+    return;
+  }
+  if (!document.getElementById('yt-iframe-api-script')) {
+    const tag = document.createElement('script');
+    tag.id = 'yt-iframe-api-script';
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+}
+
+window.onYouTubeIframeAPIReady = function() {
+  ytApiReady = true;
+  if (pendingTrackToPlay !== null) {
+    const idx = pendingTrackToPlay;
+    pendingTrackToPlay = null;
+    playTrackByIndex(idx);
+  }
+};
+
+function stopSynthTimers() {
+  if (audioStepTimer) { clearInterval(audioStepTimer); audioStepTimer = null; }
+  if (audioProgressTimer) { clearInterval(audioProgressTimer); audioProgressTimer = null; }
+}
+
+function playTrackByIndex(idx) {
+  if (idx < 0 || idx >= soundtrackTracks.length) return;
+  stopSynthTimers();
+
+  currentTrackIndex = idx;
+  trackElapsedSec = 0;
+  isAudioPlaying = true;
+
+  const track = soundtrackTracks[currentTrackIndex];
+  const album = soundtrackAlbums.find(a => a.id === track.albumId);
+
+  // Actualizar barra visual del reproductor
+  document.getElementById('audioPlayerBar')?.classList.remove('hidden');
+  document.getElementById('playerTrackCover').src = album ? album.cover : '';
+  document.getElementById('playerTrackTitle').textContent = track.title;
+  document.getElementById('playerTrackSubtitle').textContent = `${track.artist} • ${track.mediaTitle}`;
+  document.getElementById('audioTotalTime').textContent = formatSeconds(track.durationSec);
+  document.getElementById('audioCurrentTime').textContent = '0:00';
+  document.getElementById('audioProgressFill').style.width = '0%';
+  updatePlayerPlayButtons();
+  updatePlayerLikeButton();
+
+  // Asegurar que exista el contenedor oculto
+  let holder = document.getElementById('ytMusicHiddenPlayer');
+  if (!holder) {
+    holder = document.createElement('div');
+    holder.id = 'ytMusicHiddenPlayer';
+    holder.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0;z-index:-1;';
+    document.body.appendChild(holder);
+  }
+
+  initYouTubeMusicAPI();
+
+  if (!ytApiReady) {
+    pendingTrackToPlay = idx;
+    return;
+  }
+
+  if (ytMusicPlayer && typeof ytMusicPlayer.loadVideoById === 'function') {
+    ytMusicPlayer.loadVideoById(track.youtubeId);
+    ytMusicPlayer.setVolume(isAudioMuted ? 0 : Math.round(audioVolume * 100));
+  } else {
+    ytMusicPlayer = new YT.Player('ytMusicHiddenPlayer', {
+      height: '1',
+      width: '1',
+      videoId: track.youtubeId,
+      playerVars: {
+        autoplay: 1,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        playsinline: 1,
+        rel: 0
+      },
+      events: {
+        onReady: (e) => {
+          e.target.setVolume(isAudioMuted ? 0 : Math.round(audioVolume * 100));
+          e.target.playVideo();
+        },
+        onStateChange: (e) => {
+          // 0 = Terminó la canción
+          if (e.data === 0) {
+            if (isRepeatEnabled) {
+              ytMusicPlayer.seekTo(0);
+              ytMusicPlayer.playVideo();
+            } else {
+              playNextTrack();
+            }
+          }
+          // 1 = Reproduciendo
+          if (e.data === 1) {
+            isAudioPlaying = true;
+            updatePlayerPlayButtons();
+            const realDuration = Math.floor(ytMusicPlayer.getDuration());
+            if (realDuration > 0) {
+              track.durationSec = realDuration;
+              document.getElementById('audioTotalTime').textContent = formatSeconds(realDuration);
+            }
+          }
+        },
+        onError: () => {
+          showToast('Esta pista no permite reproducción externa, saltando a la siguiente...');
+          setTimeout(() => playNextTrack(), 1500);
+        }
+      }
+    });
+  }
+
+  // Sincronizar barra de progreso con el tiempo real de la canción
+  audioProgressTimer = setInterval(() => {
+    if (!isAudioPlaying || !ytMusicPlayer || typeof ytMusicPlayer.getCurrentTime !== 'function') return;
+    const current = Math.floor(ytMusicPlayer.getCurrentTime() || 0);
+    const total = Math.floor(ytMusicPlayer.getDuration() || track.durationSec || 1);
+    trackElapsedSec = current;
+
+    document.getElementById('audioCurrentTime').textContent = formatSeconds(current);
+    document.getElementById('audioTotalTime').textContent = formatSeconds(total);
+    document.getElementById('audioProgressFill').style.width = `${Math.min(100, (current / total) * 100)}%`;
+  }, 500);
+
+  if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
+}
+
+function pauseAudioPlayback() {
+  isAudioPlaying = false;
+  if (ytMusicPlayer && typeof ytMusicPlayer.pauseVideo === 'function') {
+    ytMusicPlayer.pauseVideo();
+  }
+  updatePlayerPlayButtons();
+  if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
+}
+
+function resumeAudioPlayback() {
+  if (currentTrackIndex === -1) { playTrackByIndex(0); return; }
+  isAudioPlaying = true;
+  if (ytMusicPlayer && typeof ytMusicPlayer.playVideo === 'function') {
+    ytMusicPlayer.playVideo();
+  }
+  updatePlayerPlayButtons();
+  if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
+}
+
+function seekAudio(event) {
+  if (currentTrackIndex === -1 || !ytMusicPlayer || typeof ytMusicPlayer.seekTo !== 'function') return;
+  const bar = document.getElementById('audioProgressContainer');
+  const rect = bar.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  const track = soundtrackTracks[currentTrackIndex];
+  const total = Math.floor(ytMusicPlayer.getDuration() || track.durationSec);
+  const newSec = Math.floor(ratio * total);
+
+  ytMusicPlayer.seekTo(newSec, true);
+  trackElapsedSec = newSec;
+  document.getElementById('audioCurrentTime').textContent = formatSeconds(newSec);
+  document.getElementById('audioProgressFill').style.width = `${ratio * 100}%`;
+}
+
+function setAudioVolume(val) {
+  audioVolume = parseFloat(val);
+  isAudioMuted = audioVolume === 0;
+  if (ytMusicPlayer && typeof ytMusicPlayer.setVolume === 'function') {
+    ytMusicPlayer.setVolume(Math.round(audioVolume * 100));
+  }
+  const btn = document.getElementById('btnMute');
+  if (btn) btn.textContent = isAudioMuted ? '🔇' : '🔊';
+}
+
+function toggleMuteAudio() {
+  isAudioMuted = !isAudioMuted;
+  if (ytMusicPlayer && typeof ytMusicPlayer.setVolume === 'function') {
+    ytMusicPlayer.setVolume(isAudioMuted ? 0 : Math.round(audioVolume * 100));
+  }
+  const btn = document.getElementById('btnMute');
+  if (btn) btn.textContent = isAudioMuted ? '🔇' : '🔊';
+}
+
 
 // =========================================================================
 // BLOQUEO DE SCROLL EN MÓVIL CUANDO HAY UN MODAL ABIERTO
