@@ -161,6 +161,301 @@ let isAudioMuted = false;
 let audioVolume = 0.7;
 let trackElapsedSec = 0;
 
+// =========================================================================
+// REPRODUCTOR DE VIDEO INTERNO Y SIGUIENTE EPISODIO AUTOMÁTICO
+// =========================================================================
+let ytVideoPlayer = null;
+let nextEpisodeTimer = null;
+
+function obtenerSiguienteEpisodio(itemActual) {
+  if (!itemActual) return null;
+  // Busca los títulos de la misma sección (ej. "Series Destacadas" o "Anime y Animación")
+  const mismaSeccion = catalog.filter(c => c.section === itemActual.section && c.youtubeId);
+  if (mismaSeccion.length <= 1) return null;
+
+  const idx = mismaSeccion.findIndex(c => Number(c.id) === Number(itemActual.id));
+  if (idx !== -1 && idx + 1 < mismaSeccion.length) {
+    return mismaSeccion[idx + 1];
+  }
+  return mismaSeccion[0]; // Vuelve al primero si era el último
+}
+
+function cancelarCuentaRegresivaEpisodio() {
+  if (nextEpisodeTimer) {
+    clearInterval(nextEpisodeTimer);
+    nextEpisodeTimer = null;
+  }
+  const overlay = document.getElementById('nextEpisodeOverlay');
+  if (overlay) overlay.remove();
+}
+
+function mostrarBotonSiguienteEpisodio() {
+  if (!currentModalItem || currentModalItem.type !== 'serie') return;
+  const siguiente = obtenerSiguienteEpisodio(currentModalItem);
+  if (!siguiente) return;
+
+  const mediaBox = document.getElementById('modalMediaBox');
+  if (!mediaBox) return;
+
+  cancelarCuentaRegresivaEpisodio();
+
+  let segundos = 8;
+  const overlay = document.createElement('div');
+  overlay.id = 'nextEpisodeOverlay';
+  overlay.className = 'absolute inset-0 z-30 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center';
+  overlay.innerHTML = `
+    <p class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-1">Episodio finalizado</p>
+    <h3 class="text-base sm:text-xl font-extrabold text-white max-w-md mb-1 line-clamp-2">Siguiente: ${siguiente.title}</h3>
+    <p class="text-xs text-gray-300 mb-4">Reproduciendo automáticamente en <span id="nextEpCountdown" class="font-bold text-amber-400">${segundos}</span>s...</p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button type="button" onclick="reproducirSiguienteEpisodioAhora(${siguiente.id})"
+        class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer">
+        ⏭ Siguiente episodio ahora
+      </button>
+      <button type="button" onclick="cancelarCuentaRegresivaEpisodio()"
+        class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+        Cancelar
+      </button>
+    </div>
+  `;
+
+  mediaBox.appendChild(overlay);
+
+  nextEpisodeTimer = setInterval(() => {
+    segundos--;
+    const span = document.getElementById('nextEpCountdown');
+    if (span) span.textContent = segundos;
+
+    if (segundos <= 0) {
+      reproducirSiguienteEpisodioAhora(siguiente.id);
+    }
+  }, 1000);
+}
+
+function reproducirSiguienteEpisodioAhora(nextId) {
+  cancelarCuentaRegresivaEpisodio();
+  openModal(nextId);
+  reproducirDesdeModal();
+}
+
+// =========================================================================
+// CARGA DE SERIES, PELÍCULAS Y DOCUMENTALES DESDE YOUTUBE API
+// =========================================================================
+async function cargarSeriesYPeliculasIndividuales() {
+  if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === 'PEGA_AQUI_TU_API_KEY_DE_YOUTUBE') {
+    return;
+  }
+
+  let nextId = 500;
+  let totalAgregados = 0;
+
+  for (const cat of YOUTUBE_SERIES_CATEGORIES) {
+    try {
+      const endpoint = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&videoDuration=long&maxResults=${cat.maxResults}&q=${encodeURIComponent(cat.query)}&key=${YOUTUBE_API_KEY}`;
+      const response = await fetch(endpoint);
+      const data = await response.json();
+
+      if (!data.items || data.items.length === 0) continue;
+
+      const cardsIndividuales = data.items.map((item, index) => {
+        const videoId = item.id.videoId;
+        const snippet = item.snippet;
+        const tituloLimpio = limpiarTituloSerie(snippet.title);
+        const portada = snippet.thumbnails?.maxres?.url
+          || snippet.thumbnails?.standard?.url
+          || snippet.thumbnails?.high?.url
+          || snippet.thumbnails?.medium?.url;
+
+        return {
+          id: nextId++,
+          youtubeId: videoId,
+          episodeNumber: index + 1,
+          title: tituloLimpio,
+          type: cat.type,
+          section: cat.section,
+          year: new Date(snippet.publishedAt).getFullYear(),
+          duration: cat.type === 'serie' ? `Episodio ${index + 1}` : 'HD Gratis',
+          match: "98%",
+          genre: snippet.channelTitle,
+          img: portada,
+          iframeUrl: construirUrlEmbedYouTube(videoId),
+          plutoUrl: `https://www.youtube.com/watch?v=${videoId}`,
+          desc: snippet.description || `Disfruta de ${tituloLimpio} disponible gratis dentro de la aplicación.`
+        };
+      });
+
+      catalog.push(...cardsIndividuales);
+      totalAgregados += cardsIndividuales.length;
+    } catch (error) {
+      console.error(`Error cargando sección ${cat.section}:`, error);
+    }
+  }
+
+  if (totalAgregados > 0) {
+    renderCatalog(document.getElementById('searchInput')?.value || '');
+    showToast(`Se cargaron ${totalAgregados} series, películas y documentales`);
+  }
+}
+
+// =========================================================================
+// MODAL DE REPRODUCCIÓN INTERNA
+// =========================================================================
+function openModal(itemId) {
+  const item = catalog.find(c => Number(c.id) === Number(itemId));
+  if (!item) return;
+
+  cancelarCuentaRegresivaEpisodio();
+  currentModalItem = item;
+  let modal = document.getElementById('dynamicDetailModal');
+
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'dynamicDetailModal';
+    modal.className = 'fixed inset-0 z-50 w-screen h-dvh flex items-start sm:items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto overflow-x-hidden';
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.body.appendChild(modal);
+  }
+
+  document.getElementById('detailModal')?.classList.add('hidden');
+  setBodyModalLock(true);
+
+  const inList = Array.isArray(myList) && myList.includes(item.id);
+  const siguienteEp = item.type === 'serie' ? obtenerSiguienteEpisodio(item) : null;
+
+  modal.classList.remove('hidden');
+  modal.innerHTML = `
+    <div class="relative w-full max-w-4xl rounded-2xl bg-[#141824] border border-white/15 text-white shadow-2xl overflow-hidden my-auto">
+      <button type="button" onclick="closeModal()" aria-label="Cerrar"
+        class="absolute top-3 right-3 z-40 w-9 h-9 rounded-full bg-black/75 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition cursor-pointer">✕</button>
+
+      <div id="modalMediaBox" class="relative w-full aspect-video bg-black overflow-hidden">
+        <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover opacity-80" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#141824] via-transparent to-black/30"></div>
+        <button type="button" onclick="reproducirDesdeModal()"
+          class="absolute inset-0 m-auto w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-amber-400 hover:bg-amber-300 text-black text-xl sm:text-2xl font-bold flex items-center justify-center shadow-2xl hover:scale-110 transition cursor-pointer">▶</button>
+      </div>
+
+      <div class="p-4 sm:p-6">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold mb-2">
+          <span class="px-2 py-0.5 rounded bg-amber-400 text-black font-extrabold">EN LA APP</span>
+          <span class="text-emerald-400 font-bold">${item.match || '98%'} de coincidencia</span>
+          <span class="px-2 py-0.5 rounded bg-white/10 text-gray-200">${item.duration || 'Disponible'}</span>
+        </div>
+
+        <h2 class="text-xl sm:text-3xl font-extrabold mb-2 sm:mb-3 break-words">${item.title}</h2>
+        <p class="text-xs sm:text-base text-gray-300 leading-relaxed mb-5 line-clamp-3 sm:line-clamp-none">${item.desc || ''}</p>
+
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
+          <button type="button" onclick="reproducirDesdeModal()"
+            class="w-full sm:w-auto justify-center px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-sm flex items-center gap-2 transition cursor-pointer">
+            ▶ Reproducir ahora
+          </button>
+          ${siguienteEp ? `
+            <button type="button" onclick="reproducirSiguienteEpisodioAhora(${siguienteEp.id})"
+              class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+              ⏭ Siguiente episodio
+            </button>
+          ` : ''}
+          <button type="button" onclick="toggleMyListFromModal(${item.id})"
+            class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl ${inList ? 'bg-emerald-600/85 hover:bg-emerald-600' : 'bg-white/10 hover:bg-white/20'} text-white font-semibold text-sm transition cursor-pointer">
+            ${inList ? '✓ En Mi Lista' : '+ Mi Lista'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (userPrefs && userPrefs.autoplay) reproducirDesdeModal();
+}
+
+function closeModal() {
+  cancelarCuentaRegresivaEpisodio();
+  if (ytVideoPlayer && typeof ytVideoPlayer.destroy === 'function') {
+    try { ytVideoPlayer.destroy(); } catch (e) {}
+    ytVideoPlayer = null;
+  }
+  const modal = document.getElementById('dynamicDetailModal');
+  if (modal) { modal.classList.add('hidden'); modal.innerHTML = ''; }
+  document.getElementById('detailModal')?.classList.add('hidden');
+  setBodyModalLock(false);
+  currentModalItem = null;
+}
+
+function reproducirDesdeModal() {
+  if (!currentModalItem) return;
+  if (isAudioPlaying) pauseAudioPlayback();
+  cancelarCuentaRegresivaEpisodio();
+
+  const mediaBox = document.getElementById('modalMediaBox');
+  if (!mediaBox) return;
+
+  if (!watchedIds.includes(currentModalItem.id)) {
+    watchedIds.push(currentModalItem.id);
+    persistActiveAccountData();
+  }
+
+  const isYouTube = currentModalItem.youtubeId || (currentModalItem.iframeUrl && currentModalItem.iframeUrl.includes('youtube'));
+
+  if (isYouTube) {
+    let videoId = currentModalItem.youtubeId;
+    if (!videoId && currentModalItem.iframeUrl) {
+      const m = currentModalItem.iframeUrl.match(/(?:embed\/|v=|youtu\.be\/)([^"&?\/\s]{11})/);
+      if (m && m[1]) videoId = m[1];
+    }
+
+    mediaBox.innerHTML = `<div id="ytInternalVideoFrame" class="w-full h-full"></div>`;
+    initYouTubeMusicAPI(); // Asegura que la librería IFrame API de YouTube esté cargada
+
+    const crearReproductorVideo = () => {
+      if (ytVideoPlayer && typeof ytVideoPlayer.destroy === 'function') {
+        try { ytVideoPlayer.destroy(); } catch (e) {}
+      }
+      ytVideoPlayer = new YT.Player('ytInternalVideoFrame', {
+        width: '100%',
+        height: '100%',
+        videoId: videoId,
+        playerVars: {
+          autoplay: 1,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        events: {
+          onReady: (e) => e.target.playVideo(),
+          onStateChange: (e) => {
+            // Estado 0 = El video/capítulo terminó
+            if (e.data === 0 && currentModalItem && currentModalItem.type === 'serie') {
+              mostrarBotonSiguienteEpisodio();
+            }
+          }
+        }
+      });
+    };
+
+    if (window.YT && window.YT.Player) {
+      crearReproductorVideo();
+    } else {
+      const prevReady = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prevReady === 'function') prevReady();
+        crearReproductorVideo();
+      };
+    }
+  } else {
+    const iframeSrc = currentModalItem.iframeUrl || currentModalItem.plutoUrl || STREAM_URLS.live;
+    mediaBox.innerHTML = `
+      <iframe
+        class="w-full h-full border-0"
+        src="${iframeSrc}"
+        title="${currentModalItem.title}"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    `;
+  }
+}
+
 
 // =========================================================================
 // REPRODUCTOR INTERNO DE AUDIO REAL (YOUTUBE IFRAME API)
