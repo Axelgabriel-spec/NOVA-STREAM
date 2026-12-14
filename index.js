@@ -18,100 +18,9 @@ const YOUTUBE_SERIES_CATEGORIES = [
 ];
 
 // =========================================================================
-// CATÁLOGO BASE CON SERIES Y PELÍCULAS REALES DE YOUTUBE
+// CATÁLOGO BASE DE SERIES, PELÍCULAS Y DOCUMENTALES
 // =========================================================================
-const catalog = [
-  {
-    id: 1,
-    youtubeId: "5oH9Nr3bKfw",
-    title: "Tom y Jerry - Episodios Clásicos",
-    type: "serie",
-    section: "Series Destacadas",
-    year: 2024,
-    duration: "Serie • T1",
-    match: "99%",
-    genre: "Animación • Comedia",
-    img: "https://i.ytimg.com/vi/5oH9Nr3bKfw/hqdefault.jpg",
-    iframeUrl: "https://www.youtube-nocookie.com/embed/5oH9Nr3bKfw?autoplay=1&rel=0",
-    plutoUrl: "https://www.youtube.com/watch?v=5oH9Nr3bKfw",
-    desc: "Disfruta las persecuciones clásicas y episodios completos de Tom y Jerry."
-  },
-  {
-    id: 2,
-    youtubeId: "M5QY2_8704o",
-    title: "Mr. Bean - Serie Animada",
-    type: "serie",
-    section: "Series Destacadas",
-    year: 2024,
-    duration: "Serie • T1",
-    match: "98%",
-    genre: "Comedia • Familiar",
-    img: "https://i.ytimg.com/vi/M5QY2_8704o/hqdefault.jpg",
-    iframeUrl: "https://www.youtube-nocookie.com/embed/M5QY2_8704o?autoplay=1&rel=0",
-    plutoUrl: "https://www.youtube.com/watch?v=M5QY2_8704o",
-    desc: "Las aventuras animadas de Mr. Bean y su inseparable osito Teddy."
-  },
-  {
-    id: 3,
-    youtubeId: "aqz-KE-bpKQ",
-    title: "Big Buck Bunny (Película Completa HD)",
-    type: "pelicula",
-    section: "Películas Completas",
-    year: 2023,
-    duration: "Película HD",
-    match: "97%",
-    genre: "Animación • Aventura",
-    img: "https://i.ytimg.com/vi/aqz-KE-bpKQ/maxresdefault.jpg",
-    iframeUrl: "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1&rel=0",
-    plutoUrl: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-    desc: "Un conejo gigante y amable defiende el bosque de tres roedores traviesos."
-  },
-  {
-    id: 4,
-    youtubeId: "eRsGyueVLvQ",
-    title: "Sintel (Película Completa Fantasía)",
-    type: "pelicula",
-    section: "Películas Completas",
-    year: 2023,
-    duration: "Película HD",
-    match: "98%",
-    genre: "Fantasía • Acción",
-    img: "https://i.ytimg.com/vi/eRsGyueVLvQ/maxresdefault.jpg",
-    iframeUrl: "https://www.youtube-nocookie.com/embed/eRsGyueVLvQ?autoplay=1&rel=0",
-    plutoUrl: "https://www.youtube.com/watch?v=eRsGyueVLvQ",
-    desc: "Una joven guerrera emprende un peligroso viaje para rescatar a su dragón Scales."
-  },
-  {
-    id: 5,
-    youtubeId: "R6MlUcmOul8",
-    title: "Tears of Steel (Ciencia Ficción HD)",
-    type: "pelicula",
-    section: "Películas Completas",
-    year: 2023,
-    duration: "Película HD",
-    match: "96%",
-    genre: "Ciencia Ficción",
-    img: "https://i.ytimg.com/vi/R6MlUcmOul8/maxresdefault.jpg",
-    iframeUrl: "https://www.youtube-nocookie.com/embed/R6MlUcmOul8?autoplay=1&rel=0",
-    plutoUrl: "https://www.youtube.com/watch?v=R6MlUcmOul8",
-    desc: "Un grupo de científicos y guerreros intenta salvar la Tierra de robots avanzados."
-  },
-  {
-    id: 6,
-    youtubeId: "4N82tlDb33s",
-    title: "Nuestro Planeta: Alta Mar (Documental Completo)",
-    type: "documental",
-    section: "Documentales",
-    year: 2024,
-    duration: "48 min • 4K",
-    match: "99%",
-    genre: "Naturaleza • Documental",
-    img: "https://i.ytimg.com/vi/4N82tlDb33s/maxresdefault.jpg",
-    iframeUrl: "https://www.youtube-nocookie.com/embed/4N82tlDb33s?autoplay=1&rel=0",
-    plutoUrl: "https://www.youtube.com/watch?v=4N82tlDb33s",
-    desc: "Explora las profundidades de los océanos y las criaturas más asombrosas de la Tierra."
-  }
-];
+const catalog = [];
 
 const soundtrackAlbums = [
   { 
@@ -165,31 +74,24 @@ const soundtrackAlbums = [
 ];
 
 const soundtrackTracks = [
-  // --- TOP MÁS ESCUCHADOS EN YOUTUBE (GLOBAL Y LATAM) ---
-  { id: 101, albumId: "alb-top-youtube", mediaTitle: "Top Global YouTube", title: "Despacito", artist: "Luis Fonsi ft. Daddy Yankee", durationSec: 228, youtubeId: "whwe0KD_rGw", tempo: 89, scale: [146.83, 185.00, 220.00, 246.94, 293.66], wave: "triangle" },
-  { id: 102, albumId: "alb-top-youtube", mediaTitle: "Top Global YouTube", title: "Shape of You", artist: "Ed Sheeran", durationSec: 233, youtubeId: "_dK2tDK9grQ", tempo: 96, scale: [138.59, 164.81, 207.65, 246.94, 277.18], wave: "sine" },
-  { id: 103, albumId: "alb-corridos-latino", mediaTitle: "Éxitos México & LATAM", title: "Ella Baila Sola", artist: "Eslabón Armado & Peso Pluma", durationSec: 165, youtubeId: "lZiaYpD9ZrI", tempo: 148, scale: [174.61, 207.65, 233.08, 261.63, 311.13], wave: "triangle" },
-  { id: 104, albumId: "alb-corridos-latino", mediaTitle: "Éxitos México & LATAM", title: "Shakira: Bzrp Music Sessions, Vol. 53", artist: "Bizarrap & Shakira", durationSec: 217, youtubeId: "CocEMWdc7Ck", tempo: 122, scale: [146.83, 174.61, 220.00, 261.63, 293.66], wave: "sawtooth" },
-  { id: 118, albumId: "alb-corridos-latino", mediaTitle: "Éxitos México & LATAM", title: "Luna", artist: "Feid & ATL Jacob", durationSec: 196, youtubeId: "x2oUajHp8pg", tempo: 100, scale: [164.81, 196.00, 246.94, 293.66, 329.63], wave: "sine" },
-
-  // --- ÉXITOS LATINOS Y URBANOS ---
-  { id: 105, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Hawái", artist: "Maluma", durationSec: 199, youtubeId: "pK060iUFWXg", tempo: 90, scale: [146.83, 174.61, 220.00, 261.63, 293.66], wave: "sine" },
-  { id: 106, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Felices los 4", artist: "Maluma", durationSec: 229, youtubeId: "t_jHrUE5IOk", tempo: 94, scale: [164.81, 196.00, 246.94, 293.66, 329.63], wave: "triangle" },
-  { id: 107, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Pepas", artist: "Farruko", durationSec: 287, youtubeId: "y8trd3gjDj0", tempo: 130, scale: [196.00, 233.08, 261.63, 311.13, 392.00], wave: "sawtooth" },
-  { id: 108, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Provenza", artist: "Karol G", durationSec: 210, youtubeId: "ca48oMV59LU", tempo: 111, scale: [174.61, 220.00, 261.63, 329.63, 349.23], wave: "sine" },
-  { id: 109, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Tití Me Preguntó", artist: "Bad Bunny", durationSec: 243, youtubeId: "Cr8K88UcO0s", tempo: 107, scale: [130.81, 155.56, 196.00, 233.08, 261.63], wave: "triangle" },
-
-  // --- ALAN WALKER Y MARSHMELLO ---
-  { id: 110, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Faded", artist: "Alan Walker", durationSec: 212, youtubeId: "60ItHLz5WEA", tempo: 90, scale: [185.00, 220.00, 277.18, 329.63, 369.99], wave: "sine" },
-  { id: 111, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Darkside", artist: "Alan Walker ft. Au/Ra & Tomine Harket", durationSec: 211, youtubeId: "M-P4QBt-FWw", tempo: 85, scale: [146.83, 174.61, 220.00, 261.63, 293.66], wave: "sawtooth" },
-  { id: 112, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Alone", artist: "Marshmello", durationSec: 273, youtubeId: "ALZHF5UqnU4", tempo: 142, scale: [220.00, 261.63, 329.63, 392.00, 440.00], wave: "triangle" },
-  { id: 113, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Happier", artist: "Marshmello ft. Bastille", durationSec: 214, youtubeId: "m7Bc3pLyij0", tempo: 100, scale: [174.61, 220.00, 261.63, 349.23, 392.00], wave: "sine" },
-
-  // --- OTROS ÉXITOS ---
-  { id: 114, albumId: "alb-synthpop", mediaTitle: "Éxitos Nocturnos", title: "Blinding Lights", artist: "The Weeknd", durationSec: 200, youtubeId: "fHI8X4OXluQ", tempo: 171, scale: [174.61, 196.00, 233.08, 261.63, 311.13], wave: "sawtooth" },
-  { id: 115, albumId: "alb-synthpop", mediaTitle: "Éxitos Nocturnos", title: "Levitating", artist: "Dua Lipa", durationSec: 203, youtubeId: "TUVcZfQe-Kw", tempo: 103, scale: [246.94, 293.66, 369.99, 440.00, 493.88], wave: "triangle" },
-  { id: 116, albumId: "alb-electronic", mediaTitle: "Electrónica & Rock", title: "Derezzed (Tron: Legacy)", artist: "Daft Punk", durationSec: 104, youtubeId: "m4cgLL8JaVI", tempo: 120, scale: [130.81, 155.56, 196.00, 233.08, 261.63], wave: "square" },
-  { id: 117, albumId: "alb-electronic", mediaTitle: "Electrónica & Rock", title: "Believer", artist: "Imagine Dragons", durationSec: 204, youtubeId: "W0DM5lcj6mw", tempo: 125, scale: [116.54, 138.59, 174.61, 207.65, 233.08], wave: "sawtooth" }
+  { id: 101, albumId: "alb-top-youtube", mediaTitle: "Top Global YouTube", title: "Despacito", artist: "Luis Fonsi ft. Daddy Yankee", durationSec: 228, youtubeId: "whwe0KD_rGw" },
+  { id: 102, albumId: "alb-top-youtube", mediaTitle: "Top Global YouTube", title: "Shape of You", artist: "Ed Sheeran", durationSec: 233, youtubeId: "_dK2tDK9grQ" },
+  { id: 103, albumId: "alb-corridos-latino", mediaTitle: "Éxitos México & LATAM", title: "Ella Baila Sola", artist: "Eslabón Armado & Peso Pluma", durationSec: 165, youtubeId: "lZiaYpD9ZrI" },
+  { id: 104, albumId: "alb-corridos-latino", mediaTitle: "Éxitos México & LATAM", title: "Shakira: Bzrp Music Sessions, Vol. 53", artist: "Bizarrap & Shakira", durationSec: 217, youtubeId: "CocEMWdc7Ck" },
+  { id: 118, albumId: "alb-corridos-latino", mediaTitle: "Éxitos México & LATAM", title: "Luna", artist: "Feid & ATL Jacob", durationSec: 196, youtubeId: "x2oUajHp8pg" },
+  { id: 105, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Hawái", artist: "Maluma", durationSec: 199, youtubeId: "pK060iUFWXg" },
+  { id: 106, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Felices los 4", artist: "Maluma", durationSec: 229, youtubeId: "t_jHrUE5IOk" },
+  { id: 107, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Pepas", artist: "Farruko", durationSec: 287, youtubeId: "y8trd3gjDj0" },
+  { id: 108, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Provenza", artist: "Karol G", durationSec: 210, youtubeId: "ca48oMV59LU" },
+  { id: 109, albumId: "alb-urbano", mediaTitle: "Éxitos Latinos & Urbanos", title: "Tití Me Preguntó", artist: "Bad Bunny", durationSec: 243, youtubeId: "Cr8K88UcO0s" },
+  { id: 110, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Faded", artist: "Alan Walker", durationSec: 212, youtubeId: "60ItHLz5WEA" },
+  { id: 111, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Darkside", artist: "Alan Walker ft. Au/Ra & Tomine Harket", durationSec: 211, youtubeId: "M-P4QBt-FWw" },
+  { id: 112, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Alone", artist: "Marshmello", durationSec: 273, youtubeId: "ALZHF5UqnU4" },
+  { id: 113, albumId: "alb-alanwalker", mediaTitle: "Alan Walker & Marshmello", title: "Happier", artist: "Marshmello ft. Bastille", durationSec: 214, youtubeId: "m7Bc3pLyij0" },
+  { id: 114, albumId: "alb-synthpop", mediaTitle: "Éxitos Nocturnos", title: "Blinding Lights", artist: "The Weeknd", durationSec: 200, youtubeId: "fHI8X4OXluQ" },
+  { id: 115, albumId: "alb-synthpop", mediaTitle: "Éxitos Nocturnos", title: "Levitating", artist: "Dua Lipa", durationSec: 203, youtubeId: "TUVcZfQe-Kw" },
+  { id: 116, albumId: "alb-electronic", mediaTitle: "Electrónica & Rock", title: "Derezzed (Tron: Legacy)", artist: "Daft Punk", durationSec: 104, youtubeId: "m4cgLL8JaVI" },
+  { id: 117, albumId: "alb-electronic", mediaTitle: "Electrónica & Rock", title: "Believer", artist: "Imagine Dragons", durationSec: 204, youtubeId: "W0DM5lcj6mw" }
 ];
 
 const STORAGE_KEYS = {
@@ -240,7 +142,6 @@ let currentMusicFilter = 'all';
 let currentModalItem = null;
 
 let audioCtx = null;
-let audioMasterGain = null;
 let audioStepTimer = null;
 let audioProgressTimer = null;
 let currentTrackIndex = -1;
@@ -298,7 +199,8 @@ function crearInstanciaPlayerMusica() {
       disablekb: 1,
       fs: 0,
       playsinline: 1,
-      rel: 0
+      rel: 0,
+      origin: window.location.origin
     },
     events: {
       onReady: () => {
@@ -405,6 +307,210 @@ function playTrackByIndex(idx) {
   if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
 }
 
+function playAllMusicFiltered() {
+  actualizarColaDeReproduccion();
+  if (currentQueueIndices.length === 0) {
+    showToast('No hay canciones disponibles en esta lista');
+    return;
+  }
+  playTrackByIndex(currentQueueIndices[0]);
+}
+
+function playNextTrack() {
+  actualizarColaDeReproduccion();
+  if (currentQueueIndices.length === 0) return;
+
+  if (isShuffleEnabled) {
+    const randPos = Math.floor(Math.random() * currentQueueIndices.length);
+    playTrackByIndex(currentQueueIndices[randPos]);
+    return;
+  }
+
+  const posEnCola = currentQueueIndices.indexOf(currentTrackIndex);
+  const siguientePos = (posEnCola !== -1 && posEnCola + 1 < currentQueueIndices.length) ? posEnCola + 1 : 0;
+  playTrackByIndex(currentQueueIndices[siguientePos]);
+}
+
+function playPrevTrack() {
+  actualizarColaDeReproduccion();
+  if (currentQueueIndices.length === 0) return;
+
+  if (trackElapsedSec > 4 && ytMusicPlayer && typeof ytMusicPlayer.seekTo === 'function') {
+    ytMusicPlayer.seekTo(0, true);
+    trackElapsedSec = 0;
+    return;
+  }
+
+  const posEnCola = currentQueueIndices.indexOf(currentTrackIndex);
+  const anteriorPos = (posEnCola > 0) ? posEnCola - 1 : currentQueueIndices.length - 1;
+  playTrackByIndex(currentQueueIndices[anteriorPos]);
+}
+
+function pauseAudioPlayback() {
+  isAudioPlaying = false;
+  if (ytMusicPlayer && typeof ytMusicPlayer.pauseVideo === 'function') {
+    ytMusicPlayer.pauseVideo();
+  }
+  updatePlayerPlayButtons();
+  if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
+}
+
+function resumeAudioPlayback() {
+  if (currentTrackIndex === -1) { playAllMusicFiltered(); return; }
+  isAudioPlaying = true;
+  if (ytMusicPlayer && typeof ytMusicPlayer.playVideo === 'function') {
+    ytMusicPlayer.unMute();
+    ytMusicPlayer.playVideo();
+  }
+  updatePlayerPlayButtons();
+  if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
+}
+
+function toggleAudioPlayPause() { isAudioPlaying ? pauseAudioPlayback() : resumeAudioPlayback(); }
+function updatePlayerPlayButtons() {
+  const desktopIcon = document.getElementById('desktopPlayIcon');
+  if (desktopIcon) desktopIcon.textContent = isAudioPlaying ? '⏸' : '▶';
+}
+function playShuffleMusic() {
+  isShuffleEnabled = true;
+  document.getElementById('btnShuffle')?.classList.add('text-emerald-400');
+  playTrackByIndex(Math.floor(Math.random() * soundtrackTracks.length));
+  showToast('Reproducción aleatoria activada');
+}
+function toggleShuffle() {
+  isShuffleEnabled = !isShuffleEnabled;
+  document.getElementById('btnShuffle')?.classList.toggle('text-emerald-400', isShuffleEnabled);
+  showToast(isShuffleEnabled ? 'Aleatorio activado' : 'Aleatorio desactivado');
+}
+function toggleRepeat() {
+  isRepeatEnabled = !isRepeatEnabled;
+  document.getElementById('btnRepeat')?.classList.toggle('text-emerald-400', isRepeatEnabled);
+  showToast(isRepeatEnabled ? 'Repetir pista activado' : 'Repetir pista desactivado');
+}
+function seekAudio(event) {
+  if (currentTrackIndex === -1 || !ytMusicPlayer || typeof ytMusicPlayer.seekTo !== 'function') return;
+  const bar = document.getElementById('audioProgressContainer');
+  const rect = bar.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  const track = soundtrackTracks[currentTrackIndex];
+  const total = Math.floor(ytMusicPlayer.getDuration() || track.durationSec);
+  const newSec = Math.floor(ratio * total);
+
+  ytMusicPlayer.seekTo(newSec, true);
+  trackElapsedSec = newSec;
+  document.getElementById('audioCurrentTime').textContent = formatSeconds(newSec);
+  document.getElementById('audioProgressFill').style.width = `${ratio * 100}%`;
+}
+function setAudioVolume(val) {
+  audioVolume = parseFloat(val);
+  isAudioMuted = audioVolume === 0;
+  if (ytMusicPlayer && typeof ytMusicPlayer.setVolume === 'function') {
+    ytMusicPlayer.setVolume(Math.round(audioVolume * 100));
+  }
+  const btn = document.getElementById('btnMute');
+  if (btn) btn.textContent = isAudioMuted ? '🔇' : '🔊';
+}
+function toggleMuteAudio() {
+  isAudioMuted = !isAudioMuted;
+  if (ytMusicPlayer && typeof ytMusicPlayer.setVolume === 'function') {
+    ytMusicPlayer.setVolume(isAudioMuted ? 0 : Math.round(audioVolume * 100));
+  }
+  const btn = document.getElementById('btnMute');
+  if (btn) btn.textContent = isAudioMuted ? '🔇' : '🔊';
+}
+function toggleTrackLikeById(trackId) {
+  const idx = likedTrackIds.indexOf(trackId);
+  if (idx === -1) { likedTrackIds.push(trackId); showToast('Añadida a Tus Me Gusta'); }
+  else { likedTrackIds.splice(idx, 1); showToast('Eliminada de Tus Me Gusta'); }
+  syncLikedMusicCounter();
+  updatePlayerLikeButton();
+  if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
+}
+function toggleCurrentTrackLike() { if (currentTrackIndex !== -1) toggleTrackLikeById(soundtrackTracks[currentTrackIndex].id); }
+function updatePlayerLikeButton() {
+  const btn = document.getElementById('playerLikeBtn');
+  if (!btn || currentTrackIndex === -1) return;
+  const isLiked = likedTrackIds.includes(soundtrackTracks[currentTrackIndex].id);
+  btn.classList.toggle('text-emerald-400', isLiked);
+  btn.classList.toggle('text-gray-400', !isLiked);
+}
+
+// =========================================================================
+// REPRODUCTOR DE VIDEO INTERNO Y SIGUIENTE EPISODIO AUTOMÁTICO
+// =========================================================================
+let ytVideoPlayer = null;
+let nextEpisodeTimer = null;
+
+function obtenerSiguienteEpisodio(itemActual) {
+  if (!itemActual) return null;
+  const mismaSeccion = catalog.filter(c => c.section === itemActual.section && c.youtubeId);
+  if (mismaSeccion.length <= 1) return null;
+
+  const idx = mismaSeccion.findIndex(c => Number(c.id) === Number(itemActual.id));
+  if (idx !== -1 && idx + 1 < mismaSeccion.length) {
+    return mismaSeccion[idx + 1];
+  }
+  return mismaSeccion[0];
+}
+
+function cancelarCuentaRegresivaEpisodio() {
+  if (nextEpisodeTimer) {
+    clearInterval(nextEpisodeTimer);
+    nextEpisodeTimer = null;
+  }
+  const overlay = document.getElementById('nextEpisodeOverlay');
+  if (overlay) overlay.remove();
+}
+
+function mostrarBotonSiguienteEpisodio() {
+  if (!currentModalItem || currentModalItem.type !== 'serie') return;
+  const siguiente = obtenerSiguienteEpisodio(currentModalItem);
+  if (!siguiente) return;
+
+  const mediaBox = document.getElementById('modalMediaBox');
+  if (!mediaBox) return;
+
+  cancelarCuentaRegresivaEpisodio();
+
+  let segundos = 8;
+  const overlay = document.createElement('div');
+  overlay.id = 'nextEpisodeOverlay';
+  overlay.className = 'absolute inset-0 z-30 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center';
+  overlay.innerHTML = `
+    <p class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-1">Episodio finalizado</p>
+    <h3 class="text-base sm:text-xl font-extrabold text-white max-w-md mb-1 line-clamp-2">Siguiente: ${siguiente.title}</h3>
+    <p class="text-xs text-gray-300 mb-4">Reproduciendo automáticamente en <span id="nextEpCountdown" class="font-bold text-amber-400">${segundos}</span>s...</p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button type="button" onclick="reproducirSiguienteEpisodioAhora(${siguiente.id})"
+        class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer">
+        ⏭ Siguiente episodio ahora
+      </button>
+      <button type="button" onclick="cancelarCuentaRegresivaEpisodio()"
+        class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+        Cancelar
+      </button>
+    </div>
+  `;
+
+  mediaBox.appendChild(overlay);
+
+  nextEpisodeTimer = setInterval(() => {
+    segundos--;
+    const span = document.getElementById('nextEpCountdown');
+    if (span) span.textContent = segundos;
+
+    if (segundos <= 0) {
+      reproducirSiguienteEpisodioAhora(siguiente.id);
+    }
+  }, 1000);
+}
+
+function reproducirSiguienteEpisodioAhora(nextId) {
+  cancelarCuentaRegresivaEpisodio();
+  openModal(nextId);
+  reproducirDesdeModal();
+}
+
 // =========================================================================
 // BLOQUEO DE SCROLL EN MÓVIL CUANDO HAY UN MODAL ABIERTO
 // =========================================================================
@@ -414,7 +520,7 @@ function setBodyModalLock(isLocked) {
 }
 
 // =========================================================================
-// 1. INTEGRACIÓN YOUTUBE DATA API V3 (SERIES, PELÍCULAS Y DOCUMENTALES)
+// 1. INTEGRACIÓN YOUTUBE DATA API V3 (SERIES Y PELÍCULAS INDIVIDUALES)
 // =========================================================================
 function limpiarTituloSerie(rawTitle) {
   const txt = document.createElement('textarea');
@@ -490,10 +596,6 @@ async function cargarSeriesYPeliculasIndividuales() {
   }
 
   if (totalAgregados > 0) {
-    const heroPlayBtn = document.getElementById('heroPlayBtn');
-    if (heroPlayBtn && catalog.length > 0) {
-      heroPlayBtn.onclick = () => openModal(catalog[0].id);
-    }
     renderCatalog(document.getElementById('searchInput')?.value || '');
     showToast(`Se cargaron ${totalAgregados} series, películas y documentales`);
   }
@@ -518,7 +620,7 @@ function abrirEnPlutoTV(titulo = '', seccion = 'search', urlDirecta = '') {
 }
 
 // =========================================================================
-// 2. MENÚ VERTICAL ADAPTATIVO (MÓVIL, PC / LAPTOP Y SMART TV)
+// 2. MENÚ VERTICAL ADAPTATIVO Y SISTEMA MULTICUENTA (INICIO AUTOMÁTICO)
 // =========================================================================
 function toggleMobileDrawer() {
   const sidebar = document.getElementById('verticalSidebar');
@@ -575,9 +677,6 @@ window.addEventListener('resize', () => {
   if (window.innerWidth >= 768) closeMobileDrawer();
 });
 
-// =========================================================================
-// 3. SISTEMA MULTICUENTA (INICIO DIRECTO CON CUENTA GUARDADA)
-// =========================================================================
 function getInitials(name) {
   if (!name) return 'US';
   const parts = name.trim().split(/\s+/);
@@ -654,7 +753,7 @@ function initAuth() {
   loadAccountsFromStorage();
   const savedActiveId = localStorage.getItem(STORAGE_KEYS.ACTIVE_ID);
 
-  // 1. Si hay una cuenta activa guardada, entrar directamente sin pedir registro
+  // 1. Si hay sesión activa guardada, entrar directo
   if (savedActiveId && accountsList.length > 0) {
     const activeAccount = accountsList.find(acc => acc.id === savedActiveId);
     if (activeAccount) {
@@ -664,15 +763,14 @@ function initAuth() {
     }
   }
 
-  // 2. Si existen cuentas guardadas (aunque se haya cerrado sesión), mostrar el selector de perfiles
+  // 2. Si ya existe al menos una cuenta creada, entrar con ella automáticamente
   if (accountsList.length > 0) {
-    document.getElementById('appShell')?.classList.add('hidden');
-    document.getElementById('authScreen')?.classList.remove('hidden');
-    showAccountSelectorView(false);
+    hydrateStateFromAccount(accountsList[0]);
+    enterApp();
     return;
   }
 
-  // 3. Solo si nunca se ha creado ninguna cuenta, mostrar el registro por única vez
+  // 3. Solo si nunca se ha registrado nadie en este navegador, mostrar el formulario
   document.getElementById('appShell')?.classList.add('hidden');
   document.getElementById('authScreen')?.classList.remove('hidden');
   showRegisterView(false);
@@ -936,6 +1034,7 @@ function handleRegister(e) {
     return false;
   }
 
+  // Si la cuenta ya existe, iniciar sesión directamente sin duplicar
   const existingAccount = accountsList.find(acc => acc.email === email);
   if (existingAccount) {
     hydrateStateFromAccount(existingAccount);
@@ -1013,7 +1112,7 @@ function syncUserUI() {
 }
 
 // =========================================================================
-// 4. PERFIL DE USUARIO Y PERSONALIZACIÓN DE LA APLICACIÓN
+// 3. PERFIL DE USUARIO Y PERSONALIZACIÓN
 // =========================================================================
 function openProfileModal() {
   if (!currentUser) return;
@@ -1170,13 +1269,13 @@ function resetCustomization() {
 }
 
 // =========================================================================
-// 5. DESCARGAS REALES DE VIDEOS (.MP4) Y CANCIONES (.WAV / .MP3)
+// 4. DESCARGAS DE AUDIO (.WAV / .MP3)
 // =========================================================================
 function downloadCurrentVideo() {
   if (!currentModalItem) return;
   const targetUrl = currentModalItem.plutoUrl || currentModalItem.iframeUrl || STREAM_URLS.live;
   window.open(targetUrl, '_blank', 'noopener,noreferrer');
-  showToast(`Abriendo en YouTube: ${currentModalItem.title}`);
+  showToast(`Abriendo reproducción: ${currentModalItem.title}`);
 }
 
 function downloadCurrentTrack() {
@@ -1298,7 +1397,7 @@ function audioBufferToWavBlob(buffer) {
 }
 
 // =========================================================================
-// 6. SECCIÓN DE MÚSICA (CONTROLES DE REPRODUCCIÓN)
+// 5. SECCIÓN DE MÚSICA (OST)
 // =========================================================================
 function switchMainView(view) {
   currentView = view;
@@ -1311,7 +1410,7 @@ function switchMainView(view) {
     videoView?.classList.add('hidden');
     heroSection?.classList.add('hidden');
     musicView?.classList.remove('hidden');
-    if (searchInput) searchInput.placeholder = 'Buscar canciones, artistas...';
+    if (searchInput) searchInput.placeholder = 'Buscar canciones, OST...';
     renderMusicSection(searchInput?.value || '');
   } else {
     musicView?.classList.add('hidden');
@@ -1374,14 +1473,14 @@ function setMusicFilter(filterVal) {
   if (album) {
     document.getElementById('musicBannerCover').src = album.cover;
     document.getElementById('musicBannerTitle').textContent = album.title;
-    document.getElementById('musicBannerDesc').textContent = `Playlist "${album.mediaTitle}" • ${album.artist} (${album.year}).`;
+    document.getElementById('musicBannerDesc').textContent = `Banda sonora oficial de "${album.mediaTitle}" • Compuesta por ${album.artist} (${album.year}).`;
     document.getElementById('activeAlbumChipText').textContent = album.mediaTitle;
     chip?.classList.remove('hidden');
   } else {
     const coverEl = document.getElementById('musicBannerCover');
     if (coverEl) coverEl.src = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80";
     const titleEl = document.getElementById('musicBannerTitle');
-    if (titleEl) titleEl.textContent = filterVal === 'liked' ? 'Tus Canciones Favoritas' : 'NovaStream Music';
+    if (titleEl) titleEl.textContent = filterVal === 'liked' ? 'Tus Canciones Favoritas' : 'NovaStream Soundtracks';
     chip?.classList.add('hidden');
   }
   renderMusicSection(document.getElementById('searchInput')?.value || '');
@@ -1467,228 +1566,9 @@ function renderMusicSection(searchQuery = '') {
   }).join('');
 }
 
-function pauseAudioPlayback() {
-  isAudioPlaying = false;
-  if (ytMusicPlayer && typeof ytMusicPlayer.pauseVideo === 'function') {
-    ytMusicPlayer.pauseVideo();
-  }
-  updatePlayerPlayButtons();
-  if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
-}
-
-function resumeAudioPlayback() {
-  if (currentTrackIndex === -1) { playAllMusicFiltered(); return; }
-  isAudioPlaying = true;
-  if (ytMusicPlayer && typeof ytMusicPlayer.playVideo === 'function') {
-    ytMusicPlayer.unMute();
-    ytMusicPlayer.playVideo();
-  }
-  updatePlayerPlayButtons();
-  if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
-}
-
-function toggleAudioPlayPause() {
-  isAudioPlaying ? pauseAudioPlayback() : resumeAudioPlayback();
-}
-
-function updatePlayerPlayButtons() {
-  const desktopIcon = document.getElementById('desktopPlayIcon');
-  if (desktopIcon) desktopIcon.textContent = isAudioPlaying ? '⏸' : '▶';
-}
-
-function playNextTrack() {
-  actualizarColaDeReproduccion();
-  if (currentQueueIndices.length === 0) return;
-
-  if (isShuffleEnabled) {
-    const randPos = Math.floor(Math.random() * currentQueueIndices.length);
-    playTrackByIndex(currentQueueIndices[randPos]);
-    return;
-  }
-
-  const posEnCola = currentQueueIndices.indexOf(currentTrackIndex);
-  const siguientePos = (posEnCola !== -1 && posEnCola + 1 < currentQueueIndices.length) ? posEnCola + 1 : 0;
-  playTrackByIndex(currentQueueIndices[siguientePos]);
-}
-
-function playPrevTrack() {
-  actualizarColaDeReproduccion();
-  if (currentQueueIndices.length === 0) return;
-
-  if (trackElapsedSec > 4 && ytMusicPlayer && typeof ytMusicPlayer.seekTo === 'function') {
-    ytMusicPlayer.seekTo(0, true);
-    trackElapsedSec = 0;
-    return;
-  }
-
-  const posEnCola = currentQueueIndices.indexOf(currentTrackIndex);
-  const anteriorPos = (posEnCola > 0) ? posEnCola - 1 : currentQueueIndices.length - 1;
-  playTrackByIndex(currentQueueIndices[anteriorPos]);
-}
-
-function playAllMusicFiltered() {
-  actualizarColaDeReproduccion();
-  if (currentQueueIndices.length === 0) {
-    showToast('No hay canciones disponibles en esta lista');
-    return;
-  }
-  playTrackByIndex(currentQueueIndices[0]);
-}
-
-function playShuffleMusic() {
-  isShuffleEnabled = true;
-  document.getElementById('btnShuffle')?.classList.add('text-emerald-400');
-  actualizarColaDeReproduccion();
-  if (currentQueueIndices.length > 0) {
-    const randPos = Math.floor(Math.random() * currentQueueIndices.length);
-    playTrackByIndex(currentQueueIndices[randPos]);
-  }
-  showToast('Reproducción aleatoria activada');
-}
-
-function toggleShuffle() {
-  isShuffleEnabled = !isShuffleEnabled;
-  document.getElementById('btnShuffle')?.classList.toggle('text-emerald-400', isShuffleEnabled);
-  showToast(isShuffleEnabled ? 'Aleatorio activado' : 'Aleatorio desactivado');
-}
-
-function toggleRepeat() {
-  isRepeatEnabled = !isRepeatEnabled;
-  document.getElementById('btnRepeat')?.classList.toggle('text-emerald-400', isRepeatEnabled);
-  showToast(isRepeatEnabled ? 'Repetir pista activado' : 'Repetir pista desactivado');
-}
-
-function seekAudio(event) {
-  if (currentTrackIndex === -1 || !ytMusicPlayer || typeof ytMusicPlayer.seekTo !== 'function') return;
-  const bar = document.getElementById('audioProgressContainer');
-  const rect = bar.getBoundingClientRect();
-  const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-  const track = soundtrackTracks[currentTrackIndex];
-  const total = Math.floor(ytMusicPlayer.getDuration() || track.durationSec);
-  const newSec = Math.floor(ratio * total);
-
-  ytMusicPlayer.seekTo(newSec, true);
-  trackElapsedSec = newSec;
-  document.getElementById('audioCurrentTime').textContent = formatSeconds(newSec);
-  document.getElementById('audioProgressFill').style.width = `${ratio * 100}%`;
-}
-
-function setAudioVolume(val) {
-  audioVolume = parseFloat(val);
-  isAudioMuted = audioVolume === 0;
-  if (ytMusicPlayer && typeof ytMusicPlayer.setVolume === 'function') {
-    ytMusicPlayer.setVolume(Math.round(audioVolume * 100));
-  }
-  const btn = document.getElementById('btnMute');
-  if (btn) btn.textContent = isAudioMuted ? '🔇' : '🔊';
-}
-
-function toggleMuteAudio() {
-  isAudioMuted = !isAudioMuted;
-  if (ytMusicPlayer && typeof ytMusicPlayer.setVolume === 'function') {
-    ytMusicPlayer.setVolume(isAudioMuted ? 0 : Math.round(audioVolume * 100));
-  }
-  const btn = document.getElementById('btnMute');
-  if (btn) btn.textContent = isAudioMuted ? '🔇' : '🔊';
-}
-
-function toggleTrackLikeById(trackId) {
-  const idx = likedTrackIds.indexOf(trackId);
-  if (idx === -1) { likedTrackIds.push(trackId); showToast('Añadida a Tus Me Gusta'); }
-  else { likedTrackIds.splice(idx, 1); showToast('Eliminada de Tus Me Gusta'); }
-  syncLikedMusicCounter();
-  updatePlayerLikeButton();
-  if (currentView === 'music') renderMusicSection(document.getElementById('searchInput')?.value || '');
-}
-
-function toggleCurrentTrackLike() {
-  if (currentTrackIndex !== -1) toggleTrackLikeById(soundtrackTracks[currentTrackIndex].id);
-}
-
-function updatePlayerLikeButton() {
-  const btn = document.getElementById('playerLikeBtn');
-  if (!btn || currentTrackIndex === -1) return;
-  const isLiked = likedTrackIds.includes(soundtrackTracks[currentTrackIndex].id);
-  btn.classList.toggle('text-emerald-400', isLiked);
-  btn.classList.toggle('text-gray-400', !isLiked);
-}
-
 // =========================================================================
-// 7. CARRUSELES DE PÓSTERS, REPRODUCTOR INTERNO Y SIGUIENTE EPISODIO
+// 6. CARRUSELES HORIZONTALES DE PÓSTERS VERTICALES Y MODAL RESPONSIVO
 // =========================================================================
-let ytVideoPlayer = null;
-let nextEpisodeTimer = null;
-
-function obtenerSiguienteEpisodio(itemActual) {
-  if (!itemActual) return null;
-  const mismaSeccion = catalog.filter(c => c.section === itemActual.section && c.youtubeId);
-  if (mismaSeccion.length <= 1) return null;
-
-  const idx = mismaSeccion.findIndex(c => Number(c.id) === Number(itemActual.id));
-  if (idx !== -1 && idx + 1 < mismaSeccion.length) {
-    return mismaSeccion[idx + 1];
-  }
-  return mismaSeccion[0];
-}
-
-function cancelarCuentaRegresivaEpisodio() {
-  if (nextEpisodeTimer) {
-    clearInterval(nextEpisodeTimer);
-    nextEpisodeTimer = null;
-  }
-  const overlay = document.getElementById('nextEpisodeOverlay');
-  if (overlay) overlay.remove();
-}
-
-function mostrarBotonSiguienteEpisodio() {
-  if (!currentModalItem || currentModalItem.type !== 'serie') return;
-  const siguiente = obtenerSiguienteEpisodio(currentModalItem);
-  if (!siguiente) return;
-
-  const mediaBox = document.getElementById('modalMediaBox');
-  if (!mediaBox) return;
-
-  cancelarCuentaRegresivaEpisodio();
-
-  let segundos = 8;
-  const overlay = document.createElement('div');
-  overlay.id = 'nextEpisodeOverlay';
-  overlay.className = 'absolute inset-0 z-30 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 text-center';
-  overlay.innerHTML = `
-    <p class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-1">Episodio finalizado</p>
-    <h3 class="text-base sm:text-xl font-extrabold text-white max-w-md mb-1 line-clamp-2">Siguiente: ${siguiente.title}</h3>
-    <p class="text-xs text-gray-300 mb-4">Reproduciendo automáticamente en <span id="nextEpCountdown" class="font-bold text-amber-400">${segundos}</span>s...</p>
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <button type="button" onclick="reproducirSiguienteEpisodioAhora(${siguiente.id})"
-        class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-extrabold text-xs sm:text-sm shadow-lg transition cursor-pointer">
-        ⏭ Siguiente episodio ahora
-      </button>
-      <button type="button" onclick="cancelarCuentaRegresivaEpisodio()"
-        class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
-        Cancelar
-      </button>
-    </div>
-  `;
-
-  mediaBox.appendChild(overlay);
-
-  nextEpisodeTimer = setInterval(() => {
-    segundos--;
-    const span = document.getElementById('nextEpCountdown');
-    if (span) span.textContent = segundos;
-
-    if (segundos <= 0) {
-      reproducirSiguienteEpisodioAhora(siguiente.id);
-    }
-  }, 1000);
-}
-
-function reproducirSiguienteEpisodioAhora(nextId) {
-  cancelarCuentaRegresivaEpisodio();
-  openModal(nextId);
-  reproducirDesdeModal();
-}
-
 function syncListCounters() {
   const c1 = document.getElementById('listCount');
   const c2 = document.getElementById('navListBadge');
@@ -1732,7 +1612,7 @@ function renderCatalog(searchQuery = '') {
   });
 
   if (filtrados.length === 0) {
-    container.innerHTML = `<p class="text-gray-400 text-center py-12">Cargando catálogo de series, películas y documentales...</p>`;
+    container.innerHTML = `<p class="text-gray-400 text-center py-12">No se encontraron títulos para mostrar.</p>`;
     return;
   }
 
@@ -1948,7 +1828,7 @@ function reproducirDesdeModal() {
 }
 
 // =========================================================================
-// 8. NOTIFICACIONES, BUSCADOR Y ARRANQUE DE LA APP
+// 7. NOTIFICACIONES, BUSCADOR Y ARRANQUE ÚNICO DE LA APP
 // =========================================================================
 let toastTimer = null;
 function showToast(message) {
@@ -1999,6 +1879,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   });
+
+  const heroPlayBtn = document.getElementById('heroPlayBtn');
+  if (heroPlayBtn && catalog.length > 0) {
+    heroPlayBtn.onclick = () => openModal(catalog[0].id);
+  }
 
   initAuth();
   inicializarBuscador();
