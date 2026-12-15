@@ -324,9 +324,7 @@
           <button onclick="filterByCategory('documental')" data-cat="documental" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
             Documentales
           </button>
-          <button onclick="switchMainView('music')" class="px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-300 whitespace-nowrap transition cursor-pointer">
-            🎵 Música & OST
-          </button>
+         
           <button onclick="filterByCategory('mi-lista')" data-cat="mi-lista" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
             ★ Mi Lista (<span id="listCount">0</span>)
           </button>
@@ -354,61 +352,7 @@
 
       </main>
 
-      <!-- VISTA 2: SECCIÓN DE MÚSICA / SOUNDTRACKS ESTILO SPOTIFY -->
-      <section id="musicSectionView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 space-y-8 overflow-x-hidden">
-        <!-- Cabecera de Playlist estilo Spotify -->
-        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-900/50 via-[#141824] to-[#0b0d13] border border-subtle p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-end gap-6 shadow-2xl">
-          <img id="musicBannerCover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80"
-               onerror="this.src='https://placehold.co/300x300/141824/10b981?text=OST'"
-               alt="NovaStream Soundtracks" class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl object-cover shadow-2xl shrink-0 ring-1 ring-white/15" />
-          <div class="space-y-3 text-center sm:text-left flex-1">
-            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
-              Playlist Oficial • Audio Hi-Fi
-            </span>
-            <h1 id="musicBannerTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
-              NovaStream Soundtracks
-            </h1>
-            <p id="musicBannerDesc" class="text-xs sm:text-sm text-gray-300 max-w-2xl leading-relaxed">
-              Bandas sonoras originales, temas principales y composiciones atmosféricas de tus series, películas y documentales favoritos.
-            </p>
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-1">
-              <button onclick="playAllMusicFiltered()" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold px-6 py-2.5 rounded-full text-xs sm:text-sm transition shadow-lg cursor-pointer">
-                <span>▶</span><span>Reproducir todo</span>
-              </button>
-              <button onclick="playShuffleMusic()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-full text-xs sm:text-sm transition cursor-pointer">
-                <span>🔀</span><span>Aleatorio</span>
-              </button>
-              <span id="musicTotalTracksLabel" class="text-xs text-gray-400 font-medium">10 canciones</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Carrusel de Álbumes OST -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base sm:text-xl font-bold">Álbumes por Serie y Película</h2>
-            <span id="activeAlbumChip" class="hidden inline-flex items-center gap-2 text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full">
-              <span id="activeAlbumChipText">Álbum</span>
-              <button onclick="setMusicFilter('all')" class="hover:text-white font-bold cursor-pointer">✕</button>
-            </span>
-          </div>
-          <div id="albumsGrid" class="flex gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar pb-2"></div>
-        </div>
-
-        <!-- Filtros de canciones -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-          <button onclick="setMusicFilter('all')" data-mfilter="all" class="music-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500 text-black whitespace-nowrap transition cursor-pointer">
-            Todas las pistas
-          </button>
-          <button onclick="setMusicFilter('liked')" data-mfilter="liked" class="music-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
-            ♥ Tus Me Gusta (<span id="likedMusicCount">0</span>)
-          </button>
-        </div>
-
-        <!-- Lista de pistas -->
-        <div id="tracksListContainer" class="rounded-2xl bg-surface border border-subtle divide-y divide-white/10 overflow-hidden"></div>
-      </section>
-
+    
     </div>
   </div>
 
