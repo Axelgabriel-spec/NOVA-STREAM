@@ -22,7 +22,6 @@ const YOUTUBE_SERIES_CATEGORIES = [
 // =========================================================================
 const catalog = [];
 
-
 const STORAGE_KEYS = {
   ACCOUNTS: 'novastream_accounts',
   ACTIVE_ID: 'novastream_active_account_id'
@@ -67,26 +66,23 @@ let likedTrackIds = [];
 let userPrefs = { ...DEFAULT_SETTINGS };
 let currentView = 'video';
 let currentFilter = 'all';
-let currentMusicFilter = 'all';
 let currentModalItem = null;
 
-let audioCtx = null;
-let audioStepTimer = null;
-let audioProgressTimer = null;
-let currentTrackIndex = -1;
-let isAudioPlaying = false;
-let isShuffleEnabled = false;
-let isRepeatEnabled = false;
-let isAudioMuted = false;
-let audioVolume = 0.7;
-let trackElapsedSec = 0;
-
-
 // =========================================================================
-// REPRODUCTOR DE VIDEO INTERNO Y SIGUIENTE EPISODIO AUTOMÁTICO
+// CARGA DE API DE YOUTUBE PARA VIDEO Y SIGUIENTE EPISODIO AUTOMÁTICO
 // =========================================================================
 let ytVideoPlayer = null;
 let nextEpisodeTimer = null;
+
+function initYouTubeVideoAPI() {
+  if (window.YT && window.YT.Player) return;
+  if (!document.getElementById('yt-iframe-api-script')) {
+    const tag = document.createElement('script');
+    tag.id = 'yt-iframe-api-script';
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+}
 
 function obtenerSiguienteEpisodio(itemActual) {
   if (!itemActual) return null;
@@ -391,7 +387,6 @@ function hydrateStateFromAccount(account) {
 
   currentView = 'video';
   currentFilter = 'all';
-  currentMusicFilter = 'all';
   const searchInput = document.getElementById('searchInput');
   if (searchInput) searchInput.value = '';
 }
@@ -516,7 +511,6 @@ function selectAccountProfile(accountId) {
   if (!selected) return;
 
   closeAccountSwitcherModal();
-  if (isAudioPlaying) pauseAudioPlayback();
   hydrateStateFromAccount(selected);
   enterApp();
   showToast(`Sesión iniciada como ${selected.name}`);
@@ -726,13 +720,11 @@ function enterApp() {
   syncUserUI();
   applyPreferences();
   syncListCounters();
-  syncLikedMusicCounter();
   switchMainView('video');
 }
 
 function handleLogout() {
   persistActiveAccountData();
-  if (isAudioPlaying) pauseAudioPlayback();
   document.getElementById('audioPlayerBar')?.classList.add('hidden');
   closeProfileModal();
 
@@ -916,7 +908,7 @@ function resetCustomization() {
 }
 
 // =========================================================================
-// 4. DESCARGAS DE AUDIO (.WAV / .MP3)
+// 4. VISTAS PRINCIPALES
 // =========================================================================
 function downloadCurrentVideo() {
   if (!currentModalItem) return;
@@ -925,127 +917,6 @@ function downloadCurrentVideo() {
   showToast(`Abriendo reproducción: ${currentModalItem.title}`);
 }
 
-function downloadCurrentTrack() {
-  if (currentTrackIndex < 0 || !soundtrackTracks[currentTrackIndex]) {
-    showToast('Selecciona o reproduce una canción primero');
-    return;
-  }
-  downloadTrackById(soundtrackTracks[currentTrackIndex].id);
-}
-
-async function downloadTrackById(trackId) {
-  const track = soundtrackTracks.find(t => t.id === trackId);
-  if (!track) return;
-
-  const slug = track.title
-    .toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-
-  const externalUrl = track.downloadUrl || track.audioUrl;
-  if (externalUrl) {
-    const link = document.createElement('a');
-    link.href = externalUrl;
-    link.download = `${slug}.mp3`;
-    link.target = '_blank';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    showToast(`Descargando: ${track.title}`);
-    return;
-  }
-
-  showToast(`Preparando audio: ${track.title}...`);
-  try {
-    const wavBlob = await renderSynthTrackToWav(track, 20);
-    const blobUrl = URL.createObjectURL(wavBlob);
-
-    const link = document.createElement('a');
-    link.href = blobUrl;
-    link.download = `${slug}.wav`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
-    showToast(`Descargado: ${track.title}.wav`);
-  } catch (err) {
-    showToast('No se pudo generar el archivo de descarga');
-  }
-}
-
-async function renderSynthTrackToWav(track, renderDurationSec = 20) {
-  const sampleRate = 44100;
-  const totalFrames = sampleRate * renderDurationSec;
-  const offlineCtx = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, totalFrames, sampleRate);
-
-  const stepSec = 60 / (track.tempo || 90);
-  const scale = track.scale || [220, 261.63, 329.63, 392];
-  let step = 0;
-
-  for (let t = 0; t < renderDurationSec; t += stepSec) {
-    const freq = scale[step % scale.length];
-    const osc = offlineCtx.createOscillator();
-    const gain = offlineCtx.createGain();
-
-    osc.type = track.wave || 'sine';
-    osc.frequency.setValueAtTime(freq, t);
-
-    gain.gain.setValueAtTime(0.001, t);
-    gain.gain.exponentialRampToValueAtTime(0.22, t + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.001, Math.min(t + stepSec * 0.95, renderDurationSec));
-
-    osc.connect(gain);
-    gain.connect(offlineCtx.destination);
-
-    osc.start(t);
-    osc.stop(Math.min(t + stepSec, renderDurationSec));
-    step++;
-  }
-
-  const audioBuffer = await offlineCtx.startRendering();
-  return audioBufferToWavBlob(audioBuffer);
-}
-
-function audioBufferToWavBlob(buffer) {
-  const numChannels = buffer.numberOfChannels;
-  const sampleRate = buffer.sampleRate;
-  const samples = buffer.getChannelData(0);
-  const dataLength = samples.length * 2;
-  const arrayBuffer = new ArrayBuffer(44 + dataLength);
-  const view = new DataView(arrayBuffer);
-
-  const writeString = (offset, str) => {
-    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-  };
-
-  writeString(0, 'RIFF');
-  view.setUint32(4, 36 + dataLength, true);
-  writeString(8, 'WAVE');
-  writeString(12, 'fmt ');
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, numChannels, true);
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * numChannels * 2, true);
-  view.setUint16(32, numChannels * 2, true);
-  view.setUint16(34, 16, true);
-  writeString(36, 'data');
-  view.setUint32(40, dataLength, true);
-
-  let offset = 44;
-  for (let i = 0; i < samples.length; i++, offset += 2) {
-    const s = Math.max(-1, Math.min(1, samples[i]));
-    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-  }
-
-  return new Blob([arrayBuffer], { type: 'audio/wav' });
-}
-
-// =========================================================================
-// 5. SECCIÓN DE MÚSICA (OST)
-// =========================================================================
 function switchMainView(view) {
   currentView = view;
   const videoView = document.getElementById('videoSectionView');
@@ -1053,168 +924,26 @@ function switchMainView(view) {
   const heroSection = document.getElementById('heroSection');
   const searchInput = document.getElementById('searchInput');
 
-  if (view === 'music') {
-    videoView?.classList.add('hidden');
-    heroSection?.classList.add('hidden');
-    musicView?.classList.remove('hidden');
-    if (searchInput) searchInput.placeholder = 'Buscar canciones, OST...';
-    renderMusicSection(searchInput?.value || '');
-  } else {
-    musicView?.classList.add('hidden');
-    heroSection?.classList.remove('hidden');
-    videoView?.classList.remove('hidden');
-    if (searchInput) searchInput.placeholder = 'Buscar series, películas, documentales...';
-    renderCatalog(searchInput?.value || '');
-  }
+  musicView?.classList.add('hidden');
+  heroSection?.classList.remove('hidden');
+  videoView?.classList.remove('hidden');
+  if (searchInput) searchInput.placeholder = 'Buscar series, películas, documentales...';
+  renderCatalog(searchInput?.value || '');
   updateNavbarActiveState();
 }
 
 function updateNavbarActiveState() {
   document.querySelectorAll('.nav-link').forEach(btn => {
     const navKey = btn.dataset.nav;
-    const isActive = (currentView === 'music' && navKey === 'music') ||
-                     (currentView === 'video' && navKey === currentFilter);
+    const isActive = (currentView === 'video' && navKey === currentFilter);
     btn.classList.toggle('bg-accent-soft', isActive);
     btn.classList.toggle('text-white', isActive);
     btn.classList.toggle('font-semibold', isActive);
   });
 }
 
-function openSoundtrackForMedia(mediaTitle) {
-  const album = soundtrackAlbums.find(a => a.mediaTitle.toLowerCase() === mediaTitle.toLowerCase());
-  switchMainView('music');
-  if (album) {
-    setMusicFilter(album.id);
-    const firstTrackIdx = soundtrackTracks.findIndex(t => t.albumId === album.id);
-    if (firstTrackIdx !== -1) playTrackByIndex(firstTrackIdx);
-  } else {
-    setMusicFilter('all');
-  }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function formatSeconds(sec) {
-  const s = Math.max(0, Math.floor(sec));
-  const mins = Math.floor(s / 60);
-  const rem = s % 60;
-  return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
-}
-
-function syncLikedMusicCounter() {
-  const el = document.getElementById('likedMusicCount');
-  if (el) el.textContent = likedTrackIds.length;
-  persistActiveAccountData();
-}
-
-function setMusicFilter(filterVal) {
-  currentMusicFilter = filterVal;
-  document.querySelectorAll('.music-filter-btn').forEach(btn => {
-    const isActive = btn.dataset.mfilter === filterVal;
-    btn.className = isActive
-      ? 'music-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-emerald-500 text-black whitespace-nowrap transition cursor-pointer'
-      : 'music-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer';
-  });
-
-  const album = soundtrackAlbums.find(a => a.id === filterVal);
-  const chip = document.getElementById('activeAlbumChip');
-  if (album) {
-    document.getElementById('musicBannerCover').src = album.cover;
-    document.getElementById('musicBannerTitle').textContent = album.title;
-    document.getElementById('musicBannerDesc').textContent = `Banda sonora oficial de "${album.mediaTitle}" • Compuesta por ${album.artist} (${album.year}).`;
-    document.getElementById('activeAlbumChipText').textContent = album.mediaTitle;
-    chip?.classList.remove('hidden');
-  } else {
-    const coverEl = document.getElementById('musicBannerCover');
-    if (coverEl) coverEl.src = "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80";
-    const titleEl = document.getElementById('musicBannerTitle');
-    if (titleEl) titleEl.textContent = filterVal === 'liked' ? 'Tus Canciones Favoritas' : 'NovaStream Soundtracks';
-    chip?.classList.add('hidden');
-  }
-  renderMusicSection(document.getElementById('searchInput')?.value || '');
-}
-
-function getFilteredMusicTracks(searchQuery = '') {
-  return soundtrackTracks.filter(track => {
-    const album = soundtrackAlbums.find(a => a.id === track.albumId);
-    const q = searchQuery.toLowerCase();
-    const matchesQuery = !q ||
-      track.title.toLowerCase().includes(q) ||
-      track.artist.toLowerCase().includes(q) ||
-      track.mediaTitle.toLowerCase().includes(q) ||
-      (album && album.title.toLowerCase().includes(q));
-    if (!matchesQuery) return false;
-    if (currentMusicFilter === 'all') return true;
-    if (currentMusicFilter === 'liked') return likedTrackIds.includes(track.id);
-    return track.albumId === currentMusicFilter;
-  });
-}
-
-function renderMusicSection(searchQuery = '') {
-  const albumsGrid = document.getElementById('albumsGrid');
-  if (albumsGrid) {
-    albumsGrid.innerHTML = soundtrackAlbums.map(alb => {
-      const isSelected = currentMusicFilter === alb.id;
-      return `
-        <div onclick="setMusicFilter('${alb.id}')" class="group flex-none w-36 sm:w-44 p-3 rounded-2xl bg-surface border ${isSelected ? 'border-emerald-400 bg-emerald-500/10' : 'border-subtle'} hover:bg-white/10 transition cursor-pointer shadow-md">
-          <div class="relative aspect-square rounded-xl overflow-hidden mb-2.5">
-            <img src="${alb.cover}" alt="${alb.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
-            <div class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-emerald-500 text-black flex items-center justify-center font-bold text-xs shadow-lg opacity-90 group-hover:scale-110 transition">▶</div>
-          </div>
-          <h3 class="text-xs sm:text-sm font-bold truncate">${alb.mediaTitle}</h3>
-          <p class="text-[11px] text-gray-400 truncate mt-0.5">${alb.artist}</p>
-        </div>
-      `;
-    }).join('');
-  }
-
-  const filtered = getFilteredMusicTracks(searchQuery);
-  const labelEl = document.getElementById('musicTotalTracksLabel');
-  if (labelEl) labelEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'canción' : 'canciones'}`;
-
-  const listContainer = document.getElementById('tracksListContainer');
-  if (!listContainer) return;
-
-  if (filtered.length === 0) {
-    listContainer.innerHTML = `<div class="p-10 text-center text-xs sm:text-sm text-gray-400">No hay canciones en esta selección.</div>`;
-    return;
-  }
-
-  listContainer.innerHTML = filtered.map((track, idx) => {
-    const globalIdx = soundtrackTracks.findIndex(t => t.id === track.id);
-    const album = soundtrackAlbums.find(a => a.id === track.albumId);
-    const isCurrent = globalIdx === currentTrackIndex;
-    const isLiked = likedTrackIds.includes(track.id);
-
-    const numOrEq = (isCurrent && isAudioPlaying)
-      ? `<div class="inline-flex items-end justify-center gap-0.5 h-3.5 w-4">
-           <span class="w-1 bg-emerald-400 rounded-full eq-bar-1"></span>
-           <span class="w-1 bg-emerald-400 rounded-full eq-bar-2"></span>
-           <span class="w-1 bg-emerald-400 rounded-full eq-bar-3"></span>
-         </div>`
-      : `<span class="${isCurrent ? 'text-emerald-400 font-bold' : 'text-gray-400'}">${idx + 1}</span>`;
-
-    return `
-      <div onclick="playTrackByIndex(${globalIdx})" class="grid grid-cols-12 gap-3 sm:gap-4 items-center px-3.5 sm:px-5 py-3 hover:bg-white/10 transition cursor-pointer ${isCurrent ? 'bg-emerald-500/10' : ''}">
-        <div class="col-span-1 text-center text-xs">${numOrEq}</div>
-        <div class="col-span-8 sm:col-span-5 flex items-center gap-3 min-w-0">
-          <img src="${album ? album.cover : ''}" alt="${track.title}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
-          <div class="min-w-0">
-            <p class="text-xs sm:text-sm font-bold truncate ${isCurrent ? 'text-emerald-400' : ''}">${track.title}</p>
-            <p class="text-[11px] text-gray-400 truncate">${track.artist}</p>
-          </div>
-        </div>
-        <div class="hidden sm:block sm:col-span-4 text-xs text-gray-400 truncate">${album ? album.mediaTitle : track.mediaTitle}</div>
-        <div class="col-span-3 sm:col-span-2 flex items-center justify-end gap-3 text-xs text-gray-400">
-          <button type="button" onclick="event.stopPropagation(); toggleTrackLikeById(${track.id})" class="text-sm hover:scale-110 transition cursor-pointer ${isLiked ? 'text-emerald-400' : 'text-gray-500 hover:text-white'}">♥</button>
-          <span class="tabular-nums">${formatSeconds(track.durationSec)}</span>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
 // =========================================================================
-// 6. CARRUSELES HORIZONTALES DE PÓSTERS VERTICALES Y MODAL RESPONSIVO
+// 5. CARRUSELES HORIZONTALES DE PÓSTERS VERTICALES Y MODAL RESPONSIVO
 // =========================================================================
 function syncListCounters() {
   const c1 = document.getElementById('listCount');
@@ -1402,7 +1131,6 @@ function toggleMyListFromModal(id) {
 
 function reproducirDesdeModal() {
   if (!currentModalItem) return;
-  if (isAudioPlaying) pauseAudioPlayback();
   cancelarCuentaRegresivaEpisodio();
 
   const mediaBox = document.getElementById('modalMediaBox');
@@ -1423,7 +1151,7 @@ function reproducirDesdeModal() {
     }
 
     mediaBox.innerHTML = `<div id="ytInternalVideoFrame" class="w-full h-full"></div>`;
-    initYouTubeMusicAPI();
+    initYouTubeVideoAPI();
 
     const crearReproductorVideo = () => {
       if (ytVideoPlayer && typeof ytVideoPlayer.destroy === 'function') {
@@ -1475,7 +1203,7 @@ function reproducirDesdeModal() {
 }
 
 // =========================================================================
-// 7. NOTIFICACIONES, BUSCADOR Y ARRANQUE ÚNICO DE LA APP
+// 6. NOTIFICACIONES, BUSCADOR Y ARRANQUE ÚNICO DE LA APP
 // =========================================================================
 let toastTimer = null;
 function showToast(message) {
@@ -1495,11 +1223,7 @@ function inicializarBuscador() {
 
   searchInput.addEventListener('input', (e) => {
     const query = e.target.value.trim();
-    if (currentView === 'music') {
-      renderMusicSection(query);
-    } else {
-      renderCatalog(query);
-    }
+    renderCatalog(query);
   });
 }
 
@@ -1536,5 +1260,5 @@ document.addEventListener('DOMContentLoaded', () => {
   inicializarBuscador();
   renderCatalog();
   cargarSeriesYPeliculasIndividuales();
-  initYouTubeMusicAPI();
+  initYouTubeVideoAPI();
 });
