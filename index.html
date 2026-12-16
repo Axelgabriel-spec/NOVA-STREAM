@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="1o7aerd5zO0EwlmFuDk4YTeNfAOEAvCdpw3hBRpB8tw" />
-  <title> NOVA STREAM </title>
+  <title>NOVA STREAM</title>
   <link rel="icon" type="image/png" href="NOVA_STREAM.jpg">
   <!-- Carga de Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,7 +33,7 @@
           ¿Quién está viendo ahora?
         </h1>
         <p class="text-xs sm:text-sm text-gray-400">
-          Cada cuenta tiene su propia Mi Lista, historial, canciones favoritas y tema independiente
+          Cada cuenta tiene su propia Mi Lista, historial y tema independiente
         </p>
       </div>
 
@@ -225,7 +225,7 @@
     <!-- ÁREA PRINCIPAL DESPLAZADA A LA DERECHA DEL MENÚ VERTICAL EN PC/TV -->
     <div id="mainViewport" class="md:pl-64 transition-all duration-300 w-full max-w-full overflow-x-hidden">
 
-      <!-- BARRA SUPERIOR RESPONSIVA (SIN DESBORDAMIENTO EN MÓVIL) -->
+      <!-- BARRA SUPERIOR RESPONSIVA -->
       <header id="navbar" class="sticky top-0 z-40 w-full max-w-full overflow-x-hidden flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 py-2.5 transition-all duration-300 bg-gradient-to-b from-black/95 via-black/80 to-transparent backdrop-blur-xs">
         <!-- Izquierda: Botón menú + Logo -->
         <div class="flex items-center gap-2 shrink-0">
@@ -237,7 +237,7 @@
           </a>
         </div>
 
-        <!-- Centro: Buscador flexible que se encoge en móvil sin empujar el perfil -->
+        <!-- Centro: Buscador flexible -->
         <div id="searchWrapper" class="relative flex-1 min-w-0 max-w-md mx-1">
           <input id="searchInput" type="search" placeholder="Buscar..."
             class="w-full min-w-0 bg-white/10 border border-white/15 pl-8 pr-3 py-1.5 rounded-full text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none focus:border-accent focus:bg-black/80 transition" />
@@ -246,7 +246,7 @@
           </svg>
         </div>
 
-        <!-- Derecha: Ajustes + Foto de perfil SIEMPRE visible y fija -->
+        <!-- Derecha: Ajustes + Foto de perfil -->
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <button type="button" onclick="openCustomizeModal()" title="Personalizar apariencia" aria-label="Personalizar"
             class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 flex items-center justify-center text-gray-200 hover:text-white transition cursor-pointer shrink-0">
@@ -291,16 +291,13 @@
               Cuando una señal inexplicable emerge desde las profundidades del océano Ártico, una tripulación científica deberá descifrar un mensaje que cambiará la historia de la humanidad.
             </p>
             <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
-              <button onclick="openModalById(1, true)" class="flex items-center gap-2 bg-white text-black hover:bg-gray-200 font-semibold px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition shadow-lg cursor-pointer">
+              <button id="heroPlayBtn" onclick="openModalById(500, true)" class="flex items-center gap-2 bg-white text-black hover:bg-gray-200 font-semibold px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition shadow-lg cursor-pointer">
                 <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 Reproducir
               </button>
-              <button onclick="openModalById(1, false)" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+              <button onclick="openModalById(500, false)" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition cursor-pointer">
                 <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 Más info
-              </button>
-              <button onclick="openSoundtrackForMedia('Horizonte Silencioso')" class="flex items-center gap-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition cursor-pointer">
-                🎵 OST
               </button>
             </div>
           </div>
@@ -324,7 +321,6 @@
           <button onclick="filterByCategory('documental')" data-cat="documental" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
             Documentales
           </button>
-         
           <button onclick="filterByCategory('mi-lista')" data-cat="mi-lista" class="filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-gray-200 whitespace-nowrap transition cursor-pointer">
             ★ Mi Lista (<span id="listCount">0</span>)
           </button>
@@ -351,8 +347,6 @@
         </div>
 
       </main>
-
-    
     </div>
   </div>
 
@@ -421,7 +415,7 @@
     </div>
   </div>
 
-  <!-- 2. MODAL DE PERSONALIZACIÓN -->
+  <!-- 2. MODAL DE PERSONALIZACIÓN (CON COLOR DEL MENÚ LATERAL) -->
   <div id="customizeModal" class="hidden fixed inset-0 z-50 w-screen h-dvh bg-black/85 backdrop-blur-sm overflow-y-auto overflow-x-hidden p-3 sm:p-6 flex items-start sm:items-center justify-center">
     <div class="relative w-full max-w-md my-auto rounded-2xl bg-[#141824] border border-white/15 text-white p-4 sm:p-6 shadow-2xl overflow-hidden space-y-5">
       <div class="flex items-center justify-between">
@@ -429,6 +423,7 @@
         <button type="button" onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center text-xs cursor-pointer">✕</button>
       </div>
 
+      <!-- Color de acento -->
       <div class="space-y-2">
         <p class="text-xs font-semibold text-gray-300">Color de acento</p>
         <div class="grid grid-cols-5 gap-2">
@@ -440,58 +435,117 @@
         </div>
       </div>
 
+      <!-- Color del menú lateral -->
       <div class="space-y-2">
-        <p class="text-xs font-semibold text-gray-300">Tema de fondo</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-theme-opt="deep" onclick="setBackgroundTheme('deep')" class="theme-btn p-2.5 rounded-xl bg-[#0b0d13] border border-white/15 text-xs font-semibold text-left cursor-pointer">Noche Profunda</button>
-          <button type="button" data-theme-opt="oled" onclick="setBackgroundTheme('oled')" class="theme-btn p-2.5 rounded-xl bg-black border border-white/15 text-xs font-semibold text-left cursor-pointer">Negro OLED</button>
-          <button type="button" data-theme-opt="midnight" onclick="setBackgroundTheme('midnight')" class="theme-btn p-2.5 rounded-xl bg-[#090d16] border border-white/15 text-xs font-semibold text-left cursor-pointer">Azul Medianoche</button>
-          <button type="button" data-theme-opt="light" onclick="setBackgroundTheme('light')" class="theme-btn p-2.5 rounded-xl bg-gray-100 text-gray-900 border border-gray-300 text-xs font-semibold text-left cursor-pointer">Modo Claro</button>
+        <label class="block text-xs font-semibold text-gray-300">
+          Color del menú lateral (<span id="sidebarColorHexLabel" class="text-accent font-mono">#0D1018</span>)
+        </label>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" data-sidebar-color="#0d1018" onclick="setSidebarColor('#0d1018')" class="sidebar-color-btn w-8 h-8 rounded-full bg-[#0d1018] border border-white/25 transition cursor-pointer" title="Oscuro base"></button>
+          <button type="button" data-sidebar-color="#000000" onclick="setSidebarColor('#000000')" class="sidebar-color-btn w-8 h-8 rounded-full bg-black border border-white/25 transition cursor-pointer" title="Negro OLED"></button>
+          <button type="button" data-sidebar-color="#1e1b4b" onclick="setSidebarColor('#1e1b4b')" class="sidebar-color-btn w-8 h-8 rounded-full bg-[#1e1b4b] border border-white/25 transition cursor-pointer" title="Índigo profundo"></button>
+          <button type="button" data-sidebar-color="#3b0764" onclick="setSidebarColor('#3b0764')" class="sidebar-color-btn w-8 h-8 rounded-full bg-[#3b0764] border border-white/25 transition cursor-pointer" title="Púrpura oscuro"></button>
+          <button type="button" data-sidebar-color="#4c0519" onclick="setSidebarColor('#4c0519')" class="sidebar-color-btn w-8 h-8 rounded-full bg-[#4c0519] border border-white/25 transition cursor-pointer" title="Vino / Carmesí"></button>
+          <button type="button" data-sidebar-color="#064e3b" onclick="setSidebarColor('#064e3b')" class="sidebar-color-btn w-8 h-8 rounded-full bg-[#064e3b] border border-white/25 transition cursor-pointer" title="Esmeralda oscuro"></button>
+          <input type="color" id="sidebarColorInput" value="#0d1018" oninput="setSidebarColor(this.value)" onchange="setSidebarColor(this.value)" class="w-9 h-8 rounded-lg bg-transparent border border-white/20 cursor-pointer" title="Elegir color personalizado" />
         </div>
       </div>
 
-      <div class="space-y-2.5 pt-1 border-t border-white/10 text-xs">
-        <label class="flex items-center justify-between cursor-pointer">
-          <span>Reproducción automática al abrir</span>
-          <input id="prefAutoplay" type="checkbox" onchange="togglePrefSetting('autoplay', this.checked)" class="accent-rose-500 w-4 h-4" />
-        </label>
-        <label class="flex items-center justify-between cursor-pointer">
-          <span>Mostrar detalles debajo de tarjetas</span>
-          <input id="prefShowMatch" type="checkbox" onchange="togglePrefSetting('showMatch', this.checked)" class="accent-rose-500 w-4 h-4" />
-        </label>
+      <!-- Tema de fondo -->
+      <div class="space-y-2">
+        <p class="text-xs font-semibold text-gray-300">Tema de fondo</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-theme-opt="deep" onclick="setBackgroundTheme('deep')" class="theme-btn py-2 px-3 rounded-xl bg-[#0b0d13] border border-white/15 text-xs font-semibold text-white cursor-pointer">Noche Profunda</button>
+          <button type="button" data-theme-opt="oled" onclick="setBackgroundTheme('oled')" class="theme-btn py-2 px-3 rounded-xl bg-black border border-white/15 text-xs font-semibold text-white cursor-pointer">Negro OLED</button>
+          <button type="button" data-theme-opt="midnight" onclick="setBackgroundTheme('midnight')" class="theme-btn py-2 px-3 rounded-xl bg-[#090d16] border border-white/15 text-xs font-semibold text-slate-200 cursor-pointer">Azul Medianoche</button>
+          <button type="button" data-theme-opt="light" onclick="setBackgroundTheme('light')" class="theme-btn py-2 px-3 rounded-xl bg-gray-100 border border-gray-300 text-xs font-semibold text-gray-900 cursor-pointer">Modo Claro</button>
+        </div>
       </div>
 
-      <button type="button" onclick="resetCustomization()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
-        Restaurar valores por defecto
-      </button>
+      <!-- Densidad y Modo de pantalla -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold text-gray-300">Tamaño tarjetas</p>
+          <div class="flex gap-1.5">
+            <button type="button" data-density-opt="standard" onclick="setCardDensity('standard')" class="density-btn flex-1 py-1.5 rounded-lg border border-white/15 text-xs font-semibold cursor-pointer">Normal</button>
+            <button type="button" data-density-opt="compact" onclick="setCardDensity('compact')" class="density-btn flex-1 py-1.5 rounded-lg border border-white/15 text-xs font-semibold cursor-pointer">Compacto</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold text-gray-300">Modo pantalla</p>
+          <div class="flex gap-1.5 bg-black/40 p-1 rounded-xl border border-white/10 text-xs">
+            <button id="btnModeDesktop" type="button" onclick="setScreenMode('desktop')" class="flex-1 py-1.5 px-2 rounded-lg font-semibold bg-accent text-white transition cursor-pointer">PC</button>
+            <button id="btnModeTV" type="button" onclick="setScreenMode('tv')" class="flex-1 py-1.5 px-2 rounded-lg font-semibold text-gray-300 hover:text-white transition cursor-pointer">TV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preferencias adicionales -->
+      <div class="space-y-2.5 pt-2 border-t border-white/10 text-xs">
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-gray-300">Reproducción automática al abrir título</span>
+          <input id="prefAutoplay" type="checkbox" onchange="togglePrefSetting('autoplay', this.checked)" class="accent-rose-600 w-4 h-4 cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="text-gray-300">Mostrar detalles debajo de cada portada</span>
+          <input id="prefShowMatch" type="checkbox" checked onchange="togglePrefSetting('showMatch', this.checked)" class="accent-rose-600 w-4 h-4 cursor-pointer" />
+        </label>
+        <div class="flex items-center justify-between">
+          <span class="text-gray-300">Calidad preferida</span>
+          <select id="prefQuality" onchange="togglePrefSetting('quality', this.value)" class="bg-black/50 border border-white/15 rounded-lg px-2.5 py-1 text-xs text-white focus:outline-none">
+            <option value="4K HDR">4K HDR</option>
+            <option value="1080p Full HD">1080p Full HD</option>
+            <option value="720p HD">720p HD</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="resetCustomization()" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+          Restaurar fábrica
+        </button>
+        <button type="button" onclick="closeCustomizeModal()" class="flex-1 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-bold transition cursor-pointer">
+          Listo
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- 3. MODAL CAMBIAR DE CUENTA -->
-  <div id="accountSwitcherModal" class="hidden fixed inset-0 z-50 w-screen h-dvh bg-black/85 backdrop-blur-sm overflow-y-auto overflow-x-hidden p-3 sm:p-6 flex items-start sm:items-center justify-center">
-    <div class="relative w-full max-w-lg my-auto rounded-2xl bg-[#141824] border border-white/15 text-white p-4 sm:p-6 shadow-2xl overflow-hidden text-center space-y-5">
+  <!-- 3. MODAL CAMBIAR CUENTA -->
+  <div id="accountSwitcherModal" class="hidden fixed inset-0 z-50 w-screen h-dvh bg-black/85 backdrop-blur-sm overflow-y-auto overflow-x-hidden p-4 flex items-center justify-center">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-[#141824] border border-white/15 text-white p-6 sm:p-8 shadow-2xl text-center space-y-6">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold">Cambiar de Cuenta</h3>
+        <h3 class="text-lg sm:text-xl font-extrabold">Cambiar de perfil</h3>
         <button type="button" onclick="closeAccountSwitcherModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center text-xs cursor-pointer">✕</button>
       </div>
-      <div id="modalProfilesGrid" class="flex flex-wrap items-start justify-center gap-4 py-2"></div>
-      <button id="modalManageAccountsBtn" type="button" onclick="toggleManageAccountsMode()" class="px-4 py-2 rounded-xl border border-white/20 text-xs font-semibold text-gray-300 hover:text-white cursor-pointer">
-        Administrar cuentas
-      </button>
+      <div id="modalProfilesGrid" class="flex flex-wrap items-start justify-center gap-5"></div>
+      <div class="pt-2">
+        <button id="modalManageAccountsBtn" type="button" onclick="toggleManageAccountsMode()" class="px-4 py-2 rounded-xl border border-white/20 hover:border-white text-xs font-semibold text-gray-300 hover:text-white transition cursor-pointer">
+          Administrar cuentas
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- TOAST DE NOTIFICACIÓN -->
-  <div id="toastNotification" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#181d2c] border border-white/20 text-white text-xs font-semibold shadow-2xl whitespace-nowrap max-w-[90vw] truncate">
-    <span id="toastText">Notificación</span>
+  <!-- 4. MODAL CONFIRMAR ELIMINACIÓN DE CUENTA -->
+  <div id="confirmDeleteAccountModal" class="hidden fixed inset-0 z-50 w-screen h-dvh bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="w-full max-w-sm rounded-2xl bg-[#141824] border border-white/15 text-white p-6 shadow-2xl space-y-4 text-center">
+      <h4 class="text-base font-extrabold text-rose-400">¿Eliminar esta cuenta?</h4>
+      <p id="confirmDeleteAccountText" class="text-xs text-gray-300 leading-relaxed"></p>
+      <div class="flex gap-2 pt-2">
+        <button type="button" onclick="closeDeleteAccountConfirm()" class="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold cursor-pointer">Cancelar</button>
+        <button type="button" onclick="confirmDeleteAccount()" class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">Eliminar</button>
+      </div>
+    </div>
   </div>
 
- <!-- Motor de audio de YouTube Music (200x200 para evitar bloqueo de autoplay del navegador) -->
-<div style="position:fixed; bottom:-250px; right:0; width:200px; height:200px; pointer-events:none; z-index:-1;">
-  <div id="ytMusicHiddenPlayer"></div>
-</div>
- 
+  <!-- 5. NOTIFICACIÓN FLOTANTE (TOAST) -->
+  <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 bg-[#141824] border border-white/20 text-white px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-accent"></span>
+    <span id="toastText">Listo</span>
+  </div>
 
+  <!-- SCRIPTS -->
   <script src="index.js"></script>
 </body>
 </html>
