@@ -1,22 +1,22 @@
 {
-  "id": "./index.html",
+  "id": "index.html",
   "name": "NOVA STREAM",
   "short_name": "NovaStream",
   "description": "Plataforma de streaming de series, películas y documentales.",
-  "start_url": "./index.html",
+  "start_url": "index.html",
   "display": "standalone",
   "background_color": "#0b0d13",
   "theme_color": "#e11d48",
   "orientation": "any",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "NOVASTREAM.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "NOVASTREAM.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
