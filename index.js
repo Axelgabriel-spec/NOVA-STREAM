@@ -62,7 +62,6 @@ let tempRegPhotoData = null;
 
 let myList = [];
 let watchedIds = [];
-let likedTrackIds = [];
 let userPrefs = { ...DEFAULT_SETTINGS };
 let currentView = 'video';
 let currentFilter = 'all';
@@ -366,7 +365,6 @@ function persistActiveAccountData() {
     photo: currentUser.photo || null,
     myList: [...myList],
     watched: [...watchedIds],
-    likedTracks: [...likedTrackIds],
     settings: { ...userPrefs }
   };
   currentUser = accountsList[idx];
@@ -382,7 +380,6 @@ function hydrateStateFromAccount(account) {
 
   myList = Array.isArray(account.myList) ? [...account.myList] : [];
   watchedIds = Array.isArray(account.watched) ? [...account.watched] : [];
-  likedTrackIds = Array.isArray(account.likedTracks) ? [...account.likedTracks] : [];
   userPrefs = { ...DEFAULT_SETTINGS, ...(account.settings || {}) };
 
   currentView = 'video';
@@ -395,7 +392,6 @@ function initAuth() {
   loadAccountsFromStorage();
   const savedActiveId = localStorage.getItem(STORAGE_KEYS.ACTIVE_ID);
 
-  // 1. Si hay sesión activa guardada, entrar directo
   if (savedActiveId && accountsList.length > 0) {
     const activeAccount = accountsList.find(acc => acc.id === savedActiveId);
     if (activeAccount) {
@@ -405,14 +401,12 @@ function initAuth() {
     }
   }
 
-  // 2. Si ya existe al menos una cuenta creada, entrar con ella automáticamente
   if (accountsList.length > 0) {
     hydrateStateFromAccount(accountsList[0]);
     enterApp();
     return;
   }
 
-  // 3. Solo si nunca se ha registrado nadie en este navegador, mostrar el formulario
   document.getElementById('appShell')?.classList.add('hidden');
   document.getElementById('authScreen')?.classList.remove('hidden');
   showRegisterView(false);
@@ -675,7 +669,6 @@ function handleRegister(e) {
     return false;
   }
 
-  // Si la cuenta ya existe, iniciar sesión directamente sin duplicar
   const existingAccount = accountsList.find(acc => acc.email === email);
   if (existingAccount) {
     hydrateStateFromAccount(existingAccount);
@@ -696,7 +689,6 @@ function handleRegister(e) {
     memberSince: `${months[now.getMonth()]} ${now.getFullYear()}`,
     myList: [],
     watched: [],
-    likedTracks: [],
     settings: { ...DEFAULT_SETTINGS }
   };
 
@@ -725,7 +717,6 @@ function enterApp() {
 
 function handleLogout() {
   persistActiveAccountData();
-  document.getElementById('audioPlayerBar')?.classList.add('hidden');
   closeProfileModal();
 
   currentUser = null;
@@ -733,7 +724,6 @@ function handleLogout() {
   localStorage.removeItem(STORAGE_KEYS.ACTIVE_ID);
   myList = [];
   watchedIds = [];
-  likedTrackIds = [];
 
   document.getElementById('appShell')?.classList.add('hidden');
   document.getElementById('authScreen')?.classList.remove('hidden');
@@ -920,11 +910,9 @@ function downloadCurrentVideo() {
 function switchMainView(view) {
   currentView = view;
   const videoView = document.getElementById('videoSectionView');
-  const musicView = document.getElementById('musicSectionView');
   const heroSection = document.getElementById('heroSection');
   const searchInput = document.getElementById('searchInput');
 
-  musicView?.classList.add('hidden');
   heroSection?.classList.remove('hidden');
   videoView?.classList.remove('hidden');
   if (searchInput) searchInput.placeholder = 'Buscar series, películas, documentales...';
