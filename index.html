@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="1o7aerd5zO0EwlmFuDk4YTeNfAOEAvCdpw3hBRpB8tw" />
+  <meta name="theme-color" content="#e11d48">
   <title>NOVA STREAM</title>
   <link rel="icon" type="image/png" href="NOVA_STREAM.jpg">
   <!-- Carga de Tailwind CSS -->
@@ -11,6 +12,8 @@
   <!-- Fuente Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css">
+  <link rel="manifest" href="manifest.json">
+
 </head>
 <body class="antialiased pb-20 overflow-x-hidden w-full relative">
 
@@ -547,5 +550,10 @@
 
   <!-- SCRIPTS -->
   <script src="index.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
 </body>
 </html>
