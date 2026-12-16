@@ -375,11 +375,43 @@ function applyScreenMode() {
   }
 }
 
-function setSidebarColor(hex) {
-  userPrefs.sidebarColor = hex;
-  document.documentElement.style.setProperty('--menu-bg', hex);
+function applySidebarColorToDOM(hex) {
+  const color = hex || DEFAULT_SETTINGS.sidebarColor;
+  document.documentElement.style.setProperty('--menu-bg', color);
+
+  const sidebar = document.getElementById('verticalSidebar');
+  if (sidebar) {
+    sidebar.style.backgroundColor = color;
+  }
+
+  const mobileBar = document.getElementById('mobileTopBar') || document.querySelector('header.md\\:hidden');
+  if (mobileBar) {
+    mobileBar.style.backgroundColor = color;
+  }
+
   const input = document.getElementById('sidebarColorInput');
-  if (input) input.value = hex;
+  if (input && input.value.toLowerCase() !== color.toLowerCase()) {
+    input.value = color;
+  }
+
+  const hexLabel = document.getElementById('sidebarColorHexLabel');
+  if (hexLabel) {
+    hexLabel.textContent = color.toUpperCase();
+  }
+
+  document.querySelectorAll('.sidebar-color-btn').forEach(btn => {
+    const btnColor = (btn.dataset.sidebarColor || '').toLowerCase();
+    const isActive = btnColor === color.toLowerCase();
+    btn.classList.toggle('ring-2', isActive);
+    btn.classList.toggle('ring-white', isActive);
+    btn.classList.toggle('scale-110', isActive);
+  });
+}
+
+function setSidebarColor(hex) {
+  if (!hex) return;
+  userPrefs.sidebarColor = hex;
+  applySidebarColorToDOM(hex);
   savePreferences();
 }
 
@@ -809,7 +841,7 @@ function syncUserUI() {
 }
 
 // =========================================================================
-// 3. PERFIL DE USUARIO Y PERSONALIZACIÓN
+// 3. PERFIL DE USUARIO Y PERSONALIZACIÓN (INCLUYE COLOR DEL MENÚ)
 // =========================================================================
 function openProfileModal() {
   if (!currentUser) return;
@@ -891,11 +923,7 @@ function applyPreferences() {
   root.style.setProperty('--text-main', theme.text);
   root.style.setProperty('--border-subtle', theme.border);
 
-  if (userPrefs.sidebarColor) {
-    root.style.setProperty('--menu-bg', userPrefs.sidebarColor);
-    const sideInput = document.getElementById('sidebarColorInput');
-    if (sideInput) sideInput.value = userPrefs.sidebarColor;
-  }
+  applySidebarColorToDOM(userPrefs.sidebarColor || DEFAULT_SETTINGS.sidebarColor);
 
   const logoSecond = document.getElementById('logoTextSecond');
   if (logoSecond) logoSecond.className = theme.isLight ? 'text-gray-900' : 'text-white';
@@ -1293,6 +1321,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const regPhotoInput = document.getElementById('regPhotoInput');
   if (regPhotoInput) regPhotoInput.onchange = handleRegPhotoChange;
+
+  const sidebarColorInput = document.getElementById('sidebarColorInput');
+  if (sidebarColorInput) {
+    sidebarColorInput.oninput = (e) => setSidebarColor(e.target.value);
+    sidebarColorInput.onchange = (e) => setSidebarColor(e.target.value);
+  }
 
   ['profileModal', 'customizeModal', 'accountSwitcherModal'].forEach(modalId => {
     const el = document.getElementById(modalId);
