@@ -162,8 +162,11 @@ function setBodyModalLock(isLocked) {
 }
 
 // =========================================================================
-// 1. INTEGRACIÓN YOUTUBE DATA API V3 (SERIES Y PELÍCULAS INDIVIDUALES)
+// 1. INTEGRACIÓN YOUTUBE DATA API V3 CON CACHÉ (12H) Y RESPALDO
 // =========================================================================
+const CACHE_CATALOG_KEY = 'novastream_yt_catalog_cache_v1';
+const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 horas en milisegundos
+
 function limpiarTituloSerie(rawTitle) {
   const txt = document.createElement('textarea');
   txt.innerHTML = rawTitle;
@@ -187,19 +190,79 @@ function construirUrlEmbedYouTube(videoIdOrUrl) {
   return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1${originParam}`;
 }
 
+const FALLBACK_CATALOG = [
+  {
+    id: 901,
+    youtubeId: 'M7lc1UVf-VE',
+    episodeNumber: 1,
+    title: 'Documental: El Futuro de la Tecnología',
+    type: 'documental',
+    section: 'Documentales',
+    year: 2025,
+    duration: 'HD Gratis',
+    match: '98%',
+    genre: 'Ciencia y Tecnología',
+    img: 'https://i.ytimg.com/vi/M7lc1UVf-VE/hqdefault.jpg',
+    iframeUrl: construirUrlEmbedYouTube('M7lc1UVf-VE'),
+    plutoUrl: 'https://www.youtube.com/watch?v=M7lc1UVf-VE',
+    desc: 'Contenido de respaldo disponible sin consumir cuota de API.'
+  }
+];
+
+function guardarCatalogoEnCache(items) {
+  try {
+    localStorage.setItem(CACHE_CATALOG_KEY, JSON.stringify({
+      timestamp: Date.now(),
+      items
+    }));
+  } catch (e) {
+    console.warn('No se pudo guardar caché del catálogo:', e);
+  }
+}
+
+function leerCatalogoDeCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_CATALOG_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) return null;
+    if (Date.now() - parsed.timestamp > CACHE_TTL_MS) return null; // Expiró
+    return parsed.items;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function cargarSeriesYPeliculasIndividuales() {
+  // 1. Revisar si ya tenemos datos recientes en caché (0 puntos de cuota)
+  const cachedItems = leerCatalogoDeCache();
+  if (cachedItems) {
+    catalog.push(...cachedItems);
+    renderCatalog(document.getElementById('searchInput')?.value || '');
+    return;
+  }
+
+  // 2. Si no hay clave válida, usar respaldo directamente
   if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === 'PEGA_AQUI_TU_API_KEY_DE_YOUTUBE') {
+    catalog.push(...FALLBACK_CATALOG);
+    renderCatalog(document.getElementById('searchInput')?.value || '');
     return;
   }
 
   let nextId = 500;
-  let totalAgregados = 0;
+  const nuevosItems = [];
 
   for (const cat of YOUTUBE_SERIES_CATEGORIES) {
     try {
       const endpoint = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&videoDuration=long&maxResults=${cat.maxResults}&q=${encodeURIComponent(cat.query)}&key=${YOUTUBE_API_KEY}`;
       const response = await fetch(endpoint);
       const data = await response.json();
+
+      // Si Google devuelve error (ej. quotaExceeded 403), detener llamadas
+      if (!response.ok || data.error) {
+        console.warn('YouTube API respondió con error:', data.error?.message || response.status);
+        break;
+      }
 
       if (!data.items || data.items.length === 0) continue;
 
@@ -230,16 +293,21 @@ async function cargarSeriesYPeliculasIndividuales() {
         };
       });
 
-      catalog.push(...cardsIndividuales);
-      totalAgregados += cardsIndividuales.length;
+      nuevosItems.push(...cardsIndividuales);
     } catch (error) {
       console.error(`Error cargando sección ${cat.section}:`, error);
     }
   }
 
-  if (totalAgregados > 0) {
+  // 3. Si obtuvo resultados, guardarlos en caché; si falló la cuota, cargar respaldo
+  if (nuevosItems.length > 0) {
+    catalog.push(...nuevosItems);
+    guardarCatalogoEnCache(nuevosItems);
     renderCatalog(document.getElementById('searchInput')?.value || '');
-    showToast(`Se cargaron ${totalAgregados} series, películas y documentales`);
+    showToast(`Se cargaron ${nuevosItems.length} series, películas y documentales`);
+  } else {
+    catalog.push(...FALLBACK_CATALOG);
+    renderCatalog(document.getElementById('searchInput')?.value || '');
   }
 }
 
