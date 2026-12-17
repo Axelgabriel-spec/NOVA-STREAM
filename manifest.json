@@ -16,12 +16,12 @@
       "purpose": "any"
     },
     {
-      "src": "ios/180.png",
+      "src": "ios/180x180.png",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "windows/Square150x150Logo.scale-200.png",
+      "src": "windows/Square300x300Logo.scale-200.png",
       "sizes": "300x300",
       "type": "image/png"
     }
