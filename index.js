@@ -848,7 +848,7 @@ function openProfileModal() {
   renderUserAvatar(document.getElementById('profileBigAvatar'), currentUser, 'text-2xl');
   document.getElementById('profileDisplayName').textContent = currentUser.name;
   document.getElementById('profileDisplayEmail').textContent = currentUser.email;
-  document.getElementById('statListCount').textContent = myList.length;
+  document.getElementById('statListCount').textContent = loadPersistentMyList().length;
   document.getElementById('statWatchedCount').textContent = watchedIds.length;
   document.getElementById('statMemberSince').textContent = currentUser.memberSince || '2026';
 
@@ -1027,22 +1027,111 @@ function updateNavbarActiveState() {
 }
 
 // =========================================================================
+// BLOQUE: MI LISTA PERSISTENTE (NO CAMBIA DE SERIE NI SE BORRA SOLA)
+// =========================================================================
+// Reglas de este bloque:
+// 1. Cada serie/película se guarda por su objeto completo (no solo por ID numérico).
+// 2. Se usa `youtubeId` como identificador único real para evitar que, cuando
+//    la API de YouTube actualice el catálogo o cambie el orden, "Malcolm el de en medio"
+//    sea reemplazado por otra serie distinta.
+// 3. Los elementos guardados permanecen fijos en `localStorage` por cuenta de usuario
+//    y SOLO se eliminan cuando el usuario presiona manualmente "Quitar de Mi Lista".
+
+const MY_LIST_ITEMS_KEY = 'novastream_mylist_items_v2';
+
+function getItemUniqueKey(item) {
+  if (!item) return null;
+  return item.youtubeId ? `yt_${item.youtubeId}` : `id_${item.id}`;
+}
+
+function getPersistentListStorageKey() {
+  const accId = (currentUser && currentUser.id) ? currentUser.id : 'guest';
+  return `${MY_LIST_ITEMS_KEY}_${accId}`;
+}
+
+// Leer objetos completos guardados en la lista del usuario
+function loadPersistentMyList() {
+  try {
+    const raw = localStorage.getItem(getPersistentListStorageKey());
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+// Guardar objetos completos de forma permanente en localStorage
+function savePersistentMyList(itemsArray) {
+  try {
+    localStorage.setItem(getPersistentListStorageKey(), JSON.stringify(itemsArray));
+  } catch (e) {
+    console.warn('No se pudo guardar Mi Lista persistente:', e);
+  }
+}
+
+// Verificar si un elemento ya está en Mi Lista usando su llave única real
+function isItemInPersistentList(item) {
+  if (!item) return false;
+  const key = getItemUniqueKey(item);
+  const savedItems = loadPersistentMyList();
+  return savedItems.some(saved => getItemUniqueKey(saved) === key);
+}
+
+// Sincronizar los elementos guardados dentro del catálogo activo para que
+// al dar clic en "Mi Lista" o "Reproducir" siempre abra la serie exacta
+function syncPersistentItemsIntoCatalog() {
+  const savedItems = loadPersistentMyList();
+  savedItems.forEach(saved => {
+    const key = getItemUniqueKey(saved);
+    const exists = catalog.some(c => getItemUniqueKey(c) === key);
+    if (!exists) {
+      catalog.push(saved);
+    }
+  });
+}
+
+// Agregar o quitar ÚNICAMENTE cuando el usuario lo decide
+function togglePersistentMyListById(id) {
+  let item = catalog.find(c => Number(c.id) === Number(id));
+  if (!item) {
+    const saved = loadPersistentMyList();
+    item = saved.find(s => Number(s.id) === Number(id));
+  }
+  if (!item) return;
+
+  const key = getItemUniqueKey(item);
+  let savedItems = loadPersistentMyList();
+  const idx = savedItems.findIndex(s => getItemUniqueKey(s) === key);
+
+  if (idx === -1) {
+    // Guardar copia completa e inmutable de la serie
+    savedItems.push({ ...item, _savedAt: Date.now() });
+    showToast(`"${item.title}" guardado en Mi Lista`);
+  } else {
+    // Solo se quita aquí porque el usuario lo pidió explícitamente
+    savedItems.splice(idx, 1);
+    showToast(`"${item.title}" eliminado de Mi Lista`);
+  }
+
+  savePersistentMyList(savedItems);
+  syncListCounters();
+  renderCatalog(document.getElementById('searchInput')?.value || '');
+}
+
+// =========================================================================
 // 5. CARRUSELES HORIZONTALES DE PÓSTERS VERTICALES Y MODAL RESPONSIVO
 // =========================================================================
 function syncListCounters() {
+  const savedItems = loadPersistentMyList();
   const c1 = document.getElementById('listCount');
   const c2 = document.getElementById('navListBadge');
-  if (c1) c1.textContent = myList.length;
-  if (c2) c2.textContent = myList.length;
+  if (c1) c1.textContent = savedItems.length;
+  if (c2) c2.textContent = savedItems.length;
   persistActiveAccountData();
 }
 
 function quickToggleList(id) {
-  const idx = myList.indexOf(id);
-  if (idx === -1) { myList.push(id); showToast('Añadido a Mi Lista'); }
-  else { myList.splice(idx, 1); showToast('Eliminado de Mi Lista'); }
-  syncListCounters();
-  renderCatalog(document.getElementById('searchInput')?.value || '');
+  togglePersistentMyListById(id);
 }
 
 function filterByCategory(cat) {
@@ -1061,13 +1150,16 @@ function renderCatalog(searchQuery = '') {
   const container = document.getElementById('catalogContainer') || document.getElementById('moviesGrid') || document.querySelector('main');
   if (!container) return;
 
+  // Asegurar que las series guardadas por el usuario estén siempre en el catálogo
+  syncPersistentItemsIntoCatalog();
+
   const query = (searchQuery || document.getElementById('searchInput')?.value || '').toLowerCase().trim();
 
   const filtrados = catalog.filter(item => {
     const matchesSearch = !query || item.title.toLowerCase().includes(query) || (item.genre && item.genre.toLowerCase().includes(query));
     if (!matchesSearch) return false;
     if (currentFilter === 'all') return true;
-    if (currentFilter === 'mi-lista' || currentFilter === 'mylist') return myList.includes(item.id);
+    if (currentFilter === 'mi-lista' || currentFilter === 'mylist') return isItemInPersistentList(item);
     return item.type === currentFilter;
   });
 
@@ -1095,7 +1187,7 @@ function renderCatalog(searchQuery = '') {
       </div>
       <div class="flex gap-3.5 sm:gap-4 overflow-x-auto pb-3 scroll-smooth" style="scrollbar-width: none;">
         ${items.map(item => {
-          const inList = myList.includes(item.id);
+          const inList = isItemInPersistentList(item);
           return `
             <div onclick="openModal(${item.id})" class="group flex-none ${cardWidthClass} cursor-pointer select-none">
               <div class="relative aspect-[2/3] w-full rounded-xl overflow-hidden bg-slate-900 shadow-lg ring-1 ring-white/10 group-hover:ring-2 group-hover:ring-white/60 transition-all duration-200">
@@ -1123,6 +1215,7 @@ function renderCatalog(searchQuery = '') {
 }
 
 function openModal(itemId) {
+  syncPersistentItemsIntoCatalog();
   const item = catalog.find(c => Number(c.id) === Number(itemId));
   if (!item) return;
 
@@ -1141,7 +1234,7 @@ function openModal(itemId) {
   document.getElementById('detailModal')?.classList.add('hidden');
   setBodyModalLock(true);
 
-  const inList = Array.isArray(myList) && myList.includes(item.id);
+  const inList = isItemInPersistentList(item);
   const siguienteEp = item.type === 'serie' ? obtenerSiguienteEpisodio(item) : null;
 
   modal.classList.remove('hidden');
