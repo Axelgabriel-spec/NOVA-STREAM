@@ -234,17 +234,27 @@ function leerCatalogoDeCache() {
 }
 
 async function cargarSeriesYPeliculasIndividuales() {
+  // Helper interno para no duplicar videos que ya estén en el catálogo
+  const agregarSinDuplicados = (lista) => {
+    lista.forEach(item => {
+      const key = getItemUniqueKey(item);
+      if (!catalog.some(c => getItemUniqueKey(c) === key)) {
+        catalog.push(item);
+      }
+    });
+  };
+
   // 1. Revisar si ya tenemos datos recientes en caché (0 puntos de cuota)
   const cachedItems = leerCatalogoDeCache();
   if (cachedItems) {
-    catalog.push(...cachedItems);
+    agregarSinDuplicados(cachedItems);
     renderCatalog(document.getElementById('searchInput')?.value || '');
     return;
   }
 
   // 2. Si no hay clave válida, usar respaldo directamente
   if (!YOUTUBE_API_KEY || YOUTUBE_API_KEY === 'PEGA_AQUI_TU_API_KEY_DE_YOUTUBE') {
-    catalog.push(...FALLBACK_CATALOG);
+    agregarSinDuplicados(FALLBACK_CATALOG);
     renderCatalog(document.getElementById('searchInput')?.value || '');
     return;
   }
@@ -301,12 +311,12 @@ async function cargarSeriesYPeliculasIndividuales() {
 
   // 3. Si obtuvo resultados, guardarlos en caché; si falló la cuota, cargar respaldo
   if (nuevosItems.length > 0) {
-    catalog.push(...nuevosItems);
+    agregarSinDuplicados(nuevosItems);
     guardarCatalogoEnCache(nuevosItems);
     renderCatalog(document.getElementById('searchInput')?.value || '');
     showToast(`Se cargaron ${nuevosItems.length} series, películas y documentales`);
   } else {
-    catalog.push(...FALLBACK_CATALOG);
+    agregarSinDuplicados(FALLBACK_CATALOG);
     renderCatalog(document.getElementById('searchInput')?.value || '');
   }
 }
@@ -1169,7 +1179,13 @@ function renderCatalog(searchQuery = '') {
   }
 
   const secciones = {};
+  const vistos = new Set();
+
   filtrados.forEach(item => {
+    const key = getItemUniqueKey(item);
+    if (vistos.has(key)) return; // Evita cualquier tarjeta repetida
+    vistos.add(key);
+
     const sec = item.section || 'Destacados';
     if (!secciones[sec]) secciones[sec] = [];
     secciones[sec].push(item);
