@@ -10,13 +10,13 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "NOVA_STREAM.png",
+      "src": "NOVASTREAM.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "NOVA_STREAM.png",
+      "src": "NOVASTREAM.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
